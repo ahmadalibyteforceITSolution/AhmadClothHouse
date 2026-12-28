@@ -3,16 +3,41 @@
     <div class="saya-container">
       <div class="saya-footer-grid">
         <div>
-          <h3>Ahmad Cloth House</h3>
+          <router-link to="/" style="display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; text-decoration:none;">
+            <img src="/logo.png" alt="Ahmad Premium Fabrics Logo" style="width:38px; height:38px; object-fit:contain;" />
+            <span style="display:flex; flex-direction:column;">
+              <strong class="saya-logo-urdu" lang="ur" dir="rtl" style="font-size:18px; line-height:1.45;">احمد پریمیم فیبرکس</strong>
+              <span style="font-size:9px; letter-spacing:0.2em; color:var(--muted-color); text-transform:uppercase;">Ahmad Premium Fabrics · Lahore</span>
+            </span>
+          </router-link>
           <p style="margin:0 0 10px;">
             Original Winter Unstitched Studio — {{ BRAND_COUNTS.all }} authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
           </p>
-          <p style="margin:0 0 6px; color:var(--heading-color); font-weight:600;">
-            WhatsApp &amp; Call: <a href="tel:+923244902607">+92 324 4902607</a>
+          <p style="margin:0 0 6px; color:var(--heading-color); font-weight:600; display:flex; align-items:center; gap:7px;">
+            <font-awesome-icon icon="fa-solid fa-phone" style="color:var(--saya-green); font-size:12px;" />
+            <a href="tel:+923244902607">+92 324 4902607</a>
           </p>
-          <p style="margin:0; font-size:12px;">
-            Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan
+          <p style="margin:0 0 12px; font-size:12px; display:flex; align-items:flex-start; gap:7px;">
+            <font-awesome-icon icon="fa-solid fa-location-dot" style="margin-top:3px; color:var(--heading-color); font-size:12px;" />
+            <span>Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan</span>
           </p>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <a href="https://wa.me/923244902607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:32px; height:32px; border:1px solid var(--border-color); background:#fff; display:grid; place-items:center; color:var(--saya-green);">
+              <font-awesome-icon :icon="['fab', 'whatsapp']" />
+            </a>
+            <a href="https://www.instagram.com/ahmadclothfabrics_aroma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="width:32px; height:32px; border:1px solid var(--border-color); background:#fff; display:grid; place-items:center; color:var(--heading-color);">
+              <font-awesome-icon :icon="['fab', 'instagram']" />
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61573629329844" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="width:32px; height:32px; border:1px solid var(--border-color); background:#fff; display:grid; place-items:center; color:var(--heading-color);">
+              <font-awesome-icon :icon="['fab', 'facebook-f']" />
+            </a>
+            <a href="https://www.youtube.com/@AhmadPremiumClothesFabrics" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:32px; height:32px; border:1px solid var(--border-color); background:#fff; display:grid; place-items:center; color:var(--heading-color);">
+              <font-awesome-icon :icon="['fab', 'youtube']" />
+            </a>
+            <a href="https://www.tiktok.com/@theahmadfabrices_aroma" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="width:32px; height:32px; border:1px solid var(--border-color); background:#fff; display:grid; place-items:center; color:var(--heading-color);">
+              <font-awesome-icon :icon="['fab', 'tiktok']" />
+            </a>
+          </div>
         </div>
 
         <div>
@@ -22,6 +47,7 @@
             <li><a href="#winter-collection" @click.prevent="filterTo('Maria.B')">Maria.B Winter ({{ BRAND_COUNTS['Maria.B'] }})</a></li>
             <li><a href="#winter-collection" @click.prevent="filterTo('Sana Safinaz')">Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</a></li>
             <li><a href="#winter-collection" @click.prevent="filterTo('sale')">Winter Sale Upto 30%</a></li>
+            <li><router-link to="/blog">Fashion Style Journal</router-link></li>
           </ul>
         </div>
 
@@ -30,8 +56,10 @@
           <ul>
             <li><a href="#price-guide" @click.prevent="scrollTo('price-guide')">Original PKR Price Guide</a></li>
             <li><a href="#lead-desk" @click.prevent="scrollTo('lead-desk')">Wholesale &amp; Bulk Leads</a></li>
-            <li><a href="#faq" @click.prevent="scrollTo('faq')">Shipping &amp; 7-Day Exchange</a></li>
-            <li><a href="https://wa.me/923244902607" target="_blank" rel="noopener noreferrer">Track Order on WhatsApp</a></li>
+            <li><router-link to="/about">Our Heritage (Est. 2004)</router-link></li>
+            <li><router-link to="/contact">Store Locator &amp; Contact</router-link></li>
+            <li><router-link to="/terms">Exchange &amp; Returns</router-link></li>
+            <li><router-link to="/privacy">Privacy Policy</router-link></li>
           </ul>
         </div>
 
@@ -49,6 +77,9 @@
             />
             <button type="submit">Join</button>
           </form>
+          <p style="margin:12px 0 0; font-size:12px;">
+            Email: <a href="mailto:ahmadalihafeez26@gmail.com" style="color:var(--heading-color); font-weight:500;">ahmadalihafeez26@gmail.com</a>
+          </p>
         </div>
       </div>
 

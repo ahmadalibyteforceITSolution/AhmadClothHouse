@@ -6,19 +6,32 @@
           type="button"
           class="saya-icon-btn"
           aria-label="Open menu"
-          style="font-size:20px;"
           @click="filterStore.mobileMenuOpen = true"
-        >&#9776;</button>
+        >
+          <font-awesome-icon icon="fa-solid fa-bars" style="font-size:18px;" />
+        </button>
         <a
           href="tel:+923244902607"
           class="saya-icon-btn"
           style="font-size:11px; letter-spacing:0.06em;"
-        >+92 324 4902607</a>
+        >
+          <font-awesome-icon icon="fa-solid fa-phone" style="font-size:12px; color:var(--saya-green);" />
+          <span>+92 324 4902607</span>
+        </a>
       </div>
 
-      <router-link to="/" class="saya-logo" aria-label="Ahmad Cloth House Home" @click="goHomeReset">
-        <span class="saya-logo-main">AHMAD CLOTH</span>
-        <span class="saya-logo-sub">HOUSE · WINTER STUDIO</span>
+      <router-link to="/" class="saya-logo" aria-label="Ahmad Premium Fabrics Home" @click="goHomeReset">
+        <span style="display:inline-flex; align-items:center; gap:10px;">
+          <img
+            src="/logo.png"
+            alt="Ahmad Premium Fabrics Logo"
+            style="width:36px; height:36px; object-fit:contain; border-radius:2px;"
+          />
+          <span style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+            <span class="saya-logo-urdu" lang="ur" dir="rtl">احمد پریمیم فیبرکس</span>
+            <span class="saya-logo-sub">AHMAD PREMIUM FABRICS</span>
+          </span>
+        </span>
       </router-link>
 
       <div class="saya-header-right">
@@ -28,23 +41,24 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          WhatsApp Order
+          <font-awesome-icon :icon="['fab', 'whatsapp']" style="font-size:14px;" />
+          <span>WhatsApp Order</span>
         </a>
         <button
           type="button"
           class="saya-icon-btn"
           aria-label="Search winter suits"
-          style="font-size:16px;"
           @click="focusSearch"
-        >&#128269;</button>
+        >
+          <font-awesome-icon icon="fa-solid fa-magnifying-glass" style="font-size:16px;" />
+        </button>
         <button
           type="button"
           class="saya-icon-btn"
           aria-label="Open shopping bag"
-          style="font-size:18px;"
           @click="cart.openDrawer('cart')"
         >
-          <span aria-hidden="true">&#128717;</span>
+          <font-awesome-icon icon="fa-solid fa-bag-shopping" style="font-size:18px;" />
           <span class="saya-bag-count">{{ cart.totalItems }}</span>
         </button>
       </div>
@@ -114,14 +128,18 @@
       aria-label="Mobile menu"
     >
       <div class="saya-mobile-drawer-head">
-        <span>Ahmad Cloth House</span>
+        <span style="display:inline-flex; align-items:center; gap:8px;">
+          <img src="/logo.png" alt="Ahmad Cloth House" style="width:26px; height:26px; object-fit:contain;" />
+          <span>Ahmad Cloth House</span>
+        </span>
         <button
           type="button"
           class="saya-icon-btn"
           aria-label="Close menu"
-          style="font-size:20px;"
           @click="filterStore.mobileMenuOpen = false"
-        >&times;</button>
+        >
+          <font-awesome-icon icon="fa-solid fa-xmark" style="font-size:18px;" />
+        </button>
       </div>
       <ul class="saya-mobile-drawer-links">
         <li><button type="button" @click="quickFilter('all')">All Winter ({{ BRAND_COUNTS.all }})</button></li>
@@ -130,7 +148,14 @@
         <li><button type="button" @click="quickFilter('Sana Safinaz')">Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</button></li>
         <li><button type="button" style="color:var(--sale-burgundy);" @click="quickFilter('sale')">Winter Sale Upto 30%</button></li>
         <li><a href="#price-guide" @click.prevent="scrollToSection('price-guide')">Wholesale &amp; Price Guide</a></li>
-        <li><a href="tel:+923244902607">Call +92 324 4902607</a></li>
+        <li><router-link to="/about" @click="filterStore.mobileMenuOpen = false">About Our Boutique</router-link></li>
+        <li><router-link to="/contact" @click="filterStore.mobileMenuOpen = false">Store Locator (Lahore)</router-link></li>
+        <li>
+          <a href="tel:+923244902607" style="color:var(--saya-green);">
+            <font-awesome-icon icon="fa-solid fa-phone" style="margin-right:6px;" />
+            Call +92 324 4902607
+          </a>
+        </li>
       </ul>
     </aside>
   </header>

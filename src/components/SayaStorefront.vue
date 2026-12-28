@@ -77,17 +77,22 @@
       <div class="saya-toolbar">
         <div class="saya-toolbar-left">
           <button type="button" class="saya-filter-btn" @click="filterStore.toggleFilterPanel()">
-            &#9776; Filter
+            <font-awesome-icon icon="fa-solid fa-bars" style="font-size:12px;" />
+            <span>Filter</span>
           </button>
           <label for="sayaSearchInput" class="sr-only">Search by brand, SKU, or fabric</label>
-          <input
-            id="sayaSearchInput"
-            v-model="filterStore.search"
-            type="search"
-            class="saya-search-input"
-            placeholder="Search SKU, brand, fabric..."
-            @input="filterStore.page = 1"
-          />
+          <div style="position:relative; display:inline-flex; align-items:center;">
+            <font-awesome-icon icon="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; font-size:11px; color:var(--muted-color); pointer-events:none;" />
+            <input
+              id="sayaSearchInput"
+              v-model="filterStore.search"
+              type="search"
+              class="saya-search-input"
+              style="padding-left:30px;"
+              placeholder="Search SKU, brand, fabric..."
+              @input="filterStore.page = 1"
+            />
+          </div>
         </div>
 
         <div class="saya-total-products">
@@ -213,13 +218,15 @@
               :class="{ 'is-added': addedPulseId === p.id }"
               :aria-label="`Add ${p.sku} to bag`"
               @click.stop="quickAdd(p)"
-            >{{ addedPulseId === p.id ? '✓' : '+' }}</button>
+            >
+              <font-awesome-icon :icon="addedPulseId === p.id ? 'fa-solid fa-check' : 'fa-solid fa-plus'" style="font-size:12px;" />
+            </button>
           </div>
 
           <div class="saya-card-info">
             <div class="saya-card-sub">
               <span>{{ p.brand }} · {{ p.collection }}</span>
-              <span>{{ p.sku }}</span>
+              <span>{{ p.fabric }}</span>
             </div>
             <h3 class="saya-card-title" :title="p.title" style="cursor:pointer;" @click="openQuickView(p)">
               {{ p.title }}
@@ -235,17 +242,25 @@
               <span v-else class="saya-price-group">
                 <span class="saya-price-regular">{{ formatPKR(p.originalPrice) }}</span>
               </span>
-              <span class="saya-rating">&#9733; {{ p.rating }}</span>
+              <span class="saya-rating" style="display:inline-flex; align-items:center; gap:3px;">
+                <font-awesome-icon icon="fa-solid fa-star" style="font-size:10px;" />
+                <span>{{ p.rating }}</span>
+              </span>
             </div>
             <div class="saya-card-actions">
               <a
                 class="saya-btn-wa"
+                style="gap:5px;"
                 :href="waUrl(productWaMessage(p))"
                 target="_blank"
                 rel="noopener noreferrer"
-              >WhatsApp Order</a>
-              <button type="button" class="saya-btn-view" @click="openQuickView(p)">
-                {{ p.images.length > 1 ? '2 Photos' : 'Details' }}
+              >
+                <font-awesome-icon :icon="['fab', 'whatsapp']" style="font-size:12px;" />
+                <span>WhatsApp Order</span>
+              </a>
+              <button type="button" class="saya-btn-view" style="display:inline-flex; align-items:center; gap:4px;" @click="openQuickView(p)">
+                <font-awesome-icon icon="fa-solid fa-eye" style="font-size:10px;" />
+                <span>{{ p.images.length > 1 ? '2 Photos' : 'Details' }}</span>
               </button>
             </div>
           </div>
@@ -263,7 +278,10 @@
             class="page-btn"
             :disabled="currentPage <= 1"
             @click="goToPage(currentPage - 1)"
-          >&larr; Prev</button>
+          >
+            <font-awesome-icon icon="fa-solid fa-arrow-left" style="font-size:11px; margin-right:5px;" />
+            Prev
+          </button>
           <button
             v-for="n in totalPages"
             :key="n"
@@ -278,8 +296,37 @@
             class="page-btn"
             :disabled="currentPage >= totalPages"
             @click="goToPage(currentPage + 1)"
-          >Next &rarr;</button>
+          >
+            Next
+            <font-awesome-icon icon="fa-solid fa-arrow-right" style="font-size:11px; margin-left:5px;" />
+          </button>
         </nav>
+      </div>
+    </section>
+
+    <!-- Trust & Boutique Guarantees Strip -->
+    <section class="saya-section" style="padding:26px 0;" aria-label="Store Guarantees">
+      <div class="saya-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:18px; text-align:center;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <font-awesome-icon icon="fa-solid fa-shield-halved" style="font-size:18px; color:var(--heading-color);" />
+          <strong style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--heading-color);">100% Original Brands</strong>
+          <span style="font-size:12px; color:var(--muted-color);">Verified Saya, Maria.B &amp; Sana Safinaz stock</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <font-awesome-icon icon="fa-solid fa-truck-fast" style="font-size:18px; color:var(--heading-color);" />
+          <strong style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--heading-color);">Nationwide COD</strong>
+          <span style="font-size:12px; color:var(--muted-color);">2–4 working days across Pakistan</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <font-awesome-icon icon="fa-solid fa-rotate" style="font-size:18px; color:var(--heading-color);" />
+          <strong style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--heading-color);">7-Day Easy Exchange</strong>
+          <span style="font-size:12px; color:var(--muted-color);">Hassle-free unstitched suit exchange</span>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <font-awesome-icon icon="fa-solid fa-location-dot" style="font-size:18px; color:var(--saya-green);" />
+          <strong style="font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--heading-color);">Lahore Boutique</strong>
+          <span style="font-size:12px; color:var(--muted-color);">Bagrian Chowk · +92 324 4902607</span>
+        </div>
       </div>
     </section>
 
@@ -429,15 +476,16 @@
               type="button"
               class="saya-icon-btn"
               aria-label="Close"
-              style="font-size:22px;"
               @click="closeQuickView"
-            >&times;</button>
+            >
+              <font-awesome-icon icon="fa-solid fa-xmark" style="font-size:18px;" />
+            </button>
           </div>
           <h3 style="margin:0; font-size:18px; font-weight:600; color:var(--heading-color); text-transform:uppercase;">
             {{ qvProduct.title }}
           </h3>
           <div style="font-size:12px; color:var(--muted-color);">
-            SKU: <strong>{{ qvProduct.sku }}</strong> · Fabric: <strong>{{ qvProduct.fabric }}</strong> · {{ qvProduct.pieces }}
+            Fabric: <strong>{{ qvProduct.fabric }}</strong> · {{ qvProduct.pieces }}
           </div>
           <div style="padding:12px 14px; background:var(--saya-footer-bg); border:1px solid var(--border-color);">
             <div v-if="qvProduct.originalPrice > qvProduct.price" style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
@@ -457,12 +505,17 @@
           <div style="display:grid; gap:8px; margin-top:auto;">
             <a
               class="saya-btn-primary saya-btn-green"
+              style="gap:8px;"
               :href="waUrl(productWaMessage(qvProduct))"
               target="_blank"
               rel="noopener noreferrer"
-            >Order Now on WhatsApp ({{ STORE_CONFIG.localPhone }})</a>
-            <button type="button" class="saya-btn-primary" @click="addFromQuickView(qvProduct)">
-              Add to Shopping Bag
+            >
+              <font-awesome-icon :icon="['fab', 'whatsapp']" style="font-size:15px;" />
+              <span>Order Now on WhatsApp ({{ STORE_CONFIG.localPhone }})</span>
+            </a>
+            <button type="button" class="saya-btn-primary" style="gap:8px;" @click="addFromQuickView(qvProduct)">
+              <font-awesome-icon icon="fa-solid fa-bag-shopping" style="font-size:13px;" />
+              <span>Add to Shopping Bag</span>
             </button>
             <router-link
               :to="`/product/${qvProduct.id}`"

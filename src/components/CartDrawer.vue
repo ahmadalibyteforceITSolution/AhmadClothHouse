@@ -9,14 +9,18 @@
       aria-label="Shopping Bag"
     >
       <div class="bag-header">
-        <h2>Shopping Bag ({{ cart.totalItems }})</h2>
+        <h2 style="display:inline-flex; align-items:center; gap:8px;">
+          <font-awesome-icon icon="fa-solid fa-bag-shopping" />
+          <span>Shopping Bag ({{ cart.totalItems }})</span>
+        </h2>
         <button
           type="button"
           class="saya-icon-btn"
           aria-label="Close bag"
-          style="font-size:22px;"
           @click="cart.closeDrawer()"
-        >&times;</button>
+        >
+          <font-awesome-icon icon="fa-solid fa-xmark" style="font-size:18px;" />
+        </button>
       </div>
 
       <div class="bag-body">
@@ -31,7 +35,7 @@
           <img :src="item.cartImage || item.image" :alt="item.title || item.name" />
           <div>
             <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:var(--muted-color);">
-              {{ item.brand || 'Ahmad Cloth House' }} <span v-if="item.sku">· {{ item.sku }}</span>
+              {{ item.brand || 'Ahmad Cloth House' }} <span v-if="item.fabric">· {{ item.fabric }}</span>
             </div>
             <div style="font-size:12px; font-weight:600; color:var(--heading-color); margin:2px 0;">
               {{ item.title || item.name }}
@@ -47,9 +51,12 @@
               </div>
               <button
                 type="button"
-                style="border:none; background:transparent; color:var(--muted-color); font-size:11px; text-decoration:underline; cursor:pointer;"
+                aria-label="Remove item"
+                style="border:none; background:transparent; color:var(--muted-color); font-size:12px; cursor:pointer;"
                 @click="cart.removeFromCart(item.cartId || item.id)"
-              >Remove</button>
+              >
+                <font-awesome-icon icon="fa-solid fa-trash-can" />
+              </button>
             </div>
           </div>
         </div>
@@ -68,8 +75,9 @@
             <input v-model="cod.city" class="saya-input" type="text" required placeholder="City *" />
           </div>
           <input v-model="cod.addr" class="saya-input" type="text" required placeholder="Complete Delivery Address *" />
-          <button type="submit" class="saya-btn-primary saya-btn-green" style="width:100%;">
-            Confirm COD Order on WhatsApp (+92 324 4902607)
+          <button type="submit" class="saya-btn-primary saya-btn-green" style="width:100%; gap:8px;">
+            <font-awesome-icon :icon="['fab', 'whatsapp']" style="font-size:15px;" />
+            <span>Confirm COD Order (+92 324 4902607)</span>
           </button>
         </form>
       </div>

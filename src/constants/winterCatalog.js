@@ -192,32 +192,32 @@ function buildDescription(raw, fabric, pieces) {
   const is2P = pieces.startsWith('2')
   if (raw.b === 'Saya') {
     if (fabric.includes('Pashmina')) {
-      return `Original Saya ${raw.c} unstitched 3-piece winter suit (Code ${raw.s}). Includes 3m digitally printed winter khaddar shirt, 2.5m dyed khaddar trouser, and 2.5m warm woven pashmina shawl dupatta. Soft, breathable winter weave tailored for everyday Pakistani winter wear.`
+      return `Original Saya ${raw.c} unstitched 3-piece winter suit. Includes 3m digitally printed winter khaddar shirt, 2.5m dyed khaddar trouser, and 2.5m warm woven pashmina shawl dupatta. Soft, breathable winter weave tailored for everyday Pakistani winter wear.`
     }
     if (is2P) {
-      return `Original Saya ${raw.c} unstitched 2-piece winter suit (Code ${raw.s}). Includes printed khaddar viscose shirt (3m) and matching printed/dyed khaddar trouser (2.5m) with color-fast winter finish.`
+      return `Original Saya ${raw.c} unstitched 2-piece winter suit. Includes printed khaddar viscose shirt (3m) and matching printed/dyed khaddar trouser (2.5m) with color-fast winter finish.`
     }
-    return `Original Saya ${raw.c} unstitched 3-piece winter suit (Code ${raw.s}). Features 3m digitally printed khaddar shirt, 2.5m matching printed khaddar dupatta, and 2.5m dyed khaddar trouser with authentic Saya brand selvage stamp.`
+    return `Original Saya ${raw.c} unstitched 3-piece winter suit. Features 3m digitally printed khaddar shirt, 2.5m matching printed khaddar dupatta, and 2.5m dyed khaddar trouser with authentic Saya brand selvage stamp.`
   }
   if (raw.b === 'Maria.B') {
     if (fabric === 'Velvet') {
-      return `Original Maria.B ${raw.c} unstitched 3-piece luxury velvet suit (Code ${raw.s}). Features richly embroidered micro-velvet shirt front with zari & sequin motifs, embroidered sleeves, dyed trouser, and matching luxury winter shawl.`
+      return `Original Maria.B ${raw.c} unstitched 3-piece luxury velvet suit. Features richly embroidered micro-velvet shirt front with zari & sequin motifs, embroidered sleeves, dyed trouser, and matching luxury winter shawl.`
     }
-    return `Original Maria.B ${raw.c} unstitched 3-piece winter suit (Code ${raw.s}). Includes ${fabric.toLowerCase()} printed & embroidered shirt front with organza neckline/daman patches, dyed ${fabric.toLowerCase()} trouser, and coordinated winter dupatta/shawl.`
+    return `Original Maria.B ${raw.c} unstitched 3-piece winter suit. Includes ${fabric.toLowerCase()} printed & embroidered shirt front with organza neckline/daman patches, dyed ${fabric.toLowerCase()} trouser, and coordinated winter dupatta/shawl.`
   }
   if (fabric === 'Velvet' || raw.c === 'Winter Luxury') {
-    return `Original Sana Safinaz ${raw.c} unstitched 3-piece festive winter suit (Code ${raw.s}). Crafted in premium ${fabric.toLowerCase()} with signature embroidered front, intricate borders, dyed raw silk/winter trouser, and luxury embroidered dupatta/shawl.`
+    return `Original Sana Safinaz ${raw.c} unstitched 3-piece festive winter suit. Crafted in premium ${fabric.toLowerCase()} with signature embroidered front, intricate borders, dyed raw silk/winter trouser, and luxury embroidered dupatta/shawl.`
   }
   if (is2P) {
-    return `Original Sana Safinaz ${raw.c} unstitched 2-piece winter linen suit (Code ${raw.s}). Features signature digitally printed winter linen shirt with matching printed linen trouser/dupatta.`
+    return `Original Sana Safinaz ${raw.c} unstitched 2-piece winter linen suit. Features signature digitally printed winter linen shirt with matching printed linen trouser/dupatta.`
   }
-  return `Original Sana Safinaz ${raw.c} unstitched 3-piece winter suit (Code ${raw.s}). Includes ${fabric.toLowerCase()} shirt with fine embroidery/prints, matching dyed winter trouser, and coordinated printed shawl/dupatta.`
+  return `Original Sana Safinaz ${raw.c} unstitched 3-piece winter suit. Includes ${fabric.toLowerCase()} shirt with fine embroidery/prints, matching dyed winter trouser, and coordinated printed shawl/dupatta.`
 }
 
 function buildDetails(raw, fabric, pieces) {
   const is2P = pieces.startsWith('2')
   return [
-    `100% Authentic ${raw.b} · Design Code / SKU: ${raw.s}`,
+    `100% Authentic ${raw.b} Winter 2026 Original`,
     `Collection: ${raw.c} (Winter 2026)`,
     `Fabric: ${fabric} · ${pieces}`,
     is2P ? 'Includes: Unstitched Shirt (3m) + Matching Trouser/Dupatta (2.5m)' : 'Includes: Unstitched Shirt (3m) + Trouser (2.5m) + Dupatta/Shawl (2.5m)',
@@ -238,7 +238,7 @@ export const WINTER_PRODUCTS = RAW_WINTER_CATALOG.map((raw, idx) => {
     brand: raw.b,
     collection: raw.c,
     title: raw.t,
-    name: `${raw.b} ${raw.t} (${raw.s})`,
+    name: `${raw.b} ${raw.t}`,
     category: raw.c,
     parentCategory: 'Unstitched',
     fabric,

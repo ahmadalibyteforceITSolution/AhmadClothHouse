@@ -1,15 +1,18 @@
 <template>
   <nav class="saya-bottom-bar" aria-label="Quick store actions">
     <button type="button" class="saya-bottom-item" @click="scrollTop">
-      <span>&#8593;</span>
+      <font-awesome-icon icon="fa-solid fa-arrow-up" style="font-size:14px;" />
       <span>Top</span>
     </button>
     <button type="button" class="saya-bottom-item" @click="toggleFilter">
-      <span>&#9776;</span>
+      <font-awesome-icon icon="fa-solid fa-bars" style="font-size:14px;" />
       <span>Filter</span>
     </button>
     <button type="button" class="saya-bottom-item" @click="cart.openDrawer('cart')">
-      <span>&#128717; ({{ cart.totalItems }})</span>
+      <span style="display:inline-flex; align-items:center; gap:4px;">
+        <font-awesome-icon icon="fa-solid fa-bag-shopping" style="font-size:14px;" />
+        <span>({{ cart.totalItems }})</span>
+      </span>
       <span>Bag</span>
     </button>
     <a
@@ -18,11 +21,11 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span>&#9993;</span>
+      <font-awesome-icon :icon="['fab', 'whatsapp']" style="font-size:16px;" />
       <span>WhatsApp</span>
     </a>
     <button type="button" class="saya-bottom-item" @click="focusSearch">
-      <span>&#128269;</span>
+      <font-awesome-icon icon="fa-solid fa-magnifying-glass" style="font-size:14px;" />
       <span>Search</span>
     </button>
   </nav>
