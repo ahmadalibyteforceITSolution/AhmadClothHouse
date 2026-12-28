@@ -73,7 +73,7 @@
             class="saya-top-tab"
             :class="{ 'is-active': filterStore.brand === 'all' }"
             @click="selectBrand('all')"
-          >ALL WINTER ({{ BRAND_COUNTS.all }})</button>
+          >ALL WINTER</button>
         </li>
         <li>
           <button
@@ -81,7 +81,7 @@
             class="saya-top-tab"
             :class="{ 'is-active': filterStore.brand === 'Saya' }"
             @click="selectBrand('Saya')"
-          >SAYA KHADDAR ({{ BRAND_COUNTS.Saya }})</button>
+          >SAYA KHADDAR</button>
         </li>
         <li>
           <button
@@ -89,7 +89,7 @@
             class="saya-top-tab"
             :class="{ 'is-active': filterStore.brand === 'Maria.B' }"
             @click="selectBrand('Maria.B')"
-          >MARIA.B ({{ BRAND_COUNTS['Maria.B'] }})</button>
+          >MARIA.B</button>
         </li>
         <li>
           <button
@@ -97,7 +97,7 @@
             class="saya-top-tab"
             :class="{ 'is-active': filterStore.brand === 'Sana Safinaz' }"
             @click="selectBrand('Sana Safinaz')"
-          >SANA SAFINAZ ({{ BRAND_COUNTS['Sana Safinaz'] }})</button>
+          >SANA SAFINAZ</button>
         </li>
       </ul>
     </nav>
@@ -142,10 +142,10 @@
         </button>
       </div>
       <ul class="saya-mobile-drawer-links">
-        <li><button type="button" @click="quickFilter('all')">All Winter ({{ BRAND_COUNTS.all }})</button></li>
-        <li><button type="button" @click="quickFilter('Saya')">Saya Khaddar ({{ BRAND_COUNTS.Saya }})</button></li>
-        <li><button type="button" @click="quickFilter('Maria.B')">Maria.B Winter ({{ BRAND_COUNTS['Maria.B'] }})</button></li>
-        <li><button type="button" @click="quickFilter('Sana Safinaz')">Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</button></li>
+        <li><button type="button" @click="quickFilter('all')">All Winter</button></li>
+        <li><button type="button" @click="quickFilter('Saya')">Saya Khaddar</button></li>
+        <li><button type="button" @click="quickFilter('Maria.B')">Maria.B Winter</button></li>
+        <li><button type="button" @click="quickFilter('Sana Safinaz')">Sana Safinaz</button></li>
         <li><button type="button" style="color:var(--sale-burgundy);" @click="quickFilter('sale')">Winter Sale Upto 30%</button></li>
         <li><a href="#price-guide" @click.prevent="scrollToSection('price-guide')">Wholesale &amp; Price Guide</a></li>
         <li><router-link to="/about" @click="filterStore.mobileMenuOpen = false">About Our Boutique</router-link></li>

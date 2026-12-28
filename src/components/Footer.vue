@@ -11,7 +11,7 @@
             </span>
           </router-link>
           <p style="margin:0 0 10px;">
-            Original Winter Unstitched Studio — {{ BRAND_COUNTS.all }} authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
+            Original Winter Unstitched Studio — authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
           </p>
           <p style="margin:0 0 6px; color:var(--heading-color); font-weight:600; display:flex; align-items:center; gap:7px;">
             <font-awesome-icon icon="fa-solid fa-phone" style="color:var(--saya-green); font-size:12px;" />
@@ -43,9 +43,9 @@
         <div>
           <h3>Winter Collections</h3>
           <ul>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Saya')">Saya Khaddar ({{ BRAND_COUNTS.Saya }})</a></li>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Maria.B')">Maria.B Winter ({{ BRAND_COUNTS['Maria.B'] }})</a></li>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Sana Safinaz')">Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Saya')">Saya Khaddar</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Maria.B')">Maria.B Winter</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Sana Safinaz')">Sana Safinaz</a></li>
             <li><a href="#winter-collection" @click.prevent="filterTo('sale')">Winter Sale Upto 30%</a></li>
             <li><router-link to="/blog">Fashion Style Journal</router-link></li>
           </ul>

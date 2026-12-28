@@ -143,21 +143,22 @@
 
 .saya-logo-urdu {
   font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-  font-size: clamp(18px, 2.2vw, 25px);
+  font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 700;
-  line-height: 1.55;
+  line-height: 1.7;
   color: var(--nav-ink);
   direction: rtl;
   letter-spacing: 0;
+  display: block;
 }
 
 .saya-logo-sub {
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.24em;
   color: var(--muted-color);
   text-transform: uppercase;
-  margin-top: 2px;
+  margin-top: 6px;
 }
 
 .saya-wa-header-pill {

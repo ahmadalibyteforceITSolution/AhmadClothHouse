@@ -12,7 +12,7 @@
 
       <h1 class="collection-title">Unstitched Winter Collection 2026</h1>
       <p class="collection-intro">
-        {{ BRAND_COUNTS.all }} authentic unstitched winter suits with real brand photography, detailed fabric specifications &amp; verified original PKR prices. Hover or tap dots on any suit to view both photos, click <strong>+</strong> to add to bag, or order directly on WhatsApp <strong>+92 324 4902607</strong>.
+        Original unstitched winter suits with real brand photography, detailed fabric specifications &amp; verified original PKR prices. Hover or tap dots on any suit to view both photos, click <strong>+</strong> to add to bag, or order directly on WhatsApp <strong>+92 324 4902607</strong>.
       </p>
 
       <!-- Horizontal Rounded Pill Strip -->
@@ -22,25 +22,25 @@
           class="saya-pill"
           :class="{ 'is-active': filterStore.brand === 'all' && filterStore.pill === 'all' }"
           @click="filterStore.selectPill('all')"
-        >All {{ BRAND_COUNTS.all }} Suits</button>
+        >All Suits</button>
         <button
           type="button"
           class="saya-pill"
           :class="{ 'is-active': filterStore.brand === 'Saya' }"
           @click="filterStore.selectPill('saya', 'Saya')"
-        >Saya Khaddar ({{ BRAND_COUNTS.Saya }})</button>
+        >Saya Khaddar</button>
         <button
           type="button"
           class="saya-pill"
           :class="{ 'is-active': filterStore.brand === 'Maria.B' }"
           @click="filterStore.selectPill('mariab', 'Maria.B')"
-        >Maria.B Winter ({{ BRAND_COUNTS['Maria.B'] }})</button>
+        >Maria.B Winter</button>
         <button
           type="button"
           class="saya-pill"
           :class="{ 'is-active': filterStore.brand === 'Sana Safinaz' }"
           @click="filterStore.selectPill('sanasafinaz', 'Sana Safinaz')"
-        >Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</button>
+        >Sana Safinaz</button>
         <button
           type="button"
           class="saya-pill"
@@ -89,14 +89,14 @@
               type="search"
               class="saya-search-input"
               style="padding-left:30px;"
-              placeholder="Search SKU, brand, fabric..."
+              placeholder="Search brand, fabric..."
               @input="filterStore.page = 1"
             />
           </div>
         </div>
 
         <div class="saya-total-products">
-          TOTAL PRODUCTS <strong>{{ filteredProducts.length }}</strong>
+          <strong>{{ activeHeadingLabel }}</strong>
         </div>
 
         <div class="saya-toolbar-right">
@@ -270,7 +270,7 @@
       <!-- Proper Multi-Page Pagination -->
       <div v-if="filteredProducts.length" class="saya-pagination-wrap">
         <div class="saya-pagination-info">
-          Showing {{ startIdx + 1 }}–{{ endIdx }} of {{ filteredProducts.length }} Winter Collection Suits (Page {{ currentPage }} of {{ totalPages }})
+          Page {{ currentPage }} of {{ totalPages }}
         </div>
         <nav class="saya-pagination" aria-label="Product pages">
           <button
