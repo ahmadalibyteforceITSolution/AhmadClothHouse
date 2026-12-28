@@ -12,7 +12,7 @@
         </button>
         <a
           href="tel:+923244902607"
-          class="saya-icon-btn"
+          class="saya-icon-btn saya-header-phone"
           style="font-size:11px; letter-spacing:0.06em;"
         >
           <font-awesome-icon icon="fa-solid fa-phone" style="font-size:12px; color:var(--saya-green);" />

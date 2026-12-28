@@ -1,38 +1,14 @@
 ﻿<template>
-  <div class="luxury-privacy min-h-screen bg-[#FDFBF7] dark:bg-[#050505] transition-colors duration-700">
-    
-    <!-- ═══════════════════════════════════════════
-         ELITE HERO SECTION
-    ═══════════════════════════════════════════ -->
-    <header class="relative h-[70vh] flex items-center justify-center overflow-hidden bg-black">
-      <!-- Animated Background Mesh -->
-      <div class="absolute inset-0 opacity-40">
-        <div class="absolute top-[-10%] left-[-10%] w-[120%] h-[120%] bg-[radial-gradient(circle_at_30%_30%,_#B8860B33_0%,_transparent_50%),radial-gradient(circle_at_70%_70%,_#4A0E0E33_0%,_transparent_50%)] animate-mesh-flow"></div>
-      </div>
-
-      <!-- Luxury Pattern Overlay -->
-      <div class="absolute inset-0 opacity-10 bg-damask pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
-        <div class="flex flex-col items-center gap-8 animate-reveal">
-          <div class="h-[1px] w-24 bg-gradient-to-r from-transparent via-[var(--primary-gold)] to-transparent"></div>
-          
-          <div class="space-y-4">
-            <p class="text-[10px] font-black tracking-[0.8em] text-[var(--primary-gold)] uppercase mb-4">AhmadCloths Governance</p>
-            <h1 class="text-7xl md:text-9xl font-playfair italic text-white leading-none">
-              Privacy <span class="text-[var(--primary-gold)] not-italic font-sans font-extralight tracking-widest block mt-4">COMMITMENT</span>
-            </h1>
-          </div>
-
-          <p class="max-w-xl text-xs md:text-sm text-stone-400 font-medium tracking-[0.2em] leading-relaxed uppercase opacity-80">
-            Elevating data safety to the standards of our finest silk. Your trust is our most precious fabric.
-          </p>
-
-          <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40">
-            <span class="text-[8px] font-bold tracking-[0.4em] text-white">SCROLL TO READ</span>
-            <div class="w-[1px] h-12 bg-gradient-to-b from-[var(--primary-gold)] to-transparent"></div>
-          </div>
-        </div>
+  <div class="luxury-privacy min-h-screen bg-white pb-20">
+    <header class="bg-[#FAF9F7] border-b border-[#ECECEC] py-12 sm:py-16 px-4 text-center">
+      <div class="max-w-3xl mx-auto space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-[#7A1F2E] uppercase block">Ahmad Premium Fabrics</span>
+        <h1 class="text-2xl sm:text-4xl font-semibold text-[#222222] uppercase tracking-[0.1em]">
+          Privacy Policy
+        </h1>
+        <p class="max-w-xl mx-auto text-sm text-[#878787]">
+          How Ahmad Premium Fabrics (Ahmad Cloth House) protects your order, delivery, and WhatsApp contact details.
+        </p>
       </div>
     </header>
 

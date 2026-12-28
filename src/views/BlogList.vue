@@ -1,35 +1,26 @@
 <template>
-  <div class="blog-list-page min-h-screen bg-[#F8F5F0] dark:bg-[#080706] transition-colors duration-500">
-
-    <!-- ══════════ MASTHEAD BANNER ══════════ -->
-    <div class="relative overflow-hidden bg-[#111] text-white">
-      <div class="absolute inset-0 bg-gradient-to-br from-[#1a1208] via-[#111] to-[#0d0d0d]"></div>
-      <div class="absolute inset-0 opacity-10"
-        style="background-image: repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(212,175,55,0.15) 40px,rgba(212,175,55,0.15) 41px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(212,175,55,0.15) 40px,rgba(212,175,55,0.15) 41px)">
-      </div>
-
-      <div class="relative max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 py-16 sm:py-24 text-center">
-        <div class="inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
-          <span class="text-[9px] font-black uppercase tracking-[0.45em] text-[#D4AF37]">The Couture Chronicle</span>
-        </div>
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-editorial font-normal tracking-tight text-white mb-5 leading-[1.1]">
-          Fashion <em class="text-[#D4AF37] not-italic">Journal</em>
+  <div class="blog-list-page min-h-screen bg-white">
+    <!-- Clean SAYA-Style Editorial Masthead -->
+    <div class="bg-[#FAF9F7] border-b border-[#ECECEC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7A1F2E] block mb-2">Ahmad Premium Fabrics</span>
+        <h1 class="text-2xl sm:text-4xl font-semibold uppercase tracking-[0.1em] text-[#222222] mb-3">
+          Fashion Style Journal
         </h1>
-        <p class="text-stone-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-light">
-          Curated insights on Pakistani couture, seasonal trends, fabric mastery, bridal heritage, and the artisans behind South Asia's most beloved fashion house.
+        <p class="text-[#878787] text-sm max-w-2xl mx-auto leading-relaxed">
+          Guides on Pakistani winter unstitched fabrics, Khaddar, Twill Linen, Velvet care, and seasonal collections.
         </p>
 
-        <!-- Category Filter Pills -->
-        <div class="flex items-center justify-center flex-wrap gap-2 mt-10">
+        <!-- Clean Category Filter Pills -->
+        <div class="flex items-center justify-center flex-wrap gap-2 mt-7">
           <button
-            v-for="cat in categories"
+            v-for="cat in categories.slice(0, 8)"
             :key="cat"
             @click="selectedCategory = cat"
             :class="selectedCategory === cat
-              ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-black shadow-lg shadow-[#D4AF37]/20'
-              : 'bg-white/5 text-stone-400 border-white/10 hover:border-[#D4AF37]/50 hover:text-white'"
-            class="px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border transition-all duration-300 cursor-pointer"
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-[#222222] border-[#E6E1E1] hover:border-[#111111]'"
+            class="px-4 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.08em] border transition-all cursor-pointer"
           >
             {{ cat }}
           </button>

@@ -1,36 +1,15 @@
 <template>
-  <div class="luxury-cookies min-h-screen bg-[#FDFBF7] dark:bg-[#050505] transition-colors duration-700 pb-32">
-    
-    <!-- ═══════════════════════════════════════════
-         ELITE HERO (Centered Symmetry)
-    ═══════════════════════════════════════════ -->
-    <header class="relative h-[60vh] flex flex-col items-center justify-center overflow-hidden bg-black text-center px-6">
-      <!-- Ambient Glows -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#B8860B22_0%,_transparent_70%)]"></div>
-      </div>
-
-      <!-- Pattern Overlay -->
-      <div class="absolute inset-0 opacity-10 bg-damask pointer-events-none"></div>
-
-      <div class="relative z-10 space-y-10 animate-reveal">
-        <div class="flex items-center justify-center gap-6">
-          <div class="h-[1px] w-12 bg-[var(--primary-gold)]/40"></div>
-          <span class="text-[10px] font-black tracking-[0.8em] text-[var(--primary-gold)] uppercase">Consent Protocol</span>
-          <div class="h-[1px] w-12 bg-[var(--primary-gold)]/40"></div>
-        </div>
-
-        <h1 class="text-7xl md:text-9xl font-playfair italic text-white leading-none tracking-tighter">
-          Cookies <span class="text-[var(--primary-gold)] not-italic font-sans font-extralight tracking-[0.2em] block mt-4">EXPERIENCE</span>
+  <div class="luxury-cookies min-h-screen bg-white pb-20">
+    <header class="bg-[#FAF9F7] border-b border-[#ECECEC] py-12 sm:py-16 px-4 text-center">
+      <div class="max-w-3xl mx-auto space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-[#7A1F2E] uppercase block">Ahmad Premium Fabrics</span>
+        <h1 class="text-2xl sm:text-4xl font-semibold text-[#222222] uppercase tracking-[0.1em]">
+          Cookie Policy
         </h1>
-
-        <p class="max-w-2xl mx-auto text-[11px] md:text-xs text-stone-400 font-medium tracking-[0.4em] leading-loose uppercase opacity-60">
-          Tailoring your digital journey with same precision as our couture.
+        <p class="max-w-xl mx-auto text-sm text-[#878787]">
+          How cookies and browser storage keep your shopping bag and preferences fast and reliable.
         </p>
       </div>
-
-      <!-- Bottom Gradient Line -->
-      <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--primary-gold)]/30 to-transparent"></div>
     </header>
 
     <!-- ═══════════════════════════════════════════

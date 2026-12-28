@@ -1,34 +1,14 @@
 <template>
-  <div class="luxury-terms min-h-screen bg-[#FDFBF7] dark:bg-[#050505] transition-colors duration-700 pb-32">
-    
-    <!-- ═══════════════════════════════════════════
-         ELITE HERO (Monochrome Elegance)
-    ═══════════════════════════════════════════ -->
-    <header class="relative h-[65vh] flex flex-col items-center justify-center overflow-hidden bg-[#0A0A0A] text-center px-6">
-      <!-- High-Fashion Grain Overlay -->
-      <div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay bg-noise"></div>
-      
-      <!-- Pattern Overlay -->
-      <div class="absolute inset-0 opacity-5 bg-damask pointer-events-none"></div>
-
-      <div class="relative z-10 space-y-12 animate-reveal">
-        <div class="flex flex-col items-center gap-4">
-          <span class="text-[8px] font-black tracking-[0.6em] text-[var(--primary-gold)] uppercase opacity-80">Codex of Conduct</span>
-          <div class="h-[1px] w-32 bg-gradient-to-r from-transparent via-[var(--primary-gold)] to-transparent"></div>
-        </div>
-
-        <h1 class="text-7xl md:text-9xl font-playfair italic text-white leading-none tracking-tight">
-          Terms <span class="text-[var(--primary-gold)] not-italic font-sans font-extralight tracking-[0.3em] block mt-6 text-5xl md:text-7xl uppercase">OF ENGAGEMENT</span>
+  <div class="luxury-terms min-h-screen bg-white pb-20">
+    <header class="bg-[#FAF9F7] border-b border-[#ECECEC] py-12 sm:py-16 px-4 text-center">
+      <div class="max-w-3xl mx-auto space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.2em] text-[#7A1F2E] uppercase block">Ahmad Premium Fabrics</span>
+        <h1 class="text-2xl sm:text-4xl font-semibold text-[#222222] uppercase tracking-[0.1em]">
+          Terms &amp; Exchange Policy
         </h1>
-
-        <p class="max-w-xl mx-auto text-[10px] md:text-sm text-stone-500 font-medium tracking-[0.3em] leading-loose uppercase opacity-80 italic">
-          Defining the architecture of our mutual trust.
+        <p class="max-w-xl mx-auto text-sm text-[#878787]">
+          Clear terms for Cash on Delivery orders, 7-day unstitched suit exchange, and customer care across Pakistan.
         </p>
-      </div>
-
-      <!-- Scroll line -->
-      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 animate-bounce">
-        <div class="w-[1px] h-10 bg-white/20"></div>
       </div>
     </header>
 

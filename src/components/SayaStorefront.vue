@@ -167,7 +167,7 @@
 
       <!-- 4-Column Sharp 2:3 Product Grid -->
       <div v-else class="saya-grid">
-        <article v-for="p in pageItems" :key="p.id" class="saya-card">
+        <article v-for="(p, idx) in pageItems" :key="p.id" class="saya-card">
           <div
             class="saya-card-media"
             :class="{
@@ -179,15 +179,15 @@
             <img
               class="saya-img-1"
               :src="p.images[0]"
-              :alt="`${p.brand} ${p.title} (${p.sku}) - Image 1`"
-              loading="lazy"
+              :alt="`${p.brand} ${p.title} - Image 1`"
+              :loading="idx < 4 ? 'eager' : 'lazy'"
               decoding="async"
             />
             <img
               v-if="p.images.length > 1"
               class="saya-img-2"
               :src="p.images[1]"
-              :alt="`${p.brand} ${p.title} (${p.sku}) - Image 2`"
+              :alt="`${p.brand} ${p.title} - Image 2`"
               loading="lazy"
               decoding="async"
             />

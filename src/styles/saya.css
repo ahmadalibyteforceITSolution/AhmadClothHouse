@@ -37,7 +37,14 @@
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-x: clip;
   padding-bottom: 62px;
+}
+
+@media (min-width: 768px) {
+  .saya-shell {
+    padding-bottom: 0;
+  }
 }
 
 .saya-container {
@@ -77,6 +84,16 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.saya-header-phone {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .saya-header-phone {
+    display: inline-flex;
+  }
 }
 
 .saya-header-right {
@@ -196,12 +213,12 @@
 .saya-tn-tops-list {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 20px;
   overflow-x: auto;
   list-style: none;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 16px;
   scrollbar-width: none;
 }
 
@@ -211,6 +228,7 @@
 
 @media (min-width: 768px) {
   .saya-tn-tops-list {
+    justify-content: center;
     gap: 36px;
   }
 }
@@ -251,12 +269,12 @@
 .saya-tn-sub-list {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 18px;
   overflow-x: auto;
   list-style: none;
   margin: 0;
-  padding: 10px 14px;
+  padding: 10px 16px;
   scrollbar-width: none;
 }
 
@@ -266,6 +284,7 @@
 
 @media (min-width: 768px) {
   .saya-tn-sub-list {
+    justify-content: center;
     gap: 28px;
   }
 }
@@ -572,15 +591,16 @@
    ========================================================================== */
 .saya-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 10px;
   row-gap: 24px;
   text-align: left;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
   .saya-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 18px;
     row-gap: 30px;
   }
@@ -588,7 +608,7 @@
 
 @media (min-width: 1100px) {
   .saya-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 20px;
     row-gap: 32px;
   }
@@ -598,6 +618,8 @@
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  width: 100%;
 }
 
 .saya-card-media {
@@ -727,6 +749,7 @@
   flex-direction: column;
   gap: 4px;
   flex: 1;
+  min-width: 0;
 }
 
 .saya-card-title {
@@ -1175,6 +1198,12 @@
   grid-template-columns: repeat(5, 1fr);
   height: 54px;
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+}
+
+@media (min-width: 768px) {
+  .saya-bottom-bar {
+    display: none;
+  }
 }
 
 .saya-bottom-item {
