@@ -8,13 +8,14 @@ const routes = [
     name: 'home',
     component: () => import('../views/Home.vue'),
     meta: {
-      title: 'Winter Collection 2026 Unstitched Suits Pakistan | Maria.B, Sana Safinaz & Saya Khaddar — Ahmad Cloth House',
-      description: 'Shop 107 original winter unstitched suits in Pakistan — Saya Printed Khaddar 3-Piece (PKR 2,499), Sana Safinaz Mahay & Muzlin Winter 2026, and Maria.B Embroidered Twill Linen & Velvet. Order via WhatsApp +92 324 4902607.',
+      title: 'Ahmad Premium Fabrics | Winter Collection 2026 Unstitched Suits Pakistan',
+      description: 'Shop 107+ original Winter Collection 2026 unstitched suits at Ahmad Premium Fabrics (Ahmad Cloth House) — Saya Khaddar, Maria.B & Sana Safinaz with Cash on Delivery. WhatsApp +92 324 4902607.',
       robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Ahmad Cloth House",
+        "name": "Ahmad Premium Fabrics",
+        "alternateName": ["Ahmad Cloth House", "Ahmad Clothes House"],
         "url": "https://ahmad-cloths.vercel.app"
       }
     }
@@ -25,8 +26,8 @@ const routes = [
     component: () => import('../views/ProductDetail.vue'),
     props: true,
     meta: {
-      title: 'Premium Pakistani Couture | Product Detail | AhmadClothesHouse',
-      description: 'Explore our selected premium fashion pieces crafted with passion at Ahmad Clothes House. Order handcrafted Pakistani dresses with express shipping to USA, UK, and Europe.',
+      title: 'Original Winter Unstitched Suit | Ahmad Premium Fabrics Pakistan',
+      description: 'View fabric details, original PKR pricing, and real product photos at Ahmad Premium Fabrics (Ahmad Cloth House). Order via Cash on Delivery or WhatsApp +92 324 4902607.',
       robots: 'index, follow'
     }
   },
@@ -36,14 +37,14 @@ const routes = [
     component: () => import('../views/Shop.vue'),
     props: true,
     meta: {
-      title: 'Shop Pakistani Designer Suits Online 2026 | Unstitched & Luxury Pret | AhmadClothesHouse',
-      description: 'Browse the newest 2026 Pakistani summer lawn, luxury silk collections, and bridal wear at Ahmad Clothes House. Express shipping for designer suits to USA, UK, Canada, UAE, and Europe.',
+      title: 'Shop Winter Collection 2026 | Saya Khaddar, Maria.B & Sana Safinaz — Ahmad Premium Fabrics',
+      description: 'Browse 107+ original Pakistani winter unstitched suits — Saya Printed Khaddar, Maria.B Embroidered Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin 2026 with nationwide COD.',
       robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Shop Luxury Pakistani Designer Suits - Ahmad Clothes House",
-        "description": "Browse our exclusive catalog of unstitched, pret, and luxury bridal couture at Ahmad Clothes House with international delivery.",
+        "name": "Winter Collection 2026 — Ahmad Premium Fabrics",
+        "description": "Original Pakistani winter unstitched suits by Saya, Maria.B, and Sana Safinaz with transparent PKR pricing and nationwide Cash on Delivery.",
         "url": "https://ahmad-cloths.vercel.app/shop"
       }
     }
@@ -408,8 +409,8 @@ router.afterEach((to) => {
   const robotsSetting = to.meta.robots || (isPrivate ? 'noindex, nofollow' : 'index, follow')
 
   // === Title & Description Fallbacks ===
-  const title = to.meta.title || 'Ahmad Clothes House | Luxury Pakistani Designer Suits & Lawn 2026'
-  const description = to.meta.description || to.meta.desc || 'Shop original Pakistani designer suits, unstitched lawn, premium pret, and luxury bridal couture online at Ahmad Clothes House with worldwide delivery.'
+  const title = to.meta.title || 'Ahmad Premium Fabrics | Winter Collection 2026 Unstitched Suits Pakistan'
+  const description = to.meta.description || to.meta.desc || 'Shop 107+ original Winter Collection 2026 unstitched suits at Ahmad Premium Fabrics (Ahmad Cloth House) — Saya Khaddar, Maria.B & Sana Safinaz with Cash on Delivery. WhatsApp +92 324 4902607.'
 
   document.title = title
 
