@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE_URL = 'https://ahmad-cloths.vercel.app';
-const TODAY = '2026-09-21';
+const TODAY = new Date().toISOString().slice(0, 10);
 
 // 1. Read existing sitemap to extract existing valid landing pages
 const existingSitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
@@ -73,8 +73,11 @@ function addUrl(urlPath, lastmod = TODAY, changefreq = 'weekly', priority = '0.8
   entries.push({ loc: fullUrl, lastmod, changefreq, priority });
 }
 
-// Core brand pages
+// Core brand & paginated Winter Collection 2026 pages
 addUrl('/', TODAY, 'daily', '1.00');
+for (let p = 2; p <= 6; p++) {
+  addUrl(`/?page=${p}`, TODAY, 'daily', '0.92');
+}
 addUrl('/shop', TODAY, 'daily', '0.95');
 addUrl('/blog', TODAY, 'daily', '0.90');
 addUrl('/about', TODAY, 'monthly', '0.75');
@@ -82,13 +85,12 @@ addUrl('/contact', TODAY, 'monthly', '0.75');
 addUrl('/privacy', TODAY, 'yearly', '0.30');
 addUrl('/terms', TODAY, 'yearly', '0.30');
 addUrl('/cookies', TODAY, 'yearly', '0.20');
-addUrl('/backlinks.html', TODAY, 'monthly', '0.80');
 
-// Shop Category pages
+// Winter Collection 2026 Brand & Category Shop pages
 const shopCategories = [
+  'Saya', 'Maria.B', 'Sana%20Safinaz', 'Khaddar', 'Velvet', 'Sale',
   'Unstitched', 'Pret', 'Bridal', 'Accessories', 'MensWear',
-  'WomensWear', 'HeroCollection', 'SaleOffer', 'Office', 'Formal',
-  'Casual', 'Kids'
+  'WomensWear', 'Formal', 'Casual'
 ];
 for (const cat of shopCategories) {
   addUrl(`/shop/${cat}`, TODAY, 'daily', '0.92');
@@ -148,7 +150,7 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <!--
     ════════════════════════════════════════════════════════
-      Ahmad Clothes House — Master Production Sitemap
+      Ahmad Premium Fabrics (Ahmad Cloth House) — Master Sitemap
       Website : https://ahmad-cloths.vercel.app
       Updated : ${TODAY}
       Total Unique URLs: ${entries.length}

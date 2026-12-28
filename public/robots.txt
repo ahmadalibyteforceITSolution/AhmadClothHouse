@@ -1,17 +1,17 @@
 # ===========================================================================
-#  robots.txt — Ahmad Clothes House | Premium Pakistani Fashion & Couture
-#  Website : https://ahmad-cloths.vercel.app
-#  Updated : 2026-09-21
-#  Total sitemap URLs: 760 (100% unique, verified live routes)
+#  robots.txt — Ahmad Premium Fabrics (Ahmad Cloth House)
+#  Winter Collection 2026 | Saya Khaddar · Maria.B · Sana Safinaz
+#  Website  : https://ahmad-cloths.vercel.app
+#  WhatsApp : +92 324 4902607
 # ===========================================================================
 
-# ---------------------------------------------------------------------------
-# 1. GOOGLE — Primary Search Crawler
-# ---------------------------------------------------------------------------
-User-agent: Googlebot
+User-agent: *
 Allow: /
-Allow: /blog/
+Allow: /shop
 Allow: /shop/
+Allow: /product/
+Allow: /blog
+Allow: /blog/
 Allow: /collection/
 Allow: /fabric/
 Allow: /occasion/
@@ -19,150 +19,62 @@ Allow: /lookbook/
 Allow: /size-guide/
 Allow: /care/
 Allow: /shop-in/
-Allow: /product/
 Allow: /about
 Allow: /contact
 Allow: /privacy
 Allow: /terms
 Allow: /cookies
-Allow: /backlinks.html
 Allow: /sitemap.xml
+
+Disallow: /api/
 Disallow: /admin/
 Disallow: /checkout
 Disallow: /cart
+Disallow: /favorites
 Disallow: /dashboard
+Disallow: /invoice
 Disallow: /track-order
-Disallow: /reset-password
-Disallow: /forgot-password
 Disallow: /login
 Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
 Disallow: /*?search=
 Disallow: /*?q=
 
-# ---------------------------------------------------------------------------
-# 2. GOOGLE IMAGE CRAWLER
-# ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /dashboard
+Disallow: /login
+Disallow: /signup
+Disallow: /track-order
+
 User-agent: Googlebot-Image
 Allow: /
 Allow: /assets/
-Allow: /og-image.png
 Allow: /logo.png
-Allow: /favicon.svg
+Allow: /og-image.png
 
-# ---------------------------------------------------------------------------
-# 3. BING / MSNBOT
-# ---------------------------------------------------------------------------
 User-agent: Bingbot
 Allow: /
-Allow: /blog/
-Allow: /shop/
-Allow: /collection/
-Allow: /fabric/
-Allow: /occasion/
-Allow: /lookbook/
-Allow: /product/
-Allow: /backlinks.html
+Disallow: /api/
 Disallow: /admin/
 Disallow: /checkout
 Disallow: /cart
+Disallow: /dashboard
 Disallow: /login
 Disallow: /signup
-Disallow: /dashboard
-Disallow: /track-order
-Crawl-delay: 2
 
-# ---------------------------------------------------------------------------
-# 4. YANDEX
-# ---------------------------------------------------------------------------
-User-agent: Yandex
-Allow: /
-Allow: /backlinks.html
-Disallow: /admin/
-Disallow: /checkout
-Disallow: /cart
-Disallow: /login
-Disallow: /signup
-Disallow: /dashboard
-Disallow: /track-order
-Crawl-delay: 2
-
-# ---------------------------------------------------------------------------
-# 5. FACEBOOK / SOCIAL CRAWLERS (Open Graph)
-# ---------------------------------------------------------------------------
-User-agent: facebookexternalhit
-Allow: /
-Allow: /product/
-Allow: /blog/
-Allow: /collection/
-Allow: /shop/
-
-# ---------------------------------------------------------------------------
-# 6. TWITTER CARDS
-# ---------------------------------------------------------------------------
-User-agent: Twitterbot
-Allow: /
-Allow: /product/
-Allow: /blog/
-Allow: /collection/
-
-# ---------------------------------------------------------------------------
-# 7. WHATSAPP LINK PREVIEW
-# ---------------------------------------------------------------------------
 User-agent: WhatsApp
 Allow: /
-Allow: /product/
-Allow: /blog/
 
-# ---------------------------------------------------------------------------
-# 8. PINTEREST
-# ---------------------------------------------------------------------------
-User-agent: Pinterest
+User-agent: facebookexternalhit
 Allow: /
-Allow: /product/
-Allow: /blog/
-Allow: /lookbook/
-Allow: /collection/
 
-# ---------------------------------------------------------------------------
-# 9. AI / LLM CRAWLERS (Opt-in for fashion discovery)
-# ---------------------------------------------------------------------------
-User-agent: GPTBot
-Allow: /blog/
-Allow: /about
-Allow: /collection/
-Allow: /fabric/
-Allow: /occasion/
-Disallow: /product/
-Disallow: /cart
-Disallow: /checkout
-
-User-agent: Claude-Web
-Allow: /blog/
-Allow: /about
-Allow: /collection/
-Disallow: /product/
-Disallow: /cart
-
-# ---------------------------------------------------------------------------
-# 10. ALL OTHER CRAWLERS
-# ---------------------------------------------------------------------------
-User-agent: *
+User-agent: Twitterbot
 Allow: /
-Allow: /blog/
-Allow: /shop/
-Allow: /collection/
-Allow: /product/
-Allow: /backlinks.html
-Disallow: /admin/
-Disallow: /checkout
-Disallow: /cart
-Disallow: /login
-Disallow: /signup
-Disallow: /dashboard
-Disallow: /track-order
-Crawl-delay: 5
 
-# ---------------------------------------------------------------------------
-# SITEMAP DIRECTIVE
-# ---------------------------------------------------------------------------
 Sitemap: https://ahmad-cloths.vercel.app/sitemap.xml
