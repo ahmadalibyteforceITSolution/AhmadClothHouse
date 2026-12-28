@@ -21,11 +21,11 @@
       </div>
 
       <router-link to="/" class="saya-logo" aria-label="Ahmad Premium Fabrics Home" @click="goHomeReset">
-        <span style="display:inline-flex; align-items:center; gap:10px;">
+        <span style="display:inline-flex; align-items:center; gap:8px;">
           <img
             src="/logo.png"
             alt="Ahmad Premium Fabrics Logo"
-            style="width:36px; height:36px; object-fit:contain; border-radius:2px;"
+            class="saya-logo-img"
           />
           <span style="display:flex; flex-direction:column; align-items:center; text-align:center;">
             <span class="saya-logo-urdu" lang="ur" dir="rtl">احمد پریمیم فیبرکس</span>
