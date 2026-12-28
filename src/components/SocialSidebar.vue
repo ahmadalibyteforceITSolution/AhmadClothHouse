@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <!-- ═══════════════════════════════════════════
        GLOBAL LUXURY SOCIAL & CONCIERGE DOCK
   ═══════════════════════════════════════════ -->
@@ -41,9 +41,9 @@
         <div class="absolute left-full top-0 ml-2 hidden group-hover/contact:flex flex-col bg-[#161616] text-white p-4 rounded-xl shadow-2xl border border-[#B8860B]/30 min-w-[230px] z-50">
           <p class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#D4AF37] mb-1">Haute Concierge</p>
           <p class="text-xs text-stone-300 mb-3">Custom Sizing &amp; Bridal Orders</p>
-          <a href="https://wa.me/923416887454" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 text-xs font-bold py-2 px-3 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white transition-colors">
+          <a href="https://wa.me/923244902607" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 text-xs font-bold py-2 px-3 rounded-lg bg-[#25D366] hover:bg-[#20ba5a] text-white transition-colors">
             <font-awesome-icon :icon="['fab', 'whatsapp']" class="text-sm" />
-            <span>WhatsApp: 0341 6887454</span>
+            <span>WhatsApp: 0324 4902607</span>
           </a>
         </div>
       </div>

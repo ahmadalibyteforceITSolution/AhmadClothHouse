@@ -1,184 +1,104 @@
 <template>
-  <footer class="bg-[#0D0C0A] text-stone-300 pt-16 pb-10 border-t border-[#D4AF37]/20 font-sans transition-colors duration-500 overflow-hidden">
-    <div class="max-w-[1540px] mx-auto px-6 sm:px-10 lg:px-14">
-
-      <!-- ══════════ TOP: NEWSLETTER PRIVÉ ROW ══════════ -->
-      <div class="pb-14 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-2">
-          <span class="text-[9px] font-black uppercase tracking-[0.4em] text-[#D4AF37]">The Couture Society</span>
-          <h3 class="text-2xl sm:text-3xl font-editorial tracking-wide text-white font-normal">
-            Join The Ahmad Privé Club
-          </h3>
-          <p class="text-xs text-stone-400 max-w-md font-light leading-relaxed">
-            Receive exclusive invitations to collection previews, bridal couture lookbooks, and private seasonal sales.
+  <footer class="saya-footer">
+    <div class="saya-container">
+      <div class="saya-footer-grid">
+        <div>
+          <h3>Ahmad Cloth House</h3>
+          <p style="margin:0 0 10px;">
+            Original Winter Unstitched Studio — {{ BRAND_COUNTS.all }} authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
+          </p>
+          <p style="margin:0 0 6px; color:var(--heading-color); font-weight:600;">
+            WhatsApp &amp; Call: <a href="tel:+923244902607">+92 324 4902607</a>
+          </p>
+          <p style="margin:0; font-size:12px;">
+            Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan
           </p>
         </div>
 
-        <div class="lg:col-span-6 flex flex-col sm:flex-row items-center gap-3">
-          <div class="relative flex-1 w-full">
-            <input 
-              v-model="newsletterEmail"
-              type="email" 
-              placeholder="Enter your email address..."
-              class="w-full bg-white/[0.05] border border-white/15 focus:border-[#D4AF37] text-white placeholder-stone-500 text-xs px-5 py-3.5 rounded-full outline-none transition-colors"
+        <div>
+          <h3>Winter Collections</h3>
+          <ul>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Saya')">Saya Khaddar ({{ BRAND_COUNTS.Saya }})</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Maria.B')">Maria.B Winter ({{ BRAND_COUNTS['Maria.B'] }})</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('Sana Safinaz')">Sana Safinaz ({{ BRAND_COUNTS['Sana Safinaz'] }})</a></li>
+            <li><a href="#winter-collection" @click.prevent="filterTo('sale')">Winter Sale Upto 30%</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Customer Care</h3>
+          <ul>
+            <li><a href="#price-guide" @click.prevent="scrollTo('price-guide')">Original PKR Price Guide</a></li>
+            <li><a href="#lead-desk" @click.prevent="scrollTo('lead-desk')">Wholesale &amp; Bulk Leads</a></li>
+            <li><a href="#faq" @click.prevent="scrollTo('faq')">Shipping &amp; 7-Day Exchange</a></li>
+            <li><a href="https://wa.me/923244902607" target="_blank" rel="noopener noreferrer">Track Order on WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Winter Alerts Signup</h3>
+          <p style="margin:0;">Get instant WhatsApp alerts for new Maria.B, Sana Safinaz &amp; Khaddar winter drops.</p>
+          <form class="saya-newsletter-row" @submit.prevent="joinVipAlerts">
+            <label for="vipContactInput" class="sr-only">Your WhatsApp number or email</label>
+            <input
+              id="vipContactInput"
+              v-model="vipContact"
+              type="text"
+              required
+              placeholder="WhatsApp number or email"
             />
-          </div>
-          <button 
-            @click="handleSubscribe"
-            class="w-full sm:w-auto px-8 py-3.5 bg-[#D4AF37] hover:bg-white text-black text-xs font-bold uppercase tracking-[0.2em] rounded-full transition-all duration-300 shrink-0 cursor-pointer shadow-md hover:scale-105"
-          >
-            <span>Subscribe</span>
-          </button>
+            <button type="submit">Join</button>
+          </form>
         </div>
       </div>
 
-      <!-- ══════════ MAIN 4-COLUMN FOOTER ══════════ -->
-      <div class="py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 border-b border-white/10">
-        
-        <!-- Col 1: Brand & Heritage (5 cols) -->
-        <div class="lg:col-span-4 space-y-5">
-          <div @click="$router.push('/')" class="cursor-pointer group">
-            <h2 class="text-xl sm:text-2xl font-editorial tracking-[0.24em] text-white uppercase group-hover:text-[#D4AF37] transition-colors">
-              AHMAD CLOTHES HOUSE
-            </h2>
-            <p class="text-[8px] font-semibold tracking-[0.4em] uppercase text-[#D4AF37] mt-1">HAUTE COUTURE &middot; LAHORE</p>
-          </div>
-          
-          <p class="text-xs text-stone-400 font-light leading-relaxed max-w-sm">
-            Preserving Pakistan's rich textile heritage through artisanal unstitched fabrics, master embroideries, and bespoke bridal couture since 2004.
-          </p>
-
-          <div class="flex items-center gap-4 text-sm text-stone-400 pt-2">
-            <a href="https://www.instagram.com/ahmadclothfabrics_aroma/" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4AF37] text-stone-300 hover:text-black flex items-center justify-center transition-all duration-300 border border-white/10">
-              <font-awesome-icon :icon="['fab', 'instagram']" />
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61573629329844" target="_blank" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4AF37] text-stone-300 hover:text-black flex items-center justify-center transition-all duration-300 border border-white/10">
-              <font-awesome-icon :icon="['fab', 'facebook-f']" />
-            </a>
-            <a href="https://www.youtube.com/@AhmadPremiumClothesFabrics" target="_blank" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4AF37] text-stone-300 hover:text-black flex items-center justify-center transition-all duration-300 border border-white/10">
-              <font-awesome-icon :icon="['fab', 'youtube']" />
-            </a>
-            <a href="https://www.tiktok.com/@theahmadfabrices_aroma" target="_blank" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/5 hover:bg-[#D4AF37] text-stone-300 hover:text-black flex items-center justify-center transition-all duration-300 border border-white/10">
-              <font-awesome-icon :icon="['fab', 'tiktok']" />
-            </a>
-          </div>
-        </div>
-
-        <!-- Col 2: Collections (3 cols) -->
-        <div class="lg:col-span-3 space-y-4">
-          <h3 class="text-xs font-black uppercase tracking-[0.25em] text-[#D4AF37]">
-            Collections
-          </h3>
-          <ul class="space-y-2.5 text-xs text-stone-400 font-normal">
-            <li>
-              <router-link to="/shop/Unstitched" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Unstitched Luxury Fabrics</router-link>
-            </li>
-            <li>
-              <router-link to="/shop/Pret" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Ready to Wear (Pret)</router-link>
-            </li>
-            <li>
-              <router-link to="/shop/Bridal" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Royal Bridal Couture</router-link>
-            </li>
-            <li>
-              <router-link to="/shop/Luxury Formals" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Luxury Formals &amp; Chiffon</router-link>
-            </li>
-            <li>
-              <router-link to="/shop/Men's Wear" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Men's Wash &amp; Wear Edit</router-link>
-            </li>
-            <li>
-              <router-link to="/shop/Sale Offer" class="hover:text-[#D4AF37] transition-colors hover:translate-x-1 inline-block font-semibold">Seasonal Sale Offers</router-link>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Client Concierge (2 cols) -->
-        <div class="lg:col-span-2 space-y-4">
-          <h3 class="text-xs font-black uppercase tracking-[0.25em] text-[#D4AF37]">
-            Client Care
-          </h3>
-          <ul class="space-y-2.5 text-xs text-stone-400 font-normal">
-            <li>
-              <router-link to="/about" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Our Story</router-link>
-            </li>
-            <li>
-              <router-link to="/contact" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Store Locator (Lahore)</router-link>
-            </li>
-            <li>
-              <router-link to="/dashboard" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Track Your Order</router-link>
-            </li>
-            <li>
-              <router-link to="/terms" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Exchange &amp; Returns</router-link>
-            </li>
-            <li>
-              <router-link to="/privacy" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Privacy &amp; Security</router-link>
-            </li>
-            <li>
-              <router-link to="/blog" class="hover:text-white transition-colors hover:translate-x-1 inline-block">Fashion Journals</router-link>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Boutique Contact & Inquiries (3 cols) -->
-        <div class="lg:col-span-3 space-y-4">
-          <h3 class="text-xs font-black uppercase tracking-[0.25em] text-[#D4AF37]">
-            Concierge &amp; Boutique
-          </h3>
-          <div class="space-y-2 text-xs text-stone-400 leading-relaxed">
-            <p class="text-white font-medium">Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan</p>
-            <p class="pt-1">
-              <span class="text-stone-500">Helpline:</span> 
-              <a href="tel:03244902607" class="text-white hover:text-[#D4AF37] font-semibold ml-1.5">0324 4902607</a>
-            </p>
-            <p>
-              <span class="text-stone-500">WhatsApp:</span> 
-              <a href="https://wa.me/923416887454" target="_blank" class="text-[#25D366] hover:underline font-semibold ml-1.5">0341 6887454</a>
-            </p>
-            <p>
-              <span class="text-stone-500">Email:</span> 
-              <a href="mailto:ahmadalihafeez26@gmail.com" class="text-stone-300 hover:text-white ml-1.5">ahmadalihafeez26@gmail.com</a>
-            </p>
-          </div>
-        </div>
-
+      <div class="saya-footer-bottom">
+        <span>&copy; 2026 Ahmad Cloth House. All Rights Reserved.</span>
+        <span>All Orders &amp; Leads: +92 324 4902607 (0324-4902607)</span>
       </div>
-
-      <!-- ══════════ BOTTOM BAR ══════════ -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 font-light">
-        <p>&copy; 2026 Ahmad Clothes House. All Rights Reserved. Master Crafted in Lahore.</p>
-        <div class="flex items-center gap-6 text-[11px] text-stone-400">
-          <span>Worldwide Express Shipping</span>
-          <span class="text-stone-700">&bull;</span>
-          <span>100% Authentic Designer Fabrics</span>
-        </div>
-      </div>
-
     </div>
   </footer>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import Swal from 'sweetalert2'
+import { useRouter, useRoute } from 'vue-router'
+import { useCatalogFilterStore } from '../stores/catalogFilter'
+import { BRAND_COUNTS, waUrl } from '../constants/winterCatalog'
 
-const newsletterEmail = ref('')
+const router = useRouter()
+const route = useRoute()
+const filterStore = useCatalogFilterStore()
+const vipContact = ref('')
 
-const handleSubscribe = () => {
-  if (!newsletterEmail.value || !newsletterEmail.value.includes('@')) {
-    Swal.fire({
-      icon: 'error',
-      title: 'Invalid Email',
-      text: 'Please enter a valid email address.',
-      confirmButtonColor: '#D4AF37'
-    })
-    return
+async function ensureHome() {
+  if (route.path !== '/' && !route.path.startsWith('/shop')) {
+    await router.push('/')
   }
+}
 
-  Swal.fire({
-    icon: 'success',
-    title: 'Welcome to Privé Club',
-    text: 'You have been subscribed to exclusive couture lookbooks and previews.',
-    confirmButtonColor: '#D4AF37'
-  })
-  newsletterEmail.value = ''
+async function filterTo(type) {
+  filterStore.applyQuickFilter(type)
+  await ensureHome()
+  setTimeout(() => {
+    const el = document.getElementById('winter-collection')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, 50)
+}
+
+async function scrollTo(id) {
+  await ensureHome()
+  setTimeout(() => {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, 50)
+}
+
+function joinVipAlerts() {
+  if (!vipContact.value.trim()) return
+  const msg = `Assalam-o-Alaikum Ahmad Cloth House! Please add me (${vipContact.value.trim()}) to your Winter Collection 2026 New Arrivals & Sale alerts.`
+  window.open(waUrl(msg), '_blank', 'noopener,noreferrer')
+  filterStore.showToast('Opening WhatsApp to join VIP Alerts!')
+  vipContact.value = ''
 }
 </script>

@@ -1,10 +1,10 @@
-<template>
+﻿<template>
   <div class="contact-page min-h-screen bg-[#FCFCFA] dark:bg-[#080808] transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
 
     <!-- SEO Meta Content -->
     <section class="sr-only">
       <h2>Contact Ahmad Clothes House | Global Customer Support & Bridal Consultations</h2>
-      <p>Get in touch with Ahmad Clothes House for custom bridal orders, bespoke tailoring consultations, or international order support. Reach us at 0341 6887454 or 0324 4902607.</p>
+      <p>Get in touch with Ahmad Clothes House for custom bridal orders, bespoke tailoring consultations, or international order support. Reach us at 0324 4902607 or 0324 4902607.</p>
     </section>
 
     <!-- ══════════ MASTHEAD ══════════ -->
@@ -59,7 +59,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <a 
-                href="https://wa.me/923416887454" 
+                href="https://wa.me/923244902607" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-stone-900 text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-wider hover:bg-[#D4AF37] dark:hover:bg-[#D4AF37] dark:hover:text-black transition-colors"

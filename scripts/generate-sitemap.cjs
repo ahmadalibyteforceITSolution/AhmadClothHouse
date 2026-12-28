@@ -33,13 +33,16 @@ while ((m = locRegex.exec(existingSitemap)) !== null) {
   }
 }
 
-// 2. Extract real products from src/constants/products.js
-const pText = fs.readFileSync('src/constants/products.js', 'utf8');
-const pIdRegex = /id:\s*['"]([^'"]+)['"]/g;
+// 2. Extract real products from src/constants/winterCatalog.js
+const pFile = fs.existsSync('src/constants/winterCatalog.js')
+  ? 'src/constants/winterCatalog.js'
+  : 'src/constants/products.js';
+const pText = fs.readFileSync(pFile, 'utf8');
 const productIds = [];
 const pSet = new Set();
-while ((m = pIdRegex.exec(pText)) !== null) {
-  const id = m[1];
+const rawProdRegex = /\{\s*b:\s*['"]([^'"]+)['"],\s*c:\s*['"][^'"]+['"],\s*s:\s*['"]([^'"]+)['"]/g;
+while ((m = rawProdRegex.exec(pText)) !== null) {
+  const id = `${m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${m[2].toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   if (!pSet.has(id)) {
     pSet.add(id);
     productIds.push(id);

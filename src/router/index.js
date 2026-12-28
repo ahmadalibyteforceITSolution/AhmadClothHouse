@@ -8,13 +8,13 @@ const routes = [
     name: 'home',
     component: () => import('../views/Home.vue'),
     meta: {
-      title: 'Ahmad Clothes House | Luxury Pakistani Designer Suits & Lawn 2026',
-      description: 'Shop original Pakistani designer suits, unstitched lawn, premium pret, and luxury bridal couture online at Ahmad Clothes House with worldwide delivery.',
+      title: 'Winter Collection 2026 Unstitched Suits Pakistan | Maria.B, Sana Safinaz & Saya Khaddar — Ahmad Cloth House',
+      description: 'Shop 107 original winter unstitched suits in Pakistan — Saya Printed Khaddar 3-Piece (PKR 2,499), Sana Safinaz Mahay & Muzlin Winter 2026, and Maria.B Embroidered Twill Linen & Velvet. Order via WhatsApp +92 324 4902607.',
       robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Ahmad Clothes House",
+        "name": "Ahmad Cloth House",
         "url": "https://ahmad-cloths.vercel.app"
       }
     }

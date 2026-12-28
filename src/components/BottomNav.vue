@@ -1,142 +1,71 @@
 <template>
-  <nav class="shopify-bottom-nav">
-    <router-link to="/" class="nav-item" :class="{ 'active': route.path === '/' }">
-      <font-awesome-icon icon="fa-solid fa-house" class="nav-icon" />
-      <span class="nav-label">Home</span>
-    </router-link>
-
-    <router-link to="/shop" class="nav-item" :class="{ 'active': route.path.startsWith('/shop') }">
-      <font-awesome-icon icon="fa-solid fa-bag-shopping" class="nav-icon" />
-      <span class="nav-label">Shop</span>
-    </router-link>
-
-    <button @click="cart.openDrawer()" class="nav-item relative cursor-pointer" :class="{ 'active': cart.isDrawerOpen }">
-      <font-awesome-icon icon="fa-solid fa-cart-shopping" class="nav-icon" />
-      <span v-if="cartCount > 0" class="cart-badge">{{ cartCount }}</span>
-      <span class="nav-label">Cart</span>
+  <nav class="saya-bottom-bar" aria-label="Quick store actions">
+    <button type="button" class="saya-bottom-item" @click="scrollTop">
+      <span>&#8593;</span>
+      <span>Top</span>
     </button>
-
-    <router-link to="/favorites" class="nav-item relative" :class="{ 'active': route.path === '/favorites' }">
-      <font-awesome-icon icon="fa-solid fa-heart" class="nav-icon" />
-      <span v-if="favCount > 0" class="cart-badge">{{ favCount }}</span>
-      <span class="nav-label">Wishlist</span>
-    </router-link>
-
-    
+    <button type="button" class="saya-bottom-item" @click="toggleFilter">
+      <span>&#9776;</span>
+      <span>Filter</span>
+    </button>
+    <button type="button" class="saya-bottom-item" @click="cart.openDrawer('cart')">
+      <span>&#128717; ({{ cart.totalItems }})</span>
+      <span>Bag</span>
+    </button>
+    <a
+      class="saya-bottom-item saya-bottom-item--wa"
+      :href="waHref"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>&#9993;</span>
+      <span>WhatsApp</span>
+    </a>
+    <button type="button" class="saya-bottom-item" @click="focusSearch">
+      <span>&#128269;</span>
+      <span>Search</span>
+    </button>
   </nav>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useCartStore } from '../stores/cart'
-import { useFavoritesStore } from '../stores/favorites'
+import { useCatalogFilterStore } from '../stores/catalogFilter'
+import { waUrl } from '../constants/winterCatalog'
 
+const router = useRouter()
 const route = useRoute()
 const cart = useCartStore()
-const favorites = useFavoritesStore()
+const filterStore = useCatalogFilterStore()
 
-const cartCount = computed(() => cart.totalItems)
-const favCount = computed(() => favorites.totalFavorites)
-</script>
+const waHref = waUrl('Assalam-o-Alaikum Ahmad Cloth House, I want to order from your Winter Collection 2026.')
 
-<style scoped>
-/* ── Shopify-style bottom nav ─────────────────────────── */
-.shopify-bottom-nav {
-  display: none;
+function scrollTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-@media (max-width: 767px) {
-  .shopify-bottom-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10000;
-    background: #ffffff;
-    border-top: 1px solid #E5E7EB;
-    padding: 8px 0;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));
-    justify-content: space-around;
-    align-items: center;
+async function toggleFilter() {
+  if (route.path !== '/' && !route.path.startsWith('/shop')) {
+    await router.push('/')
   }
+  filterStore.toggleFilterPanel()
+  setTimeout(() => {
+    const el = document.getElementById('winter-collection')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, 60)
 }
 
-.dark .shopify-bottom-nav {
-  background: #111111;
-  border-top-color: #222222;
+async function focusSearch() {
+  if (route.path !== '/' && !route.path.startsWith('/shop')) {
+    await router.push('/')
+  }
+  setTimeout(() => {
+    const input = document.getElementById('sayaSearchInput')
+    if (input) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      input.focus()
+    }
+  }, 60)
 }
-
-/* ── Nav Item ─────────────────────────────────────────── */
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  color: #9CA3AF;
-  text-decoration: none;
-  padding: 4px 12px;
-  border-radius: 6px;
-  transition: color 0.2s ease;
-  position: relative;
-}
-
-.nav-item.active {
-  color: #111111;
-}
-
-.dark .nav-item.active {
-  color: #ffffff;
-}
-
-.nav-item:hover {
-  color: #111111;
-}
-
-.dark .nav-item:hover {
-  color: #ffffff;
-}
-
-/* ── Icon ─────────────────────────────────────────────── */
-.nav-icon {
-  font-size: 18px;
-  transition: transform 0.2s ease;
-}
-
-.nav-item.active .nav-icon {
-  transform: scale(1.1);
-}
-
-/* ── Label ────────────────────────────────────────────── */
-.nav-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* ── Badge ────────────────────────────────────────────── */
-.cart-badge {
-  position: absolute;
-  top: 0;
-  right: 4px;
-  background: #111111;
-  color: #ffffff;
-  font-size: 8px;
-  font-weight: 800;
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-}
-
-.dark .cart-badge {
-  background: #B8860B;
-  border-color: #111111;
-}
-</style>
+</script>

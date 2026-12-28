@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="min-h-screen bg-[#f7f7f5] dark:bg-[#0c0a09] py-8 sm:py-12 px-4 sm:px-6 font-sans text-stone-900 dark:text-stone-100 print:bg-white print:p-0 print:text-black">
     <!-- Non-print Actions Bar -->
     <div class="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 print:hidden">
@@ -76,7 +76,7 @@
               Haute Couture & Atelier • Wholesale & Retail
             </p>
             <p class="text-xs text-stone-500 dark:text-stone-400 mt-2 print:text-stone-600 leading-relaxed">
-              Helpline: <strong>0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong>+92 341 6887454</strong><br />
+              Helpline: <strong>0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong>+92 324 4902607</strong><br />
               Email: ahmadalihafeez26@gmail.com &nbsp;|&nbsp; Lahore, Pakistan
             </p>
           </div>
@@ -250,7 +250,7 @@
           </div>
 
           <div class="text-xs text-stone-400">
-            Helpline: <strong class="text-stone-800 dark:text-stone-200">0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong class="text-stone-800 dark:text-stone-200">+92 341 6887454</strong>
+            Helpline: <strong class="text-stone-800 dark:text-stone-200">0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong class="text-stone-800 dark:text-stone-200">+92 324 4902607</strong>
           </div>
         </div>
       </div>
@@ -421,7 +421,7 @@ const downloadPDF = async () => {
 
 const whatsappShareUrl = computed(() => {
   const text = `Assalam-o-Alaikum Ahmad Clothes House, I am inquiring about my invoice #${orderDisplayId.value} for Rs. ${grandTotal.value.toLocaleString()}.`
-  return `https://wa.me/923416887454?text=${encodeURIComponent(text)}`
+  return `https://wa.me/923244902607?text=${encodeURIComponent(text)}`
 })
 </script>
 

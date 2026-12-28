@@ -1,0 +1,1377 @@
+/* ==========================================================================
+   Ahmad Cloth House — Exact SAYA (saya.pk) Visual Theme
+   Pure #FFFFFF Canvas · Montserrat Typography · #7A1F2E Burgundy Sale Accent
+   4-Column Sharp 2:3 Editorial Product Grid · Dual-Image Hover + Dots
+   ========================================================================== */
+
+:root {
+  --t4s-body-background: #FFFFFF;
+  --saya-sub-bg: #FAF9F7;
+  --saya-footer-bg: #F6F6F8;
+  --lz-background: #F5F5F5;
+  --heading-color: #222222;
+  --nav-ink: #111111;
+  --text-color: #4B4A4A;
+  --muted-color: #878787;
+  --compare-price-color: #696969;
+  --breadcrumb-color: #777777;
+  --sale-burgundy: #7A1F2E;
+  --sale-burgundy-hover: #5E1622;
+  --saya-green: #14432F;
+  --saya-green-hover: #0E3323;
+  --button-bg: #222222;
+  --button-hover: #000000;
+  --accent-cyan: #56CFE1;
+  --border-color: #E6E1E1;
+  --nav-border: #ECECEC;
+  --sub-border: #F1F1F1;
+  --footer-border: #E6E6E6;
+  --container-max: 1700px;
+  --transition: 220ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.saya-shell {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  background-color: var(--t4s-body-background);
+  color: var(--text-color);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding-bottom: 62px;
+}
+
+.saya-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+@media (min-width: 768px) {
+  .saya-container {
+    padding: 0 32px;
+  }
+}
+
+/* ==========================================================================
+   SAYA Multi-Row Header
+   ========================================================================== */
+.saya-header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--nav-border);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.saya-header-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 66px;
+  gap: 12px;
+}
+
+.saya-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.saya-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.saya-icon-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  color: var(--nav-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+  cursor: pointer;
+  transition: color var(--transition);
+  text-decoration: none;
+}
+
+.saya-icon-btn:hover {
+  color: var(--sale-burgundy);
+}
+
+.saya-bag-count {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--nav-ink);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.saya-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.saya-logo-main {
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--nav-ink);
+  text-transform: uppercase;
+}
+
+.saya-logo-sub {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--muted-color);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.saya-wa-header-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background-color: var(--saya-green);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.saya-wa-header-pill:hover {
+  background-color: var(--saya-green-hover);
+  color: #FFFFFF;
+}
+
+@media (min-width: 900px) {
+  .saya-wa-header-pill {
+    display: inline-flex;
+  }
+}
+
+.saya-tn-tops {
+  border-top: 1px solid var(--sub-border);
+  border-bottom: 1px solid var(--sub-border);
+  background-color: #FFFFFF;
+}
+
+.saya-tn-tops-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  scrollbar-width: none;
+}
+
+.saya-tn-tops-list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .saya-tn-tops-list {
+    gap: 36px;
+  }
+}
+
+.saya-top-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 13px 2px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-color);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+@media (min-width: 768px) {
+  .saya-top-tab {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+  }
+}
+
+.saya-top-tab:hover,
+.saya-top-tab.is-active {
+  color: var(--nav-ink);
+  border-bottom-color: var(--nav-ink);
+}
+
+.saya-tn-sub {
+  background-color: var(--saya-sub-bg);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.saya-tn-sub-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow-x: auto;
+  list-style: none;
+  margin: 0;
+  padding: 10px 14px;
+  scrollbar-width: none;
+}
+
+.saya-tn-sub-list::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .saya-tn-sub-list {
+    gap: 28px;
+  }
+}
+
+.saya-sub-link {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--heading-color);
+  white-space: nowrap;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.saya-sub-link:hover {
+  color: var(--sale-burgundy);
+}
+
+.saya-sub-link--sale {
+  color: var(--sale-burgundy);
+  font-weight: 700;
+}
+
+/* Mobile Slide Drawer Nav */
+.saya-mobile-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  background-color: #FFFFFF;
+  z-index: 150;
+  transform: translateX(-100%);
+  transition: transform 280ms ease;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+}
+
+.saya-mobile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.saya-mobile-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--nav-border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--heading-color);
+}
+
+.saya-mobile-drawer-links {
+  list-style: none;
+  margin: 0;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.saya-mobile-drawer-links a,
+.saya-mobile-drawer-links button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--sub-border);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--heading-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Collection Header, Breadcrumbs, Horizontal Pill Strip & 3-Zone Toolbar
+   ========================================================================== */
+.collection-hero {
+  padding: 20px 0 12px;
+  text-align: center;
+}
+
+.breadcrumbs {
+  font-size: 11px;
+  color: var(--breadcrumb-color);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.breadcrumbs a:hover {
+  color: var(--nav-ink);
+}
+
+.collection-title {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600;
+  color: var(--heading-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+}
+
+.collection-intro {
+  max-width: 780px;
+  margin: 0 auto 18px;
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.saya-pill-strip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scrollbar-width: none;
+}
+
+@media (min-width: 1024px) {
+  .saya-pill-strip {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+.saya-pill-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.saya-pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.saya-pill:hover {
+  border-color: var(--nav-ink);
+}
+
+.saya-pill.is-active {
+  background-color: var(--nav-ink);
+  color: #FFFFFF;
+  border-color: var(--nav-ink);
+}
+
+.saya-pill--sale.is-active {
+  background-color: var(--sale-burgundy);
+  border-color: var(--sale-burgundy);
+}
+
+/* 3-Zone SAYA Toolbar */
+.saya-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--nav-border);
+  border-bottom: 1px solid var(--nav-border);
+  margin-bottom: 22px;
+}
+
+@media (min-width: 768px) {
+  .saya-toolbar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.saya-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.saya-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.saya-filter-btn:hover {
+  border-color: var(--nav-ink);
+}
+
+.saya-search-input {
+  padding: 7px 12px;
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  width: 190px;
+  outline: none;
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+}
+
+.saya-search-input:focus {
+  border-color: var(--nav-ink);
+}
+
+.saya-total-products {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .saya-total-products {
+    display: block;
+  }
+}
+
+.saya-total-products strong {
+  color: var(--heading-color);
+}
+
+.saya-toolbar-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.saya-sort-select {
+  padding: 7px 12px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  outline: none;
+}
+
+.saya-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  background-color: var(--saya-sub-bg);
+  border: 1px solid var(--nav-border);
+  text-align: left;
+}
+
+.saya-filter-field label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-color);
+  margin-bottom: 6px;
+}
+
+.saya-filter-field select,
+.saya-filter-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Exact SAYA 4-Column Sharp 2:3 Product Grid
+   ========================================================================== */
+.saya-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 10px;
+  row-gap: 24px;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .saya-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 18px;
+    row-gap: 30px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .saya-grid {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+    row-gap: 32px;
+  }
+}
+
+.saya-card {
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.saya-card-media {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background-color: var(--lz-background);
+  overflow: hidden;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.saya-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: opacity 340ms ease, transform 650ms ease;
+}
+
+.saya-card-media .saya-img-1 {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
+
+.saya-card-media .saya-img-2 {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.saya-card:hover .saya-card-media.has-dual .saya-img-2,
+.saya-card-media.show-img-2 .saya-img-2 {
+  opacity: 1;
+}
+
+.saya-card:hover .saya-card-media img {
+  transform: scale(1.03);
+}
+
+.saya-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 4px 8px;
+  background-color: var(--sale-burgundy);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 0;
+  line-height: 1.1;
+}
+
+.saya-badge--brand {
+  background-color: #222222;
+}
+
+.saya-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  background-color: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+}
+
+.saya-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-color: rgba(17, 17, 17, 0.35);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.saya-dot.is-active {
+  background-color: #111111;
+  transform: scale(1.25);
+}
+
+.saya-one {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #141414;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.saya-one:hover {
+  background-color: #141414;
+  color: #FFFFFF;
+}
+
+.saya-one.is-added {
+  background-color: var(--saya-green);
+  color: #FFFFFF;
+}
+
+.saya-card-info {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.saya-card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--heading-color);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .saya-card-title {
+    font-size: 14px;
+  }
+}
+
+.saya-card-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.saya-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.saya-price-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.saya-price-del {
+  font-size: 12px;
+  color: var(--compare-price-color);
+  text-decoration: line-through;
+}
+
+.saya-price-ins {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sale-burgundy);
+  text-decoration: none;
+}
+
+.saya-price-regular {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.saya-rating {
+  font-size: 11px;
+  color: var(--saya-green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.saya-card-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.saya-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 8px;
+  background-color: var(--button-bg);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--button-bg);
+  transition: background-color var(--transition);
+  text-align: center;
+  text-decoration: none;
+}
+
+.saya-btn-wa:hover {
+  background-color: var(--saya-green);
+  border-color: var(--saya-green);
+  color: #FFFFFF;
+}
+
+.saya-btn-view {
+  padding: 7px 9px;
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  border: 1px solid var(--border-color);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.saya-btn-view:hover {
+  border-color: var(--nav-ink);
+  background-color: var(--saya-sub-bg);
+}
+
+/* ==========================================================================
+   Multi-Page Pagination Bar
+   ========================================================================== */
+.saya-pagination-wrap {
+  margin: 42px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.saya-pagination-info {
+  font-size: 12px;
+  color: var(--muted-color);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.saya-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.page-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--nav-ink);
+  background-color: var(--saya-sub-bg);
+}
+
+.page-btn.is-active {
+  background-color: var(--nav-ink);
+  color: #FFFFFF;
+  border-color: var(--nav-ink);
+}
+
+.page-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Price Guide, Lead Capture & SEO FAQ Sections
+   ========================================================================== */
+.saya-section {
+  padding: 48px 0;
+  border-top: 1px solid var(--nav-border);
+  text-align: left;
+}
+
+.saya-section--tinted {
+  background-color: var(--saya-sub-bg);
+}
+
+.saya-section-heading {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  color: var(--heading-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+}
+
+.saya-section-sub {
+  font-size: 13px;
+  color: var(--muted-color);
+  margin: 0 0 24px;
+  max-width: 680px;
+}
+
+.saya-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 960px) {
+  .saya-two-col {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+  }
+}
+
+.saya-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+}
+
+.saya-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.saya-table th,
+.saya-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--sub-border);
+}
+
+.saya-table th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--saya-footer-bg);
+  color: var(--heading-color);
+}
+
+.saya-lead-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  padding: 24px;
+}
+
+.saya-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 540px) {
+  .saya-form-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.saya-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 13px;
+  outline: none;
+}
+
+.saya-input:focus {
+  border-color: var(--nav-ink);
+}
+
+.saya-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  background-color: var(--button-bg);
+  color: #FFFFFF;
+  border: 1px solid var(--button-bg);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition);
+}
+
+.saya-btn-primary:hover {
+  background-color: var(--button-hover);
+  color: #FFFFFF;
+}
+
+.saya-btn-green {
+  background-color: var(--saya-green);
+  border-color: var(--saya-green);
+}
+
+.saya-btn-green:hover {
+  background-color: var(--saya-green-hover);
+  border-color: var(--saya-green-hover);
+}
+
+.saya-faq-list {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.saya-faq-item {
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+}
+
+.saya-faq-q {
+  width: 100%;
+  padding: 15px 18px;
+  background: transparent;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--heading-color);
+  cursor: pointer;
+}
+
+.saya-faq-a {
+  padding: 12px 18px 16px;
+  font-size: 13px;
+  color: var(--text-color);
+  border-top: 1px solid var(--sub-border);
+}
+
+/* ==========================================================================
+   Exact SAYA Footer (#F6F6F8) & Fixed Bottom Quick Toolbar
+   ========================================================================== */
+.saya-footer {
+  background-color: var(--saya-footer-bg);
+  border-top: 1px solid var(--footer-border);
+  padding: 48px 0 28px;
+  color: var(--muted-color);
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.saya-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .saya-footer-grid {
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+  }
+}
+
+.saya-footer h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--heading-color);
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.saya-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.saya-footer a:hover {
+  color: var(--accent-cyan);
+}
+
+.saya-newsletter-row {
+  display: flex;
+  gap: 0;
+  margin-top: 12px;
+}
+
+.saya-newsletter-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #000000;
+  background-color: #FFFFFF;
+  color: var(--heading-color);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.saya-newsletter-row button {
+  padding: 10px 16px;
+  background-color: #222222;
+  color: #FFFFFF;
+  border: 1px solid #000000;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.saya-newsletter-row button:hover {
+  background-color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #111111;
+}
+
+.saya-footer-bottom {
+  padding-top: 18px;
+  border-top: 1px solid var(--footer-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.saya-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 54px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.saya-bottom-item {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--heading-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.saya-bottom-item:hover {
+  color: var(--sale-burgundy);
+}
+
+.saya-bottom-item--wa {
+  color: var(--saya-green);
+}
+
+/* ==========================================================================
+   Bag Drawer, 2-Image Quick-View Modal & Toast
+   ========================================================================== */
+.saya-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.52);
+  z-index: 130;
+}
+
+.bag-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  background-color: #FFFFFF;
+  z-index: 145;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 280ms ease;
+}
+
+.bag-drawer.is-open {
+  transform: translateX(0);
+}
+
+.bag-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.bag-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--heading-color);
+}
+
+.bag-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.bag-item {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--sub-border);
+}
+
+.bag-item img {
+  width: 68px;
+  height: 102px;
+  object-fit: cover;
+  object-position: top center;
+  background-color: var(--lz-background);
+}
+
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  margin-top: 6px;
+}
+
+.qty-controls button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background-color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qty-controls span {
+  min-width: 26px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bag-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--nav-border);
+  background-color: var(--saya-footer-bg);
+}
+
+.qv-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(880px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #FFFFFF;
+  z-index: 155;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.qv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .qv-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.qv-gallery {
+  background-color: var(--lz-background);
+}
+
+.qv-main-img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.qv-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--sub-border);
+}
+
+.qv-thumb {
+  border: 2px solid transparent;
+  padding: 0;
+  background: transparent;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.qv-thumb.is-active,
+.qv-thumb:hover {
+  border-color: var(--nav-ink);
+  opacity: 1;
+}
+
+.qv-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.qv-details {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saya-toast {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #111111;
+  color: #FFFFFF;
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  z-index: 170;
+}
