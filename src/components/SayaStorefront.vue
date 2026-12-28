@@ -81,14 +81,13 @@
             <span>Filter</span>
           </button>
           <label for="sayaSearchInput" class="sr-only">Search by brand, SKU, or fabric</label>
-          <div style="position:relative; display:inline-flex; align-items:center;">
+          <div class="saya-search-wrap">
             <font-awesome-icon icon="fa-solid fa-magnifying-glass" style="position:absolute; left:10px; font-size:11px; color:var(--muted-color); pointer-events:none;" />
             <input
               id="sayaSearchInput"
               v-model="filterStore.search"
               type="search"
               class="saya-search-input"
-              style="padding-left:30px;"
               placeholder="Search brand, fabric..."
               @input="filterStore.page = 1"
             />
