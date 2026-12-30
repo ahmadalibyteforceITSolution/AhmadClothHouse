@@ -1,226 +1,253 @@
 <template>
-  <div class="about-page min-h-screen bg-white transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
+  <div class="about-page min-h-screen bg-white text-[#4B4A4A] pb-20">
 
-    <!-- ══════════ MASTHEAD ══════════ -->
-    <header class="pt-10 sm:pt-14 pb-12 px-6 sm:px-10 lg:px-14 border-b border-stone-200/70 dark:border-white/10 text-center max-w-4xl mx-auto">
-      <!-- Breadcrumb -->
-      <nav class="flex items-center justify-center gap-2 text-[11px] text-stone-400 uppercase tracking-widest mb-6">
-        <router-link to="/" class="hover:text-black dark:hover:text-white transition-colors">Home</router-link>
-        <span>&rsaquo;</span>
-        <span class="text-[#1A1A1A] font-semibold tracking-wider">The House Heritage</span>
-      </nav>
+    <!-- Clean Unified Storefront Masthead -->
+    <header class="bg-[#F7F7F7] border-b border-[#E8E8E8] py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <nav class="flex items-center justify-center gap-2 text-[11px] text-[#6E6E6E] uppercase tracking-widest mb-5" aria-label="Breadcrumb">
+          <router-link to="/" class="hover:text-[#1A1A1A] transition-colors">Home</router-link>
+          <span>/</span>
+          <span class="text-[#1A1A1A] font-semibold">About Us</span>
+        </nav>
 
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F7F7F7] border border-[#E8E8E8] mb-4">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] animate-pulse"></span>
-        <span class="text-[9px] uppercase font-bold tracking-[0.35em] text-[#1A1A1A]">Lahore Atelier Heritage</span>
+        <span class="inline-block px-3.5 py-1 bg-white border border-[#E8E8E8] text-[10px] font-bold uppercase tracking-[0.25em] text-[#1A1A1A] mb-4">
+          Ahmad Cloth House · Lahore, Pakistan
+        </span>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1A1A1A] tracking-tight leading-tight mb-4">
+          Authentic Pakistani Unstitched Fabrics, Transparent Pricing
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#6E6E6E] max-w-2xl mx-auto leading-relaxed">
+          Based at Bagrian Chowk, Lahore, Ahmad Cloth House curates 100% original Pakistani winter unstitched collections from Saya, Maria.B, and Sana Safinaz with verified PKR retail pricing and fast nationwide Cash on Delivery.
+        </p>
+
+        <!-- Key Trust Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto mt-10">
+          <div class="bg-white border border-[#E8E8E8] p-5">
+            <p class="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">107+</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6E] mt-1">Original Winter Suits</p>
+          </div>
+          <div class="bg-white border border-[#E8E8E8] p-5">
+            <p class="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">100%</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6E] mt-1">Verified Brand Originals</p>
+          </div>
+          <div class="bg-white border border-[#E8E8E8] p-5">
+            <p class="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">2-4 Days</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6E] mt-1">Nationwide COD Delivery</p>
+          </div>
+          <div class="bg-white border border-[#E8E8E8] p-5">
+            <p class="text-2xl sm:text-3xl font-bold text-[#1A1A1A]">7 Days</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6E] mt-1">Hassle-Free Exchange</p>
+          </div>
+        </div>
       </div>
-
-      <!-- Main Headline -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-sans font-normal tracking-tight text-stone-900 dark:text-white mb-4">
-        The Art of Pakistani Couture
-      </h1>
-
-      <p class="text-xs sm:text-sm md:text-base text-stone-500 dark:text-stone-400 font-light max-w-2xl mx-auto leading-relaxed">
-        Reviving ancestral Mughal weaving, delicate resham embroideries, and master tailoring to craft enduring wardrobe treasures for modern royalty across the globe.
-      </p>
     </header>
 
-    <!-- ══════════ HERO SPLIT STORY ══════════ -->
-    <section class="max-w-7xl mx-auto py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        <!-- Left Text Narrative -->
-        <div class="lg:col-span-6 space-y-6">
-          <span class="text-[9.5px] font-bold uppercase tracking-[0.35em] text-[#6E6E6E] block">Our Genesis</span>
-          
-          <h2 class="text-2xl sm:text-4xl font-sans font-normal text-stone-900 dark:text-white leading-tight">
-            Rooted in Lahore, Cherished Across Continents
+    <!-- Our Story & Heritage Split -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E]">Our Story</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[#1A1A1A] leading-snug">
+            Rooted in Lahore's Textile Heritage, Built for Modern Online Shopping
           </h2>
-          
-          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 font-light leading-relaxed">
-            Headquartered at the historic fashion crossroads of Bagrian Chowk, Lahore, <strong>Ahmad Clothes House</strong> was founded with an unyielding devotion to artisanal textile excellence. We curate the highest thread-count Swiss lawns, luminous pure silk chiffons, and intricate hand-embellished velvets.
+          <p class="text-sm sm:text-[15px] text-[#4B4A4A] leading-7">
+            <strong>Ahmad Cloth House</strong> (Ahmad Premium Fabrics) was established at <strong>Bagrian Chowk, Near Afzal Electronics (Front), Lahore</strong> with a straightforward mission: to make genuine Pakistani designer unstitched fabrics accessible online with complete honesty. Too many online shoppers face inflated prices, misleading stock photos, or low-grade replicas. We built our store to eliminate that guesswork.
           </p>
-          
-          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 font-light leading-relaxed">
-            Every motif in our unstitched and pret collections represents hundreds of hours of delicate handwork by master needleworkers, celebrating Pakistan's rich textile legacy with a modern editorial sensibility.
+          <p class="text-sm sm:text-[15px] text-[#4B4A4A] leading-7">
+            Every single suit in our Winter Collection 2026 catalog is photographed accurately with two-angle brand imagery, labeled with its official design code (SKU), and listed with verified original PKR retail pricing alongside seasonal discounts. Whether you are shopping for comfortable daily khaddar wear, embroidered twill linen formals, or luxury winter velvet for family weddings, you receive the exact authentic textile you see on screen.
           </p>
-
-          <!-- Metrics / Numbers -->
-          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-stone-200 dark:border-white/10">
-            <div>
-              <h4 class="text-2xl sm:text-3xl font-sans font-bold text-stone-900 dark:text-white text-[#1A1A1A]">5,000+</h4>
-              <p class="text-[9.5px] text-stone-500 dark:text-stone-400 font-semibold uppercase tracking-wider mt-1">Curated Silhouettes</p>
-            </div>
-            <div>
-              <h4 class="text-2xl sm:text-3xl font-sans font-bold text-stone-900 dark:text-white text-[#1A1A1A]">30+</h4>
-              <p class="text-[9.5px] text-stone-500 dark:text-stone-400 font-semibold uppercase tracking-wider mt-1">Countries Served</p>
-            </div>
-            <div>
-              <h4 class="text-2xl sm:text-3xl font-sans font-bold text-stone-900 dark:text-white text-[#1A1A1A]">100%</h4>
-              <p class="text-[9.5px] text-stone-500 dark:text-stone-400 font-semibold uppercase tracking-wider mt-1">Authentic Craft</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Photo Showcase -->
-        <div class="lg:col-span-6 relative">
-          <div class="aspect-[4/5] rounded-none overflow-hidden border border-stone-200/80 dark:border-white/10 shadow-2xl bg-stone-100 dark:bg-stone-900">
-            <img 
-              :src="Hero2 || DEFAULT_IMAGE" 
-              alt="Artisanal Handcrafting at Ahmad Clothes House Atelier"
-              class="w-full h-full object-cover"
-              @error="(e) => e.target.src = DEFAULT_IMAGE"
-            />
-          </div>
-          <div class="absolute -bottom-6 -left-4 sm:left-6 bg-stone-950/90 backdrop-blur-md p-4 sm:p-5 rounded-xl border border-[#E8E8E8] text-white shadow-xl max-w-xs">
-            <div class="flex items-center gap-2 text-[#1A1A1A] text-[9px] font-bold uppercase tracking-widest mb-1">
-              <span>◆</span>
-              <span>Master Atelier</span>
-            </div>
-            <p class="text-xs text-stone-300 font-light">
-              Crafted in limited seasonal editions using heirloom hand-loom techniques.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════ THREE PILLARS OF EXCELLENCE ══════════ -->
-    <section class="bg-[#F7F7F7] py-20 px-4 sm:px-6 lg:px-8 border-y border-stone-200/80 dark:border-white/10">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#6E6E6E]">Our Guiding Values</span>
-          <h2 class="text-2xl sm:text-4xl font-sans font-normal text-stone-900 dark:text-white">
-            The Pillars of Ahmad Clothes House
-          </h2>
-          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-            Every garment that leaves our atelier carries an unyielding commitment to heritage, authenticity, and precision.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Pillar 1 -->
-          <div class="p-8 bg-white rounded-none border border-stone-200/70 dark:border-white/10 shadow-sm space-y-4 hover:border-[#1A1A1A] transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-full bg-[#F7F7F7] text-[#1A1A1A] flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-              <font-awesome-icon :icon="['fas', 'gem']" />
-            </div>
-            <h3 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">
-              Heirloom Quality Weaves
-            </h3>
-            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-light">
-              We reject fleeting synthetics in favor of long-staple Egyptian and Swiss cotton lawn, pure silk organza, and natural chiffon that breathe and drape effortlessly.
-            </p>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="p-8 bg-white rounded-none border border-stone-200/70 dark:border-white/10 shadow-sm space-y-4 hover:border-[#1A1A1A] transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-full bg-[#F7F7F7] text-[#1A1A1A] flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-              <font-awesome-icon :icon="['fas', 'hand-holding-heart']" />
-            </div>
-            <h3 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">
-              Ethical Artisan Guilds
-            </h3>
-            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-light">
-              We empower generational needlecrafters across Punjab, ensuring fair living wages, dignified studios, and preserving ancient zardozi and dabka traditions.
-            </p>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="p-8 bg-white rounded-none border border-stone-200/70 dark:border-white/10 shadow-sm space-y-4 hover:border-[#1A1A1A] transition-all duration-300 group">
-            <div class="w-12 h-12 rounded-full bg-[#F7F7F7] text-[#1A1A1A] flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-              <font-awesome-icon :icon="['fas', 'globe']" />
-            </div>
-            <h3 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">
-              Global Concierge & Express Delivery
-            </h3>
-            <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed font-light">
-              Delivering bespoke packages to USA, UK, Canada, UAE, and Europe with insured global express couriers and dedicated customer concierge support.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-        <!-- ══════════ AUTHENTIC BRAND PORTFOLIO & LAHORE SHOWROOM ══════════ -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-        <article class="space-y-4">
-          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#6E6E6E] block">Verified Designer Stockist</span>
-          <h2 class="text-2xl sm:text-3xl font-sans font-normal text-stone-900 dark:text-white">
-            100% Original Winter Collection 2026 - Saya, Maria.B &amp; Sana Safinaz
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
-            At Ahmad Cloth House, every unstitched suit in our active Winter Collection 2026 is sourced directly from verified Pakistani designer houses. Our catalog currently features <strong>107+ authentic winter designs</strong>, including 46 Saya Khaddar 2-piece and 3-piece unstitched suits, 39 Maria.B M.Prints twill linen, winter khaddar, and embroidered velvet ensembles, and 22 Sana Safinaz Mahay and Muzlin winter shawl suits.
-          </p>
-          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
-            Unlike generic marketplaces that blur original pricing or substitute replica fabrics, every product at Ahmad Cloth House displays its exact official brand SKU code, verified fabric composition, real two-angle brand photography, and transparent PKR retail pricing - with compare-at sale prices clearly shown.
-          </p>
-        </article>
-
-        <article class="space-y-4">
-          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#6E6E6E] block">Bagrian Chowk, Lahore &amp; Nationwide COD</span>
-          <h2 class="text-2xl sm:text-3xl font-sans font-normal text-stone-900 dark:text-white">
-            Fast Cash on Delivery Across Pakistan &amp; Worldwide Dispatch
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
-            Visit our physical boutique at <strong>Bagrian Chowk, Near Afzal Electronics (Front), Lahore</strong>, or order from anywhere in Pakistan with fast 2–4 working day Cash on Delivery across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Gujranwala, and Peshawar. We also accept Bank Transfer, JazzCash, and EasyPaisa for seamless checkout.
-          </p>
-          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
-            For overseas Pakistani clients in the UK, USA, Canada, Australia, and UAE, our concierge desk on WhatsApp (<strong>+92 324 4902607</strong>) provides live fabric videos, seasonal styling advice, bulk family wedding set bookings, and insured international DHL and FedEx delivery.
-          </p>
-        </article>
-      </div>
-    </section>
-
-        <!-- ══════════ ECOMMERCE COLLECTION INTERLINKS ══════════ -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
-      <div class="border-t border-[#E8E8E8] pt-10">
-        <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-4">Shop By Brand &amp; Category</p>
-        <div class="flex flex-wrap gap-2.5">
-          <router-link to="/shop" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">All Winter Suits</router-link>
-          <router-link to="/shop/Saya" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Saya Khaddar</router-link>
-          <router-link to="/shop/Maria.B" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Maria.B Winter</router-link>
-          <router-link to="/shop/Sana%20Safinaz" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Sana Safinaz</router-link>
-          <router-link to="/shop/Khaddar" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">3 Piece Khaddar</router-link>
-          <router-link to="/shop/Velvet" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Winter Velvet</router-link>
-          <router-link to="/shop/Sale" class="px-4 py-2 border border-[#B01C2E] bg-white hover:bg-[#B01C2E] hover:text-white text-xs font-semibold uppercase tracking-wider text-[#B01C2E] transition-colors">Winter Sale</router-link>
-          <router-link to="/blog" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Style Journal</router-link>
-          <router-link to="/contact" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Contact &amp; COD</router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ CTA EDITORIAL BANNER ══════════ -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 sm:mt-24 text-center">
-      <div class="p-10 sm:p-14 rounded-none bg-[#141414] text-white border border-[#E8E8E8] shadow-2xl relative overflow-hidden">
-        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#1A1A1A] block">Discover The Collection</span>
-          
-          <h2 class="text-2xl sm:text-4xl font-sans font-light text-white leading-tight">
-            Embrace the Radiance of Haute Couture
-          </h2>
-          
-          <p class="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-            Experience our latest seasonal unstitched lawn, festive velvet edits, and bespoke bridal ensembles.
-          </p>
-          
-          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <router-link 
-              to="/shop" 
-              class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black text-xs font-bold uppercase tracking-[0.25em] rounded-full hover:brightness-110 transition-all shadow-md hover:scale-105 cursor-pointer"
+          <div class="flex flex-wrap gap-3 pt-2">
+            <router-link
+              to="/shop"
+              class="px-6 py-3 bg-[#1A1A1A] text-white text-xs font-bold uppercase tracking-[0.15em] hover:bg-black transition-colors no-underline"
             >
-              Explore Boutique Shop
+              Explore 107+ Suits
             </router-link>
-            
-            <router-link 
-              to="/contact" 
-              class="w-full sm:w-auto px-8 py-3.5 border border-white/20 text-white hover:border-[#D4AF37] hover:text-[#1A1A1A] text-xs font-bold uppercase tracking-[0.25em] rounded-full transition-all cursor-pointer"
+            <a
+              href="https://wa.me/923244902607?text=Assalam-o-Alaikum%20Ahmad%20Cloth%20House%2C%20I%20would%20like%20to%20inquire%20about%20your%20Winter%20Collection%202026."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-[0.15em] hover:bg-[#1ebe5d] transition-colors inline-flex items-center gap-2 no-underline"
             >
-              Consult With Our Atelier
-            </router-link>
+              <font-awesome-icon :icon="['fab', 'whatsapp']" class="text-sm" />
+              <span>WhatsApp +92 324 4902607</span>
+            </a>
           </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="border border-[#E8E8E8] bg-[#F7F7F7] overflow-hidden aspect-[3/4]">
+              <img
+                :src="showcaseImages[0]"
+                alt="Saya Khaddar Unstitched Winter 2026 at Ahmad Cloth House"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="border border-[#E8E8E8] bg-[#F7F7F7] overflow-hidden aspect-[3/4] mt-6">
+              <img
+                :src="showcaseImages[1]"
+                alt="Maria.B and Sana Safinaz Winter 2026 Suits at Ahmad Cloth House"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Brand Portfolio -->
+    <section class="bg-[#F7F7F7] border-y border-[#E8E8E8] py-14 sm:py-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-2">Official Winter 2026 Lineup</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-[#1A1A1A]">
+            Three Trusted Pakistani Designer Houses Under One Roof
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS.Saya }} Authentic Suits · PKR 1,799 - 3,499</span>
+              <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Saya Khaddar Unstitched</h3>
+              <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
+                Breathable, soft-finish 2-piece and 3-piece digitally printed winter khaddar suits with matching khaddar dupattas and dyed winter trousers. Ideal for everyday winter comfort across Pakistan with authentic brand selvage stamping.
+              </p>
+            </div>
+            <router-link to="/shop/Saya" class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A] hover:underline no-underline">
+              Shop Saya Khaddar →
+            </router-link>
+          </article>
+
+          <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Maria.B'] }} Authentic Suits · PKR 8,490 - 52,999</span>
+              <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Maria.B M.Prints &amp; Velvet</h3>
+              <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
+                Signature embroidered twill linen, winter khaddar with organza patches, and opulent micro-velvet formals with woven pashmina shawls. Complete original retail inclusions ready for bespoke winter wedding and formal tailoring.
+              </p>
+            </div>
+            <router-link to="/shop/Maria.B" class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A] hover:underline no-underline">
+              Shop Maria.B Winter →
+            </router-link>
+          </article>
+
+          <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Sana Safinaz'] }} Authentic Suits · PKR 3,299 - 18,499</span>
+              <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Sana Safinaz Mahay &amp; Muzlin</h3>
+              <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
+                Vibrant Mahay Winter printed linen sets and embroidered Muzlin Winter 3-piece ensembles paired with warm wool-blend and pashmina shawls. Celebrated for crisp print detail, lasting colorfastness, and effortless drape.
+              </p>
+            </div>
+            <router-link to="/shop/Sana%20Safinaz" class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A] hover:underline no-underline">
+              Shop Sana Safinaz →
+            </router-link>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Quality & Authenticity Promise -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-2xl mb-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-2">Why Customers Choose Us</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold text-[#1A1A1A]">
+          Our 4-Point Quality &amp; Service Standard
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="border border-[#E8E8E8] bg-white p-6">
+          <span class="text-xs font-bold text-[#6E6E6E] block mb-3">01</span>
+          <h3 class="text-sm font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Verified SKU Codes</h3>
+          <p class="text-xs text-[#6E6E6E] leading-6">
+            Every product lists its official manufacturer SKU and original selvage mark so you can confirm authenticity immediately upon delivery.
+          </p>
+        </div>
+
+        <div class="border border-[#E8E8E8] bg-white p-6">
+          <span class="text-xs font-bold text-[#6E6E6E] block mb-3">02</span>
+          <h3 class="text-sm font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Live Fabric Videos</h3>
+          <p class="text-xs text-[#6E6E6E] leading-6">
+            Want to inspect weave weight, embroidery thread, or shawl texture before ordering? Request a daylight video on WhatsApp +92 324 4902607.
+          </p>
+        </div>
+
+        <div class="border border-[#E8E8E8] bg-white p-6">
+          <span class="text-xs font-bold text-[#6E6E6E] block mb-3">03</span>
+          <h3 class="text-sm font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Nationwide COD &amp; Global</h3>
+          <p class="text-xs text-[#6E6E6E] leading-6">
+            Fast 2-4 working day Cash on Delivery across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan &amp; Peshawar, plus worldwide DHL/FedEx shipping.
+          </p>
+        </div>
+
+        <div class="border border-[#E8E8E8] bg-white p-6">
+          <span class="text-xs font-bold text-[#6E6E6E] block mb-3">04</span>
+          <h3 class="text-sm font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Pre-Dispatch Inspection</h3>
+          <p class="text-xs text-[#6E6E6E] leading-6">
+            Every unstitched 2-piece and 3-piece suit is checked for complete shirt, trouser, dupatta, and embroidery patches before protective packing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lahore Flagship Showroom & Direct Support -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 border border-[#E8E8E8] bg-[#F7F7F7] p-6 sm:p-10">
+        <div class="space-y-4">
+          <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E]">Visit Our Flagship Boutique</p>
+          <h2 class="text-2xl font-semibold text-[#1A1A1A]">Bagrian Chowk, Lahore Showroom</h2>
+          <p class="text-sm text-[#4B4A4A] leading-7">
+            Prefer shopping in person or booking wholesale winter sets? Visit Ahmad Cloth House at <strong>Bagrian Chowk, Near Afzal Electronics (Front), Lahore, Punjab 54000, Pakistan</strong>.
+          </p>
+          <div class="text-xs text-[#6E6E6E] space-y-1.5 pt-1">
+            <p><strong class="text-[#1A1A1A]">Hours:</strong> Monday - Saturday, 11:00 AM - 9:30 PM PKT (Sunday by appointment)</p>
+            <p><strong class="text-[#1A1A1A]">Phone &amp; WhatsApp:</strong> +92 324 4902607 (0324-4902607)</p>
+            <p><strong class="text-[#1A1A1A]">Payments:</strong> Cash on Delivery, Bank Transfer, JazzCash, EasyPaisa</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <router-link
+              to="/contact"
+              class="px-5 py-2.5 bg-[#1A1A1A] text-white text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors no-underline"
+            >
+              Contact &amp; Directions
+            </router-link>
+            <a
+              href="https://www.google.com/maps/place/Bagrian+Lahore,+Pakistan/@31.4239636,74.2874076,16z/data=!3m1!4b1!4m9!1m2!2m1!1sAhmad+Clothes+Bagrian+Chowk+Near+Afzal+Electronics+Lahore!3m5!1s0x3919012778655ebf:0x124fbfb4935dddf4!8m2!3d31.4263668!4d74.2971543!16s%2Fg%2F11c6_6shnr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 border border-[#1A1A1A] bg-white text-[#1A1A1A] text-xs font-bold uppercase tracking-wider hover:bg-[#1A1A1A] hover:text-white transition-colors no-underline"
+            >
+              Open Google Maps →
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#E8E8E8] p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-2">Shop By Brand &amp; Category</p>
+            <h3 class="text-lg font-semibold text-[#1A1A1A] mb-3">Quick Links to Our Store</h3>
+            <p class="text-xs text-[#6E6E6E] leading-6 mb-5">
+              Jump directly to any active Winter Collection 2026 category or read our Pakistani fabric care and styling guides.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <router-link to="/shop" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">All 107+ Suits</router-link>
+              <router-link to="/shop/Saya" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">Saya Khaddar</router-link>
+              <router-link to="/shop/Maria.B" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">Maria.B Winter</router-link>
+              <router-link to="/shop/Sana%20Safinaz" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">Sana Safinaz</router-link>
+              <router-link to="/shop/Khaddar" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">3P Khaddar</router-link>
+              <router-link to="/shop/Velvet" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">Winter Velvet</router-link>
+              <router-link to="/shop/Sale" class="px-3.5 py-2 border border-[#B01C2E] text-[#B01C2E] hover:bg-[#B01C2E] hover:text-white text-xs font-semibold uppercase tracking-wider no-underline">Winter Sale</router-link>
+              <router-link to="/blog" class="px-3.5 py-2 border border-[#E8E8E8] hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] no-underline">Style Journal</router-link>
+            </div>
+          </div>
+          <p class="text-[11px] text-[#6E6E6E] pt-3 border-t border-[#E8E8E8]">
+            Need wholesale volume pricing on 10+ suits? Contact <a href="mailto:ahmadalihafeez26@gmail.com" class="text-[#1A1A1A] font-semibold underline">ahmadalihafeez26@gmail.com</a>.
+          </p>
         </div>
       </div>
     </section>
@@ -229,8 +256,10 @@
 </template>
 
 <script setup>
-import Hero1 from "../assets/ai_new/hero_collage_1.jpg"
-import Hero2 from "../assets/ai_new/hero_collage_2.jpg"
+import { WINTER_PRODUCTS, BRAND_COUNTS } from '../constants/winterCatalog'
 
-const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200'
+const showcaseImages = [
+  WINTER_PRODUCTS.find(p => p.brand === 'Saya')?.image || 'https://ahmad-cloths.vercel.app/og-image.png',
+  WINTER_PRODUCTS.find(p => p.brand === 'Maria.B')?.image || 'https://ahmad-cloths.vercel.app/og-image.png'
+]
 </script>
