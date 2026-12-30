@@ -451,11 +451,12 @@
 
 <script setup>
 import Swal from 'sweetalert2'
-import { computed, watch, ref, onMounted } from 'vue'
+import { computed, watch, ref, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProductsStore } from '../stores/products'
 import { useCartStore } from '../stores/cart'
 import { useFavoritesStore } from '../stores/favorites'
+import { useReviewsStore } from '../stores/reviews'
 import ProductCard from '../components/ProductCard.vue'
 import ReviewSection from '../components/ReviewSection.vue'
 
@@ -465,6 +466,7 @@ const router = useRouter()
 const cart = useCartStore()
 const favorites = useFavoritesStore()
 const productStore = useProductsStore()
+const reviewsStore = useReviewsStore()
 
 const product = computed(() => {
   const targetId = String(props.id || route.params.id)
@@ -610,6 +612,93 @@ const goToDetail = (nextProduct) => {
   router.push({ name: 'product-detail', params: { id: nid } })
 }
 
+const removeProductSchema = () => {
+  if (typeof document === 'undefined') return
+  const existing = document.querySelector('script[id="product-schema"]')
+  if (existing) existing.remove()
+}
+
+const updateProductSchema = (p, reviews = []) => {
+  if (typeof document === 'undefined') return
+  removeProductSchema()
+  if (!p) return
+
+  const BASE = 'https://ahmad-cloths.vercel.app'
+  const canonicalUrl = `${BASE}${route.path}`.replace(/\/$/, '') || BASE
+  const rawImages = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : [])
+  const resolvedImages = rawImages
+    .filter(Boolean)
+    .map(img => (img.startsWith('http://') || img.startsWith('https://') ? img : `${BASE}${img.startsWith('/') ? '' : '/'}${img}`))
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${canonicalUrl}#product`,
+    name: p.name,
+    sku: p.sku || String(p.id || p._id),
+    description: p.description || `Shop ${p.name} from Ahmad Cloth House 2026 Collection.`,
+    image: resolvedImages.length ? resolvedImages : [`${BASE}/og-image.png`],
+    brand: {
+      '@type': 'Brand',
+      name: p.brand || 'Ahmad Cloth House'
+    },
+    ...(p.category ? { category: p.category } : {}),
+    offers: {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'PKR',
+      price: String(p.price),
+      availability: p.inStock === false ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@id': `${BASE}/#store` }
+    }
+  }
+
+  // Only include aggregateRating & review when genuine visible reviews exist
+  const validReviews = (Array.isArray(reviews) ? reviews : []).filter(
+    r => r && Number(r.rating) >= 1 && Number(r.rating) <= 5
+  )
+  if (validReviews.length > 0) {
+    const avg = validReviews.reduce((sum, r) => sum + Number(r.rating), 0) / validReviews.length
+    schema.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: Number(avg.toFixed(1)),
+      reviewCount: validReviews.length,
+      bestRating: 5,
+      worstRating: 1
+    }
+    schema.review = validReviews.map(r => {
+      const entry = {
+        '@type': 'Review',
+        author: {
+          '@type': 'Person',
+          name: r.userName || 'Verified Customer'
+        },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: Number(r.rating),
+          bestRating: 5,
+          worstRating: 1
+        }
+      }
+      if (r.comment) entry.reviewBody = r.comment
+      if (r.createdAt) {
+        const d = new Date(r.createdAt)
+        if (!Number.isNaN(d.getTime())) {
+          entry.datePublished = d.toISOString().split('T')[0]
+        }
+      }
+      return entry
+    })
+  }
+
+  const script = document.createElement('script')
+  script.id = 'product-schema'
+  script.type = 'application/ld+json'
+  script.text = JSON.stringify(schema)
+  document.head.appendChild(script)
+}
+
 watch(product, (p) => {
   quantity.value = 1
   selectedVariant.value = null
@@ -655,7 +744,9 @@ watch(product, (p) => {
       setMeta('product:price:amount', true, p.price)
       setMeta('product:price:currency', true, 'PKR')
     }
+    updateProductSchema(p, reviewsStore.productReviews)
   } else {
+    removeProductSchema()
     if (typeof document !== 'undefined') {
       document.title = 'Product Not Found | Ahmad Clothes House'
       let robots = document.querySelector('meta[name="robots"]')
@@ -669,12 +760,22 @@ watch(product, (p) => {
   }
 }, { immediate: true })
 
+watch(() => reviewsStore.productReviews, (reviews) => {
+  if (product.value) {
+    updateProductSchema(product.value, reviews)
+  }
+}, { deep: true })
+
 onMounted(() => {
   window.scrollTo(0, 0)
   const targetId = String(props.id || route.params.id)
   if (targetId && product.value?.id) {
     productStore.incrementView(product.value.id || product.value._id)
   }
+})
+
+onUnmounted(() => {
+  removeProductSchema()
 })
 </script>
 
