@@ -3,18 +3,16 @@
     
     <!-- Top Bar / Breadcrumbs -->
     <div class="max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 pb-4">
-      <nav class="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400 font-normal">
-        <router-link to="/" class="hover:text-black dark:hover:text-white transition-colors">Home</router-link>
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-neutral-500 font-normal" aria-label="Breadcrumb">
+        <router-link to="/" class="hover:text-black transition-colors">Home</router-link>
         <span class="text-neutral-400">&gt;</span>
-        <router-link :to="`/shop/${product.parentCategory || 'Ladies Wear'}`" class="hover:text-black dark:hover:text-white transition-colors">
-          {{ product.parentCategory || 'Luxury Formals' }}
+        <router-link to="/shop" class="hover:text-black transition-colors">Winter Collection 2026</router-link>
+        <span class="text-neutral-400">&gt;</span>
+        <router-link :to="`/shop/${encodeURIComponent(product.brand || 'Unstitched')}`" class="hover:text-black transition-colors">
+          {{ product.brand || 'Unstitched' }}
         </router-link>
         <span class="text-neutral-400">&gt;</span>
-        <router-link :to="`/shop/${product.category || 'Eid Collection'}`" class="hover:text-black dark:hover:text-white transition-colors">
-          {{ product.category || 'Eid Collection' }}
-        </router-link>
-        <span class="text-neutral-400">&gt;</span>
-        <span class="text-neutral-800 dark:text-neutral-200 font-medium truncate max-w-[200px] sm:max-w-none">
+        <span class="text-neutral-900 font-medium truncate max-w-[240px] sm:max-w-none">
           {{ product.name }}
         </span>
       </nav>
@@ -286,7 +284,7 @@
           <!-- Instant Buy Now Button -->
           <button 
             @click="handleBuyNow"
-            class="w-full h-11 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-widest rounded-sm transition-colors flex items-center justify-center gap-2 mb-8 shadow-sm"
+            class="w-full h-11 bg-[#1a1a1a] hover:bg-black text-white font-bold text-xs uppercase tracking-widest rounded-sm transition-colors flex items-center justify-center gap-2 mb-8 shadow-sm"
           >
             <font-awesome-icon icon="fa-solid fa-bolt" class="text-xs" />
             <span>BUY NOW &bull; INSTANT CHECKOUT</span>
@@ -410,10 +408,10 @@
     <section class="max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-12 mt-20">
       <div class="border-t border-neutral-200 dark:border-neutral-800 pt-14">
         <div class="max-w-5xl">
-          <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#C9973A] mb-3">
+          <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-neutral-500 mb-3">
             {{ product.brand || 'Ahmad Cloth House' }} · {{ product.collection || 'Winter Collection 2026' }} · SKU {{ product.sku || product.id }}
           </p>
-          <h2 class="text-2xl sm:text-3xl font-playfair font-medium text-neutral-900 dark:text-white mb-6">
+          <h2 class="text-2xl sm:text-3xl font-sans font-medium text-neutral-900 dark:text-white mb-6">
             About {{ product.name }} — Fabric, Styling &amp; Buying Guide
           </h2>
 
@@ -461,13 +459,15 @@
     <div class="bg-neutral-50 dark:bg-neutral-900/40 py-20 mt-12 w-full">
       <div class="max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-12">
         <div class="flex items-center gap-6 mb-10">
-          <h2 class="text-2xl font-playfair font-medium uppercase tracking-widest dark:text-white">
+          <h2 class="text-2xl font-sans font-medium uppercase tracking-widest dark:text-white">
             Complete The Look
           </h2>
           <div class="h-[1px] flex-grow bg-neutral-200 dark:bg-neutral-800"></div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <ProductCard v-for="p in relatedProducts" :key="p.id" :product="p" @click-product="goToDetail" />
+          <router-link v-for="p in relatedProducts" :key="p.id" :to="`/product/${p.id}`" class="block no-underline">
+            <ProductCard :product="p" @click-product="goToDetail" />
+          </router-link>
         </div>
       </div>
     </div>
@@ -477,8 +477,8 @@
   <!-- Not Found State -->
   <div v-else class="min-h-screen flex flex-col items-center justify-center bg-white dark:bg-[#050505] px-6 text-center">
     <div class="w-12 h-px bg-[#C9973A] mb-6"></div>
-    <span class="text-[10px] font-bold uppercase tracking-[0.5em] text-[#C9973A] mb-3">404 &bull; Atelier Catalog</span>
-    <h1 class="text-2xl sm:text-3xl font-playfair font-normal text-stone-900 dark:text-white uppercase tracking-wider mb-4">
+    <span class="text-[10px] font-bold uppercase tracking-[0.5em] text-neutral-500 mb-3">404 &bull; Atelier Catalog</span>
+    <h1 class="text-2xl sm:text-3xl font-sans font-normal text-stone-900 dark:text-white uppercase tracking-wider mb-4">
       Product Not Found
     </h1>
     <p class="text-xs text-stone-500 dark:text-stone-400 max-w-md leading-relaxed mb-8">
@@ -836,7 +836,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.font-playfair {
+.font-sans {
   font-family: 'Playfair Display', serif;
 }
 

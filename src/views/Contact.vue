@@ -1,5 +1,5 @@
 ﻿<template>
-  <div class="contact-page min-h-screen bg-[#FCFCFA] dark:bg-[#080808] transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
+  <div class="contact-page min-h-screen bg-white transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
 
     <!-- ══════════ MASTHEAD ══════════ -->
     <header class="pt-10 sm:pt-14 pb-12 px-6 sm:px-10 lg:px-14 border-b border-stone-200/70 dark:border-white/10 text-center max-w-4xl mx-auto">
@@ -7,17 +7,17 @@
       <nav class="flex items-center justify-center gap-2 text-[11px] text-stone-400 uppercase tracking-widest mb-6">
         <router-link to="/" class="hover:text-black dark:hover:text-white transition-colors">Home</router-link>
         <span>&rsaquo;</span>
-        <span class="text-[#D4AF37] font-semibold tracking-wider">Client Concierge</span>
+        <span class="text-[#1A1A1A] font-semibold tracking-wider">Client Concierge</span>
       </nav>
 
       <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-stone-100 dark:bg-white/5 border border-[#D4AF37]/30 mb-4">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
-        <span class="text-[9px] uppercase font-bold tracking-[0.35em] text-[#8B6508] dark:text-[#D4AF37]">Atelier Assistance</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F7F7F7] border border-[#E8E8E8] mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] animate-pulse"></span>
+        <span class="text-[9px] uppercase font-bold tracking-[0.35em] text-[#1A1A1A]">Atelier Assistance</span>
       </div>
 
       <!-- Main Headline -->
-      <h1 class="text-3xl sm:text-5xl font-editorial font-normal tracking-tight text-stone-900 dark:text-white mb-4">
+      <h1 class="text-3xl sm:text-5xl font-sans font-normal tracking-tight text-stone-900 dark:text-white mb-4">
         Private Consultations &amp; Support
       </h1>
 
@@ -33,7 +33,7 @@
         <aside class="lg:col-span-5 space-y-6">
           
           <!-- Instant WhatsApp Concierge Card -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#11100D] border border-stone-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group hover:border-[#D4AF37]/50 transition-all duration-300">
+          <div class="p-6 sm:p-7 rounded-none bg-white border border-stone-200/80 dark:border-white/10 shadow-sm relative overflow-hidden group hover:border-[#1A1A1A] transition-all duration-300">
             <div class="flex items-center justify-between mb-4">
               <div class="w-11 h-11 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
                 <font-awesome-icon :icon="['fab', 'whatsapp']" />
@@ -44,7 +44,7 @@
               </span>
             </div>
             
-            <h3 class="text-base font-editorial font-semibold text-stone-900 dark:text-white mb-1">
+            <h3 class="text-base font-sans font-semibold text-stone-900 dark:text-white mb-1">
               WhatsApp VIP Concierge
             </h3>
             <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">
@@ -56,7 +56,7 @@
                 href="https://wa.me/923244902607" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-stone-900 text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-wider hover:bg-[#D4AF37] dark:hover:bg-[#D4AF37] dark:hover:text-black transition-colors"
+                class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-stone-900 text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-wider hover:bg-[#1A1A1A] dark:hover:bg-[#1A1A1A] dark:hover:text-black transition-colors"
               >
                 <span>Chat Desk 1</span>
                 <span>→</span>
@@ -65,7 +65,7 @@
                 href="https://wa.me/923244902607" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-stone-200 dark:border-white/10 text-stone-800 dark:text-stone-200 text-[10px] font-bold uppercase tracking-wider hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors"
+                class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-stone-200 dark:border-white/10 text-stone-800 dark:text-stone-200 text-[10px] font-bold uppercase tracking-wider hover:border-[#1A1A1A] hover:text-[#1A1A1A] transition-colors"
               >
                 <span>Chat Desk 2</span>
                 <span>→</span>
@@ -74,12 +74,12 @@
           </div>
 
           <!-- Direct Inquiries & Emails -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#11100D] border border-stone-200/80 dark:border-white/10 shadow-sm space-y-4 hover:border-[#D4AF37]/50 transition-all duration-300">
-            <div class="w-11 h-11 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] flex items-center justify-center text-base">
+          <div class="p-6 sm:p-7 rounded-none bg-white border border-stone-200/80 dark:border-white/10 shadow-sm space-y-4 hover:border-[#1A1A1A] transition-all duration-300">
+            <div class="w-11 h-11 rounded-full bg-[#F7F7F7] text-[#1A1A1A] flex items-center justify-center text-base">
               <font-awesome-icon :icon="['fas', 'envelope']" />
             </div>
             <div>
-              <h3 class="text-base font-editorial font-semibold text-stone-900 dark:text-white mb-1">
+              <h3 class="text-base font-sans font-semibold text-stone-900 dark:text-white mb-1">
                 Client Service &amp; Inquiries
               </h3>
               <p class="text-xs text-stone-500 dark:text-stone-400">
@@ -88,19 +88,19 @@
             </div>
             <a 
               href="mailto:ahmadalihafeez26@gmail.com" 
-              class="inline-block text-xs font-semibold text-[#B8860B] dark:text-[#D4AF37] hover:underline"
+              class="inline-block text-xs font-semibold text-[#1A1A1A] hover:underline"
             >
               ahmadalihafeez26@gmail.com
             </a>
           </div>
 
           <!-- Flagship Boutique Address -->
-          <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#11100D] border border-stone-200/80 dark:border-white/10 shadow-sm space-y-4 hover:border-[#D4AF37]/50 transition-all duration-300">
+          <div class="p-6 sm:p-7 rounded-none bg-white border border-stone-200/80 dark:border-white/10 shadow-sm space-y-4 hover:border-[#1A1A1A] transition-all duration-300">
             <div class="w-11 h-11 rounded-full bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 flex items-center justify-center text-base">
               <font-awesome-icon :icon="['fas', 'location-dot']" />
             </div>
             <div>
-              <h3 class="text-base font-editorial font-semibold text-stone-900 dark:text-white mb-1">
+              <h3 class="text-base font-sans font-semibold text-stone-900 dark:text-white mb-1">
                 Lahore Flagship Boutique
               </h3>
               <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-3">
@@ -115,7 +115,7 @@
               href="https://www.google.com/maps/place/Bagrian+Lahore,+Pakistan/@31.4239636,74.2874076,16z/data=!3m1!4b1!4m9!1m2!2m1!1sAhmad+Clothes+Bagrian+Chowk+Near+Afzal+Electronics+Lahore!3m5!1s0x3919012778655ebf:0x124fbfb4935dddf4!8m2!3d31.4263668!4d74.2971543!16s%2Fg%2F11c6_6shnr" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="inline-flex items-center gap-1.5 text-xs text-[#B8860B] dark:text-[#D4AF37] font-bold hover:underline"
+              class="inline-flex items-center gap-1.5 text-xs text-[#1A1A1A] font-bold hover:underline"
             >
               <span>Get Directions on Google Maps</span>
               <span>&rarr;</span>
@@ -126,10 +126,10 @@
 
         <!-- ══════════ RIGHT COLUMN: EDITORIAL FORM ══════════ -->
         <main class="lg:col-span-7">
-          <div class="bg-white dark:bg-[#11100D] p-6 sm:p-10 rounded-2xl border border-stone-200/80 dark:border-white/10 shadow-sm space-y-8">
+          <div class="bg-white p-6 sm:p-10 rounded-none border border-stone-200/80 dark:border-white/10 shadow-sm space-y-8">
             <div>
-              <span class="text-[9px] uppercase font-bold tracking-[0.3em] text-[#D4AF37] block mb-1">Direct Transmission</span>
-              <h2 class="text-2xl font-editorial font-normal text-stone-900 dark:text-white">
+              <span class="text-[9px] uppercase font-bold tracking-[0.3em] text-[#1A1A1A] block mb-1">Direct Transmission</span>
+              <h2 class="text-2xl font-sans font-normal text-stone-900 dark:text-white">
                 Dispatch an Inquiry to Our Atelier
               </h2>
               <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
@@ -153,7 +153,7 @@
                     :class="['px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer',
                              form.subject === topic 
                                ? 'bg-black dark:bg-white text-white dark:text-black shadow-sm' 
-                               : 'bg-stone-50 dark:bg-white/5 border border-stone-200 dark:border-white/10 text-stone-600 dark:text-stone-400 hover:border-[#D4AF37]']"
+                               : 'bg-stone-50 dark:bg-white/5 border border-stone-200 dark:border-white/10 text-stone-600 dark:text-stone-400 hover:border-[#1A1A1A]']"
                   >
                     {{ topic }}
                   </button>
@@ -241,17 +241,17 @@
       </div>
 
       <!-- ══════════ GOOGLE MAP EMBED SECTION ══════════ -->
-      <section class="mt-16 sm:mt-20 rounded-2xl overflow-hidden border border-stone-200/80 dark:border-white/10 shadow-lg bg-white dark:bg-[#11100D]">
+      <section class="mt-16 sm:mt-20 rounded-none overflow-hidden border border-stone-200/80 dark:border-white/10 shadow-lg bg-white">
         <div class="p-5 border-b border-stone-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3 text-xs font-bold text-stone-900 dark:text-white">
-            <font-awesome-icon :icon="['fas', 'location-dot']" class="text-[#D4AF37]" />
+            <font-awesome-icon :icon="['fas', 'location-dot']" class="text-[#1A1A1A]" />
             <span>Ahmad Clothes House Atelier Location — Bagrian Chowk, Lahore, Pakistan</span>
           </div>
           <a 
             href="https://www.google.com/maps/place/Bagrian+Lahore,+Pakistan/@31.4239636,74.2874076,16z/data=!3m1!4b1!4m9!1m2!2m1!1sAhmad+Clothes+Bagrian+Chowk+Near+Afzal+Electronics+Lahore!3m5!1s0x3919012778655ebf:0x124fbfb4935dddf4!8m2!3d31.4263668!4d74.2971543!16s%2Fg%2F11c6_6shnr" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="text-xs font-bold text-[#B8860B] dark:text-[#D4AF37] hover:underline shrink-0"
+            class="text-xs font-bold text-[#1A1A1A] hover:underline shrink-0"
           >
             Launch in Full Google Maps &rarr;
           </a>
@@ -270,26 +270,43 @@
       <!-- ══════════ ORDERING, COD, WHOLESALE & EXCHANGE GUIDE ══════════ -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
       <div class="border-t border-stone-200/80 dark:border-white/10 pt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
-          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">How to Order via Cash on Delivery</h2>
+        <article class="bg-white p-6 rounded-none border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">How to Order via Cash on Delivery</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
             Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong> — orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2–4 working days.
           </p>
         </article>
 
-        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
-          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">Wholesale Sets &amp; Live Fabric Videos</h2>
+        <article class="bg-white p-6 rounded-none border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">Wholesale Sets &amp; Live Fabric Videos</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
             Boutique resellers, family wedding shoppers, and international buyers can request real-time daylight fabric videos, selvage stamp verification, and wholesale volume pricing on 10+ suit sets directly from our Bagrian Chowk, Lahore showroom. Mention the brand name and SKU codes in your inquiry for priority stock confirmation.
           </p>
         </article>
 
-        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
-          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">7-Day Hassle-Free Exchange Policy</h2>
+        <article class="bg-white p-6 rounded-none border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">7-Day Hassle-Free Exchange Policy</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
             Every unstitched suit undergoes a thorough weave, print, and embroidery inspection prior to packing. In the rare case of a transit defect or wrong SKU, contact our Lahore support desk within 7 days of delivery with your parcel photo and order reference for a prompt replacement or exchange on unused, unwashed suits in original packaging.
           </p>
         </article>
+      </div>
+    </section>
+
+      <!-- ══════════ ECOMMERCE COLLECTION INTERLINKS ══════════ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      <div class="border-t border-[#E8E8E8] pt-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-4">Browse Our Winter Collection 2026</p>
+        <div class="flex flex-wrap gap-2.5">
+          <router-link to="/shop" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">All 107+ Suits</router-link>
+          <router-link to="/shop/Saya" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Saya Khaddar</router-link>
+          <router-link to="/shop/Maria.B" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Maria.B Winter</router-link>
+          <router-link to="/shop/Sana%20Safinaz" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Sana Safinaz</router-link>
+          <router-link to="/shop/Velvet" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Winter Velvet</router-link>
+          <router-link to="/shop/Sale" class="px-4 py-2 border border-[#B01C2E] bg-white hover:bg-[#B01C2E] hover:text-white text-xs font-semibold uppercase tracking-wider text-[#B01C2E] transition-colors">Winter Sale</router-link>
+          <router-link to="/about" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">About Us</router-link>
+          <router-link to="/blog" class="px-4 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] transition-colors">Fashion Journal</router-link>
+        </div>
       </div>
     </section>
 

@@ -227,8 +227,10 @@
               <span>{{ p.brand }} · {{ p.collection }}</span>
               <span>{{ p.fabric }}</span>
             </div>
-            <h3 class="saya-card-title" :title="p.title" style="cursor:pointer;" @click="openQuickView(p)">
-              {{ p.title }}
+            <h3 class="saya-card-title" :title="p.title">
+              <router-link :to="`/product/${p.id}`" style="color:inherit; text-decoration:none;">
+                {{ p.title }}
+              </router-link>
             </h3>
             <p style="margin:0; font-size:11px; color:var(--muted-color); line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
               {{ p.description }}
@@ -428,21 +430,27 @@
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; margin-top:22px;">
           <article style="background:#fff; border:1px solid var(--border-color); padding:20px;">
-            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">Saya Khaddar Unstitched 2P &amp; 3P Suits</h3>
+            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">
+              <router-link to="/shop/Saya" style="color:inherit; text-decoration:none;">Saya Khaddar Unstitched 2P &amp; 3P Suits →</router-link>
+            </h3>
             <p style="margin:0; font-size:13px; line-height:1.7; color:var(--text-color);">
               Our Saya Winter 2026 lineup features <strong>46 original khaddar suits</strong> starting from <strong>PKR 1,799</strong>. Each 3-piece suit includes a 3-meter digitally printed winter khaddar shirt, 2.5-meter matching printed khaddar or jacquard shawl dupatta, and 2.5-meter dyed winter trouser with authentic selvage stamping — breathable yet warm for daily winter wear across Lahore, Islamabad, Karachi, Rawalpindi, Faisalabad, and Multan.
             </p>
           </article>
 
           <article style="background:#fff; border:1px solid var(--border-color); padding:20px;">
-            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">Maria.B M.Prints Twill Linen &amp; Winter Velvet</h3>
+            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">
+              <router-link to="/shop/Maria.B" style="color:inherit; text-decoration:none;">Maria.B M.Prints Twill Linen &amp; Winter Velvet →</router-link>
+            </h3>
             <p style="margin:0; font-size:13px; line-height:1.7; color:var(--text-color);">
               Explore <strong>39 verified Maria.B Winter 2026 unstitched designs</strong>, spanning signature M.Prints embroidered twill linen, winter khaddar with organza borders, and festive micro-velvet formals with pashmina and zari shawls. Every Maria.B suit ships with complete embroidered patches, sleeves motifs, and original retail tagging so you can tailor a bespoke winter formal or wedding guest look.
             </p>
           </article>
 
           <article style="background:#fff; border:1px solid var(--border-color); padding:20px;">
-            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">Sana Safinaz Mahay &amp; Muzlin Winter 2026</h3>
+            <h3 style="margin:0 0 8px; font-size:15px; font-weight:700; color:var(--heading-color);">
+              <router-link to="/shop/Sana%20Safinaz" style="color:inherit; text-decoration:none;">Sana Safinaz Mahay &amp; Muzlin Winter 2026 →</router-link>
+            </h3>
             <p style="margin:0; font-size:13px; line-height:1.7; color:var(--text-color);">
               Shop <strong>22 authentic Sana Safinaz Winter 2026 unstitched suits</strong> from the Mahay Winter printed linen range and the embroidered Muzlin Winter collection with woven wool-blend and pashmina shawls. Designed for effortless draping and vibrant winter colorfastness, every suit is quality-inspected before dispatch with 2–4 working day Cash on Delivery across Pakistan and express WhatsApp support on <strong>+92 324 4902607</strong>.
             </p>

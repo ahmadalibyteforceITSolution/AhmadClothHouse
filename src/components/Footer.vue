@@ -43,23 +43,26 @@
         <div>
           <h3>Winter Collections</h3>
           <ul>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Saya')">Saya Khaddar</a></li>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Maria.B')">Maria.B Winter</a></li>
-            <li><a href="#winter-collection" @click.prevent="filterTo('Sana Safinaz')">Sana Safinaz</a></li>
-            <li><a href="#winter-collection" @click.prevent="filterTo('sale')">Winter Sale Upto 30%</a></li>
-            <li><router-link to="/blog">Fashion Style Journal</router-link></li>
+            <li><router-link to="/shop">All Winter Collection 2026</router-link></li>
+            <li><router-link to="/shop/Saya">Saya Khaddar Unstitched</router-link></li>
+            <li><router-link to="/shop/Maria.B">Maria.B Winter 2026</router-link></li>
+            <li><router-link to="/shop/Sana%20Safinaz">Sana Safinaz Mahay &amp; Muzlin</router-link></li>
+            <li><router-link to="/shop/Khaddar">3 Piece Khaddar Suits</router-link></li>
+            <li><router-link to="/shop/Velvet">Winter Velvet Luxury</router-link></li>
+            <li><router-link to="/shop/Sale">Winter Sale Upto 30% Off</router-link></li>
+            <li><router-link to="/shop/Unstitched">Unstitched Suits Pakistan</router-link></li>
           </ul>
         </div>
 
         <div>
           <h3>Customer Care</h3>
           <ul>
-            <li><a href="#price-guide" @click.prevent="scrollTo('price-guide')">Original PKR Price Guide</a></li>
-            <li><a href="#lead-desk" @click.prevent="scrollTo('lead-desk')">Wholesale &amp; Bulk Leads</a></li>
-            <li><router-link to="/about">Our Heritage (Est. 2004)</router-link></li>
+            <li><router-link to="/blog">Fashion Style Journal</router-link></li>
+            <li><router-link to="/about">About Ahmad Cloth House</router-link></li>
             <li><router-link to="/contact">Store Locator &amp; Contact</router-link></li>
             <li><router-link to="/terms">Exchange &amp; Returns</router-link></li>
             <li><router-link to="/privacy">Privacy Policy</router-link></li>
+            <li><router-link to="/cookies">Cookie Policy</router-link></li>
           </ul>
         </div>
 

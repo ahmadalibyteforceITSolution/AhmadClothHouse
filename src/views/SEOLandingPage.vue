@@ -1,14 +1,14 @@
 <template>
-  <div class="min-h-screen bg-[#F6F5EE] dark:bg-[#0A0A0A] text-[#1E2D1E] dark:text-stone-100">
+  <div class="min-h-screen bg-white text-[#1A1A1A]">
 
     <!-- ── Breadcrumb ── -->
     <nav class="px-5 sm:px-10 lg:px-16 pt-8 pb-3" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-stone-400">
-        <li><router-link to="/" class="hover:text-[#C9973A] transition-colors">Home</router-link></li>
+        <li><router-link to="/" class="hover:text-[#6E6E6E] transition-colors">Home</router-link></li>
         <li class="text-stone-300">/</li>
-        <li v-if="sectionLabel"><router-link :to="sectionPath" class="hover:text-[#C9973A] transition-colors">{{ sectionLabel }}</router-link></li>
+        <li v-if="sectionLabel"><router-link :to="sectionPath" class="hover:text-[#6E6E6E] transition-colors">{{ sectionLabel }}</router-link></li>
         <li v-if="sectionLabel" class="text-stone-300">/</li>
-        <li class="text-[#1f2e1f] dark:text-stone-200 font-semibold">{{ pageTitle }}</li>
+        <li class="text-[#1A1A1A] dark:text-stone-200 font-semibold">{{ pageTitle }}</li>
       </ol>
     </nav>
 
@@ -16,10 +16,10 @@
     <section class="px-5 sm:px-10 lg:px-16 py-12 sm:py-16 border-b border-stone-200/60 dark:border-white/10 relative overflow-hidden">
       <div class="max-w-4xl relative z-10">
         <div class="flex items-center gap-4 mb-5">
-          <div class="w-8 h-px bg-[#C9973A]"></div>
-          <span class="text-[9px] font-bold uppercase tracking-[0.6em] text-[#C9973A]">{{ sectionLabel }}</span>
+          <div class="w-8 h-px bg-[#1A1A1A]"></div>
+          <span class="text-[9px] font-bold uppercase tracking-[0.6em] text-[#6E6E6E]">{{ sectionLabel }}</span>
         </div>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1f2e1f] dark:text-stone-100 uppercase tracking-[0.06em] leading-tight mb-5">
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-light text-[#1A1A1A] dark:text-stone-100 uppercase tracking-[0.06em] leading-tight mb-5">
           {{ pageTitle }}
         </h1>
         <p class="text-sm text-stone-600 dark:text-stone-400 font-light leading-relaxed max-w-2xl">
@@ -33,8 +33,8 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
         <div v-for="card in infoCards" :key="card.title"
           class="border border-stone-200/60 dark:border-white/10 p-6 bg-white dark:bg-[#111] rounded-none">
-          <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-3">{{ card.tag }}</p>
-          <h2 class="text-base font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-3">{{ card.title }}</h2>
+          <p class="text-[9px] uppercase tracking-[0.5em] text-[#6E6E6E] mb-3">{{ card.tag }}</p>
+          <h2 class="text-base font-light uppercase tracking-[0.1em] text-[#1A1A1A] dark:text-stone-100 mb-3">{{ card.title }}</h2>
           <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">{{ card.body }}</p>
         </div>
       </div>
@@ -42,10 +42,10 @@
       <!-- ── Featured Matching Products from Live Catalog ── -->
       <div v-if="matchingProducts.length" class="mb-14">
         <div class="flex items-center justify-between mb-6 pb-3 border-b border-stone-200/60 dark:border-white/10">
-          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100">
+          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1A1A1A] dark:text-stone-100">
             Featured Original Suits — {{ formattedSlug || 'Winter 2026' }}
           </h2>
-          <router-link to="/shop" class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#C9973A] hover:underline">
+          <router-link to="/shop" class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#6E6E6E] hover:underline">
             View All 107+ Suits →
           </router-link>
         </div>
@@ -54,15 +54,15 @@
             v-for="item in matchingProducts"
             :key="item.id"
             :to="`/product/${item.id}`"
-            class="group bg-white dark:bg-[#111] border border-stone-200/60 dark:border-white/10 overflow-hidden hover:border-[#C9973A] transition-all"
+            class="group bg-white dark:bg-[#111] border border-stone-200/60 dark:border-white/10 overflow-hidden hover:border-[#1A1A1A] transition-all"
           >
             <div class="aspect-[3/4] overflow-hidden bg-stone-100 dark:bg-stone-900">
               <img :src="item.image" :alt="`${item.name} — Ahmad Cloth House`" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
             </div>
             <div class="p-4">
-              <p class="text-[9px] uppercase tracking-[0.25em] text-[#C9973A] font-bold mb-1">{{ item.brand }} · {{ item.fabric }}</p>
-              <h3 class="text-xs font-medium text-[#1f2e1f] dark:text-stone-100 line-clamp-2 mb-2">{{ item.title }}</h3>
-              <p class="text-xs font-bold text-[#1f2e1f] dark:text-white">{{ formatPKR(item.price) }}</p>
+              <p class="text-[9px] uppercase tracking-[0.25em] text-[#6E6E6E] font-bold mb-1">{{ item.brand }} · {{ item.fabric }}</p>
+              <h3 class="text-xs font-medium text-[#1A1A1A] dark:text-stone-100 line-clamp-2 mb-2">{{ item.title }}</h3>
+              <p class="text-xs font-bold text-[#1A1A1A] dark:text-white">{{ formatPKR(item.price) }}</p>
             </div>
           </router-link>
         </div>
@@ -71,7 +71,7 @@
       <!-- ── Long-form SEO Content (650+ words unique per type & slug) ── -->
       <div class="max-w-4xl space-y-8 mb-14">
         <article v-for="section in contentSections" :key="section.heading">
-          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-4 pb-3 border-b border-stone-200/80 dark:border-white/10">
+          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1A1A1A] dark:text-stone-100 mb-4 pb-3 border-b border-stone-200/80 dark:border-white/10">
             {{ section.heading }}
           </h2>
           <p class="text-sm text-stone-600 dark:text-stone-400 leading-7">{{ section.body }}</p>
@@ -80,13 +80,13 @@
 
       <!-- ── Frequently Asked Questions ── -->
       <div class="max-w-4xl mb-14 border-t border-stone-200/60 dark:border-white/10 pt-10">
-        <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-3">Quick Answers</p>
-        <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-6">
+        <p class="text-[9px] uppercase tracking-[0.5em] text-[#6E6E6E] mb-3">Quick Answers</p>
+        <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1A1A1A] dark:text-stone-100 mb-6">
           Frequently Asked Questions — {{ formattedSlug || 'Ahmad Cloth House' }}
         </h2>
         <div class="space-y-4">
           <div v-for="faq in pageFaqs" :key="faq.q" class="bg-white dark:bg-[#111] border border-stone-200/60 dark:border-white/10 p-5">
-            <h3 class="text-sm font-semibold text-[#1f2e1f] dark:text-stone-100 mb-2">{{ faq.q }}</h3>
+            <h3 class="text-sm font-semibold text-[#1A1A1A] dark:text-stone-100 mb-2">{{ faq.q }}</h3>
             <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">{{ faq.a }}</p>
           </div>
         </div>
@@ -94,10 +94,10 @@
 
       <!-- ── Related Links ── -->
       <div class="border-t border-stone-200/60 dark:border-white/10 pt-10">
-        <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-6">Explore More Collections</p>
+        <p class="text-[9px] uppercase tracking-[0.5em] text-[#6E6E6E] mb-6">Explore More Collections</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           <router-link v-for="link in relatedLinks" :key="link.to" :to="link.to"
-            class="px-4 py-3 border border-stone-200 dark:border-white/10 text-[10px] uppercase tracking-[0.3em] text-stone-600 dark:text-stone-400 hover:border-[#C9973A] hover:text-[#C9973A] transition-all text-center">
+            class="px-4 py-3 border border-stone-200 dark:border-white/10 text-[10px] uppercase tracking-[0.3em] text-stone-600 dark:text-stone-400 hover:border-[#1A1A1A] hover:text-[#6E6E6E] transition-all text-center">
             {{ link.label }}
           </router-link>
         </div>
@@ -106,12 +106,12 @@
       <!-- ── CTA ── -->
       <div class="mt-14 flex flex-col sm:flex-row gap-4">
         <button @click="router.push('/shop')"
-          class="px-8 py-4 bg-[#1f2e1f] hover:bg-[#C9973A] text-white text-[10px] font-bold uppercase tracking-[0.4em] transition-all duration-300 flex items-center justify-center gap-3">
+          class="px-8 py-4 bg-[#1A1A1A] hover:bg-[#1A1A1A] text-white text-[10px] font-bold uppercase tracking-[0.4em] transition-all duration-300 flex items-center justify-center gap-3">
           <span>SHOP ALL COLLECTIONS</span>
           <span>→</span>
         </button>
         <button @click="router.push('/contact')"
-          class="px-8 py-4 border border-[#1f2e1f]/30 dark:border-stone-600 text-[#1f2e1f] dark:text-stone-300 hover:border-[#C9973A] hover:text-[#C9973A] text-[10px] font-bold uppercase tracking-[0.4em] transition-all duration-300">
+          class="px-8 py-4 border border-[#1f2e1f]/30 dark:border-stone-600 text-[#1A1A1A] dark:text-stone-300 hover:border-[#1A1A1A] hover:text-[#6E6E6E] text-[10px] font-bold uppercase tracking-[0.4em] transition-all duration-300">
           WHATSAPP STYLING ADVICE
         </button>
       </div>
