@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ahmad Cloth House — 107 Authentic Winter Collection 2026 Products
+   Ahmad Cloth House - 107 Authentic Winter Collection 2026 Products
    100% Real Brand Product Photography (Zero AI Images)
    Brands: Saya Khaddar (46) · Maria.B (39) · Sana Safinaz (22)
    All WhatsApp Orders, Leads & Queries: +92 324 4902607

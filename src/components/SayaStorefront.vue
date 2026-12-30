@@ -335,7 +335,7 @@
     <section id="price-guide" class="saya-section saya-section--tinted" aria-label="Original Price Guide and Direct WhatsApp Lead Form">
       <div id="lead-desk" class="saya-container saya-two-col">
         <div>
-          <h2 class="saya-section-heading">Original Brand Price Guide — Winter 2026</h2>
+          <h2 class="saya-section-heading">Original Brand Price Guide - Winter 2026</h2>
           <p class="saya-section-sub">
             Transparent PKR pricing across all {{ BRAND_COUNTS.all }} original winter suits so customers can compare authentic retail prices and order directly via Cash on Delivery.
           </p>
@@ -423,9 +423,9 @@
     <!-- SEO Buying Guide & Fabric Craftsmanship Section -->
     <section class="saya-section" aria-label="Pakistani Winter Collection 2026 Buying Guide" style="background:var(--saya-footer-bg); border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
       <div class="saya-container">
-        <h2 class="saya-section-heading">Original Pakistani Winter Unstitched Suits 2026 — Complete Buying Guide</h2>
+        <h2 class="saya-section-heading">Original Pakistani Winter Unstitched Suits 2026 - Complete Buying Guide</h2>
         <p class="saya-section-sub" style="max-width:860px;">
-          Ahmad Cloth House (Bagrian Chowk, Lahore) brings together <strong>107+ authentic Winter Collection 2026 unstitched suits</strong> from Pakistan's most trusted designer textile houses — <strong>Saya Khaddar</strong>, <strong>Maria.B M.Prints &amp; Luxury Velvet</strong>, and <strong>Sana Safinaz Mahay &amp; Muzlin Winter</strong> — with transparent original brand PKR pricing and nationwide Cash on Delivery.
+          Ahmad Cloth House (Bagrian Chowk, Lahore) brings together <strong>107+ authentic Winter Collection 2026 unstitched suits</strong> from Pakistan's most trusted designer textile houses - <strong>Saya Khaddar</strong>, <strong>Maria.B M.Prints &amp; Luxury Velvet</strong>, and <strong>Sana Safinaz Mahay &amp; Muzlin Winter</strong> - with transparent original brand PKR pricing and nationwide Cash on Delivery.
         </p>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; margin-top:22px;">
@@ -434,7 +434,7 @@
               <router-link to="/shop/Saya" style="color:inherit; text-decoration:none;">Saya Khaddar Unstitched 2P &amp; 3P Suits →</router-link>
             </h3>
             <p style="margin:0; font-size:13px; line-height:1.7; color:var(--text-color);">
-              Our Saya Winter 2026 lineup features <strong>46 original khaddar suits</strong> starting from <strong>PKR 1,799</strong>. Each 3-piece suit includes a 3-meter digitally printed winter khaddar shirt, 2.5-meter matching printed khaddar or jacquard shawl dupatta, and 2.5-meter dyed winter trouser with authentic selvage stamping — breathable yet warm for daily winter wear across Lahore, Islamabad, Karachi, Rawalpindi, Faisalabad, and Multan.
+              Our Saya Winter 2026 lineup features <strong>46 original khaddar suits</strong> starting from <strong>PKR 1,799</strong>. Each 3-piece suit includes a 3-meter digitally printed winter khaddar shirt, 2.5-meter matching printed khaddar or jacquard shawl dupatta, and 2.5-meter dyed winter trouser with authentic selvage stamping - breathable yet warm for daily winter wear across Lahore, Islamabad, Karachi, Rawalpindi, Faisalabad, and Multan.
             </p>
           </article>
 
@@ -619,7 +619,7 @@ const faqs = [
   },
   {
     q: 'Are the original brand prices and winter sale prices verified?',
-    a: `Yes. Every one of our ${BRAND_COUNTS.all} original winter suits lists its official design code (SKU), fabric composition, and authentic PKR retail price — with clear compare-at strikethrough pricing on Saya Khaddar, Maria.B, and Sana Safinaz winter sale items.`
+    a: `Yes. Every one of our ${BRAND_COUNTS.all} original winter suits lists its official design code (SKU), fabric composition, and authentic PKR retail price - with clear compare-at strikethrough pricing on Saya Khaddar, Maria.B, and Sana Safinaz winter sale items.`
   },
   {
     q: 'How fast is Cash on Delivery across Pakistan?',
@@ -678,13 +678,13 @@ const dynamicPageHeading = computed(() => {
   if (cat) {
     const lower = cat.toLowerCase()
     if (lower.includes('saya')) return 'Saya Khaddar Unstitched Winter Collection 2026'
-    if (lower.includes('maria')) return 'Maria.B Winter Collection 2026 — Twill Linen, Khaddar & Velvet'
+    if (lower.includes('maria')) return 'Maria.B Winter Collection 2026 - Twill Linen, Khaddar & Velvet'
     if (lower.includes('sana')) return 'Sana Safinaz Mahay & Muzlin Winter Collection 2026'
     if (lower.includes('khaddar')) return '3 Piece Khaddar Unstitched Winter Suits 2026 Pakistan'
     if (lower.includes('velvet')) return 'Pakistani Luxury Winter Velvet Unstitched Suits 2026'
-    if (lower.includes('sale')) return 'Winter Collection 2026 Sale — Up to 30% Off Original Suits'
-    if (lower.includes('unstitched')) return 'Unstitched Winter Suits 2026 — Saya, Maria.B & Sana Safinaz'
-    return `${cat} — Winter Collection 2026 | Ahmad Cloth House`
+    if (lower.includes('sale')) return 'Winter Collection 2026 Sale - Up to 30% Off Original Suits'
+    if (lower.includes('unstitched')) return 'Unstitched Winter Suits 2026 - Saya, Maria.B & Sana Safinaz'
+    return `${cat} - Winter Collection 2026 | Ahmad Cloth House`
   }
   if (route.path === '/shop') return 'Shop All Winter Collection 2026 Unstitched Suits'
   return 'Unstitched Winter Collection 2026'
@@ -698,7 +698,7 @@ const dynamicPageIntro = computed(() => {
       return `Browse ${BRAND_COUNTS.Saya} authentic Saya Khaddar unstitched 2-piece & 3-piece winter suits with verified original PKR prices (PKR 1,799 – PKR 3,499) and fast nationwide Cash on Delivery from Ahmad Cloth House, Lahore.`
     }
     if (lower.includes('maria')) {
-      return `Explore ${BRAND_COUNTS['Maria.B']} original Maria.B Winter 2026 unstitched suits — M.Prints embroidered twill linen, winter khaddar, and luxury velvet ensembles with verified PKR pricing and nationwide COD.`
+      return `Explore ${BRAND_COUNTS['Maria.B']} original Maria.B Winter 2026 unstitched suits - M.Prints embroidered twill linen, winter khaddar, and luxury velvet ensembles with verified PKR pricing and nationwide COD.`
     }
     if (lower.includes('sana')) {
       return `Shop ${BRAND_COUNTS['Sana Safinaz']} original Sana Safinaz Winter 2026 unstitched suits from the Mahay Winter printed linen and Muzlin embroidered winter shawl collections with Cash on Delivery across Pakistan.`
@@ -707,7 +707,7 @@ const dynamicPageIntro = computed(() => {
       return 'Discover luxury embroidered Pakistani winter velvet unstitched suits by Maria.B and Sana Safinaz for winter weddings, formal dinners, and festive gatherings with nationwide COD and WhatsApp booking.'
     }
     if (lower.includes('sale')) {
-      return 'Save up to 30% on authentic Winter Collection 2026 unstitched suits by Saya Khaddar, Maria.B, and Sana Safinaz — verified original brand prices with transparent compare-at discounts.'
+      return 'Save up to 30% on authentic Winter Collection 2026 unstitched suits by Saya Khaddar, Maria.B, and Sana Safinaz - verified original brand prices with transparent compare-at discounts.'
     }
   }
   return 'Original unstitched winter suits with real brand photography, detailed fabric specifications & verified original PKR prices. Hover or tap dots on any suit to view both photos, click + to add to bag, or order directly on WhatsApp +92 324 4902607.'
@@ -817,7 +817,7 @@ function addFromQuickView(p) {
 
 function submitLead() {
   const msg = [
-    '*WINTER COLLECTION LEAD / INQUIRY — AHMAD CLOTH HOUSE*',
+    '*WINTER COLLECTION LEAD / INQUIRY - AHMAD CLOTH HOUSE*',
     `• Name: ${lead.name.trim()}`,
     `• Phone: ${lead.phone.trim()}`,
     `• Brand Interest: ${lead.brand}`,

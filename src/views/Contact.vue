@@ -245,7 +245,7 @@
         <div class="p-5 border-b border-stone-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3 text-xs font-bold text-stone-900 dark:text-white">
             <font-awesome-icon :icon="['fas', 'location-dot']" class="text-[#1A1A1A]" />
-            <span>Ahmad Clothes House Atelier Location — Bagrian Chowk, Lahore, Pakistan</span>
+            <span>Ahmad Clothes House Atelier Location - Bagrian Chowk, Lahore, Pakistan</span>
           </div>
           <a 
             href="https://www.google.com/maps/place/Bagrian+Lahore,+Pakistan/@31.4239636,74.2874076,16z/data=!3m1!4b1!4m9!1m2!2m1!1sAhmad+Clothes+Bagrian+Chowk+Near+Afzal+Electronics+Lahore!3m5!1s0x3919012778655ebf:0x124fbfb4935dddf4!8m2!3d31.4263668!4d74.2971543!16s%2Fg%2F11c6_6shnr" 
@@ -273,7 +273,7 @@
         <article class="bg-white p-6 rounded-none border border-stone-200/80 dark:border-white/10 space-y-3">
           <h2 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">How to Order via Cash on Delivery</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
-            Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong> — orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2–4 working days.
+            Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong> - orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2–4 working days.
           </p>
         </article>
 

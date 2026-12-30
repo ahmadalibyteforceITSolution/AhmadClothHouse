@@ -149,13 +149,13 @@
         <article class="space-y-4">
           <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#6E6E6E] block">Verified Designer Stockist</span>
           <h2 class="text-2xl sm:text-3xl font-sans font-normal text-stone-900 dark:text-white">
-            100% Original Winter Collection 2026 — Saya, Maria.B &amp; Sana Safinaz
+            100% Original Winter Collection 2026 - Saya, Maria.B &amp; Sana Safinaz
           </h2>
           <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
             At Ahmad Cloth House, every unstitched suit in our active Winter Collection 2026 is sourced directly from verified Pakistani designer houses. Our catalog currently features <strong>107+ authentic winter designs</strong>, including 46 Saya Khaddar 2-piece and 3-piece unstitched suits, 39 Maria.B M.Prints twill linen, winter khaddar, and embroidered velvet ensembles, and 22 Sana Safinaz Mahay and Muzlin winter shawl suits.
           </p>
           <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
-            Unlike generic marketplaces that blur original pricing or substitute replica fabrics, every product at Ahmad Cloth House displays its exact official brand SKU code, verified fabric composition, real two-angle brand photography, and transparent PKR retail pricing — with compare-at sale prices clearly shown.
+            Unlike generic marketplaces that blur original pricing or substitute replica fabrics, every product at Ahmad Cloth House displays its exact official brand SKU code, verified fabric composition, real two-angle brand photography, and transparent PKR retail pricing - with compare-at sale prices clearly shown.
           </p>
         </article>
 

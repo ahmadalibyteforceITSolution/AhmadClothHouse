@@ -114,7 +114,7 @@ function submitCodOrder() {
   })
 
   const msg = [
-    '*NEW COD ORDER — AHMAD CLOTH HOUSE*',
+    '*NEW COD ORDER - AHMAD CLOTH HOUSE*',
     lines.join('\n'),
     '-----------------------',
     `*Total:* ${formatPKR(cart.totalPrice)}`,

@@ -11,7 +11,7 @@
             </span>
           </router-link>
           <p style="margin:0 0 10px;">
-            Original Winter Unstitched Studio — authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
+            Original Winter Unstitched Studio - authentic Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin Winter 2026 suits with verified PKR pricing.
           </p>
           <p style="margin:0 0 6px; color:var(--heading-color); font-weight:600; display:flex; align-items:center; gap:7px;">
             <font-awesome-icon icon="fa-solid fa-phone" style="color:var(--saya-green); font-size:12px;" />

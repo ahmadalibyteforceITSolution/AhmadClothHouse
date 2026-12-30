@@ -70,14 +70,14 @@
                 </div>
                 <div>
                   <p class="text-[8px] font-bold text-stone-400 uppercase tracking-[0.3em] mb-1">SIZE</p>
-                  <p class="text-[11px] font-bold text-stone-600 dark:text-stone-400 uppercase">{{ item.size || '—' }}</p>
+                  <p class="text-[11px] font-bold text-stone-600 dark:text-stone-400 uppercase">{{ item.size || '-' }}</p>
                 </div>
                 <div>
                   <p class="text-[8px] font-bold text-stone-400 uppercase tracking-[0.3em] mb-1">COLOR</p>
                   <div class="flex items-center gap-2">
                     <div v-if="item.color" class="w-3 h-3 rounded-full border border-stone-200 dark:border-stone-700" 
                       :style="{ backgroundColor: item.color }"></div>
-                    <p class="text-[11px] font-bold text-stone-600 dark:text-stone-400 uppercase">{{ item.color || '—' }}</p>
+                    <p class="text-[11px] font-bold text-stone-600 dark:text-stone-400 uppercase">{{ item.color || '-' }}</p>
                   </div>
                 </div>
                 <div>

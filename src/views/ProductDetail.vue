@@ -412,7 +412,7 @@
             {{ product.brand || 'Ahmad Cloth House' }} · {{ product.collection || 'Winter Collection 2026' }} · SKU {{ product.sku || product.id }}
           </p>
           <h2 class="text-2xl sm:text-3xl font-sans font-medium text-neutral-900 dark:text-white mb-6">
-            About {{ product.name }} — Fabric, Styling &amp; Buying Guide
+            About {{ product.name }} - Fabric, Styling &amp; Buying Guide
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -424,7 +424,7 @@
                 The <strong>{{ product.name }}</strong> (Design Code: <strong>{{ product.sku || product.id }}</strong>) is a 100% original release from the <strong>{{ product.brand || 'Ahmad Cloth House' }} {{ product.collection || 'Winter 2026' }}</strong> collection, curated at Ahmad Cloth House, Bagrian Chowk, Lahore. Crafted in premium <strong>{{ product.fabric || 'winter textile' }}</strong> ({{ product.pieces || '3 Piece Unstitched' }}), this suit delivers breathable winter warmth, rich dye clarity, and dependable stitching durability for everyday wear, office styling, and seasonal family gatherings across Pakistan.
               </p>
               <p>
-                Every unstitched suit is verified against official brand specifications before dispatch — offering generous fabric yardage (3-meter shirt piece, 2.5-meter coordinated trouser, and 2.5-meter matching dupatta or winter shawl on 3-piece sets) so your tailor can cut a classic straight kameez, modern A-line silhouette, or tailored winter kurta with effortless drape.
+                Every unstitched suit is verified against official brand specifications before dispatch - offering generous fabric yardage (3-meter shirt piece, 2.5-meter coordinated trouser, and 2.5-meter matching dupatta or winter shawl on 3-piece sets) so your tailor can cut a classic straight kameez, modern A-line silhouette, or tailored winter kurta with effortless drape.
               </p>
             </div>
 

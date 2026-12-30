@@ -106,7 +106,7 @@
           <div class="my-10 p-6 sm:p-8 bg-[#F7F7F7] border border-[#E8E8E8] border-l-4 border-l-[#1A1A1A]">
             <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-2">Ahmad Cloth House Authenticity Promise</p>
             <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed font-medium">
-              Every unstitched winter suit at Ahmad Cloth House (Bagrian Chowk, Lahore) is 100% original — verified by official brand SKU, real two-angle product photography, and transparent PKR pricing with 2–4 working day Cash on Delivery across Pakistan.
+              Every unstitched winter suit at Ahmad Cloth House (Bagrian Chowk, Lahore) is 100% original - verified by official brand SKU, real two-angle product photography, and transparent PKR pricing with 2–4 working day Cash on Delivery across Pakistan.
             </p>
           </div>
 
@@ -337,7 +337,7 @@ const injectBlogMeta = (p) => {
   const pageUrl = `${BASE_URL}/blog/${p.slug}`.replace(/\/+$/, '')
   const rawTitle = `${p.title} | Ahmad Cloth House`
   const pageTitle = rawTitle.length > 64 ? `${p.title.slice(0, 44).trim()} | Ahmad Cloth House` : rawTitle
-  const rawDesc = p.summary || `Read ${p.title} on the Ahmad Cloth House Journal — Pakistani winter unstitched fabrics, Khaddar, Velvet & styling guides.`
+  const rawDesc = p.summary || `Read ${p.title} on the Ahmad Cloth House Journal - Pakistani winter unstitched fabrics, Khaddar, Velvet & styling guides.`
   const pageDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152)}...` : rawDesc
   const pageImage = typeof p.image === 'string' && p.image.startsWith('http')
     ? p.image

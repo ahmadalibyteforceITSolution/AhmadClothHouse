@@ -64,7 +64,7 @@
         />
       </div>
 
-      <!-- ── Add to Cart — Shopify full-width slide-up ── -->
+      <!-- ── Add to Cart - Shopify full-width slide-up ── -->
       <div class="card-atc-wrap">
         <button
 
@@ -313,7 +313,7 @@ function handleAddToCart() {
   transform: scale(1) !important;
 }
 
-/* ── Add to Cart — Shopify full-width slide-up ───────── */
+/* ── Add to Cart - Shopify full-width slide-up ───────── */
 .card-atc-wrap {
   position: absolute;
   bottom: 0;
