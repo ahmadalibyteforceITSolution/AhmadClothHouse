@@ -1,38 +1,38 @@
 <template>
-  <div v-if="post" class="blog-detail-page bg-[#FCFCFA] dark:bg-[#070707] text-stone-800 dark:text-stone-200 min-h-screen pt-24 sm:pt-32 pb-24 transition-colors duration-300">
+  <div v-if="post" class="blog-detail-page bg-white text-[#4B4A4A] min-h-screen pt-8 sm:pt-12 pb-20 transition-colors duration-300">
     <!-- Reading Progress Bar -->
     <div class="fixed top-0 left-0 right-0 h-1 bg-transparent z-50">
-      <div class="h-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#B8860B] transition-all duration-150" :style="{ width: `${readingProgress}%` }"></div>
+      <div class="h-full bg-gradient-to-r from-[#1A1A1A] to-[#4B4A4A] transition-all duration-150" :style="{ width: `${readingProgress}%` }"></div>
     </div>
 
     <!-- Article Header & Masthead -->
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb Navigation -->
       <nav class="flex items-center justify-between text-[10px] tracking-[0.25em] uppercase text-stone-400 mb-8 pt-4">
-        <router-link to="/blog" class="inline-flex items-center gap-2 hover:text-[#C9973A] transition-colors group">
+        <router-link to="/blog" class="inline-flex items-center gap-2 hover:text-[#1A1A1A] transition-colors group">
           <span class="group-hover:-translate-x-1.5 transition-transform text-sm">←</span>
           <span>Return to Journal</span>
         </router-link>
-        <span class="text-[#C9973A] font-semibold tracking-[0.3em]">{{ post.category }}</span>
+        <span class="text-[#1A1A1A] font-semibold tracking-[0.3em]">{{ post.category }}</span>
       </nav>
 
       <!-- Category Tag & Date Pill -->
       <div class="text-center mb-6">
-        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-[#C9973A]/40 bg-[#C9973A]/5 text-[#C9973A] text-[9.5px] uppercase font-semibold tracking-[0.3em]">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-[#E8E8E8] bg-[#F7F7F7] text-[#1A1A1A] text-[9.5px] uppercase font-semibold tracking-[0.3em]">
           <span>{{ post.category }}</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#C9973A]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]"></span>
           <span>{{ post.date }}</span>
         </div>
       </div>
 
       <!-- Main Headline -->
-      <h1 class="text-2xl sm:text-4xl md:text-5xl font-editorial font-normal text-stone-900 dark:text-white leading-[1.25] text-center tracking-tight mb-6">
+      <h1 class="text-2xl sm:text-4xl md:text-5xl font-sans font-normal text-stone-900 dark:text-white leading-[1.25] text-center tracking-tight mb-6">
         {{ post.title }}
       </h1>
 
       <!-- Byline & Reading Time -->
       <div class="flex items-center justify-center gap-4 text-stone-500 dark:text-stone-400 text-xs tracking-wider pb-10 border-b border-stone-200/70 dark:border-white/10 mb-10">
-        <span class="uppercase text-[10px] tracking-[0.25em] font-medium">By {{ post.author || 'Ahmad Clothes House Atelier' }}</span>
+        <span class="uppercase text-[10px] tracking-[0.25em] font-medium">By {{ post.author || 'Ahmad Cloth House Atelier' }}</span>
         <span>•</span>
         <span class="text-[10px] tracking-[0.2em] uppercase font-medium">4 Min Read</span>
         <span>•</span>
@@ -42,7 +42,7 @@
 
     <!-- Featured Hero Image -->
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
-      <div class="relative overflow-hidden rounded-2xl bg-stone-100 dark:bg-stone-900 border border-stone-200/80 dark:border-white/10 shadow-2xl flex items-center justify-center min-h-[350px] sm:min-h-[500px]">
+      <div class="relative overflow-hidden rounded-none bg-stone-100 dark:bg-stone-900 border border-stone-200/80 dark:border-white/10 shadow-2xl flex items-center justify-center min-h-[350px] sm:min-h-[500px]">
         <!-- Ambient blurred backdrop for luxury framing without letterbox cropping -->
         <div class="absolute inset-0 overflow-hidden pointer-events-none select-none">
           <img 
@@ -58,14 +58,14 @@
         <img 
           :src="post.image || DEFAULT_FALLBACK_IMAGE" 
           :alt="post.title"
-          class="relative z-10 w-auto h-auto max-h-[580px] sm:max-h-[720px] max-w-full object-contain mx-auto rounded-xl shadow-md my-4 sm:my-6 transition-all duration-300"
+          class="relative z-10 w-auto h-auto max-h-[580px] sm:max-h-[720px] max-w-full object-contain mx-auto rounded-none shadow-md my-4 sm:my-6 transition-all duration-300"
           loading="eager"
           @error="(e) => e.target.src = DEFAULT_FALLBACK_IMAGE"
         />
 
         <div class="absolute bottom-4 left-6 right-6 z-20 flex items-center justify-between text-white/90 text-[10px] uppercase tracking-widest pointer-events-none">
           <span class="bg-black/60 backdrop-blur-md px-3 py-1 rounded border border-white/15 shadow-sm">Haute Couture Collection</span>
-          <span class="hidden sm:inline font-editorial italic text-stone-200 drop-shadow">Ahmad Clothes House • Lahore Atelier</span>
+          <span class="hidden sm:inline font-sans italic text-stone-200 drop-shadow">Ahmad Cloth House • Lahore Atelier</span>
         </div>
       </div>
     </div>
@@ -81,41 +81,53 @@
       </article>
 
       <!-- Luxury Pull Quote Callout -->
-      <div class="my-12 p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-[#FAF6EE] to-white dark:from-[#111] dark:to-[#0D0D0D] border-l-4 border-[#C9973A] border-y border-r border-[#C9973A]/20 shadow-sm relative overflow-hidden">
-        <span class="absolute right-4 top-2 text-7xl sm:text-8xl font-editorial text-[#C9973A]/10 select-none pointer-events-none">“</span>
-        <div class="flex items-center gap-2 text-[#C9973A] text-[9.5px] uppercase font-bold tracking-[0.35em] mb-3">
-          <span class="w-2 h-2 rounded-full bg-[#C9973A]"></span>
+      <div class="my-12 p-8 sm:p-10 rounded-none bg-[#F7F7F7] border-l-4 border-[#1A1A1A] border-y border-r border-[#E8E8E8] shadow-sm relative overflow-hidden">
+        <span class="absolute right-4 top-2 text-7xl sm:text-8xl font-sans text-[#1A1A1A]/10 select-none pointer-events-none">“</span>
+        <div class="flex items-center gap-2 text-[#1A1A1A] text-[9.5px] uppercase font-bold tracking-[0.35em] mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#1A1A1A]"></span>
           <span>Atelier Philosophy</span>
         </div>
-        <p class="font-editorial italic text-stone-900 dark:text-white text-lg sm:text-xl leading-relaxed relative z-10">
+        <p class="font-sans italic text-stone-900 dark:text-white text-lg sm:text-xl leading-relaxed relative z-10">
           "True couture is not merely worn; it is an expression of heritage, master handcraft, and enduring elegance."
         </p>
         <div class="flex items-center justify-between mt-4 pt-4 border-t border-stone-200/60 dark:border-white/5">
-          <span class="text-[10px] uppercase tracking-[0.25em] text-stone-500 font-semibold">— Master Artisan, Ahmad Clothes House</span>
-          <span class="text-[10px] text-[#C9973A] font-bold uppercase tracking-wider">Est. 2014</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-stone-500 font-semibold">— Master Artisan, Ahmad Cloth House</span>
+          <span class="text-[10px] text-[#1A1A1A] font-bold uppercase tracking-wider">Est. 2014</span>
         </div>
       </div>
 
       <!-- Shop The Look CTA Banner -->
-      <div class="my-12 p-6 sm:p-8 rounded-2xl bg-[#141414] text-white flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#C9973A]/30 shadow-xl">
+      <div class="my-12 p-6 sm:p-8 rounded-none bg-[#141414] text-white flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#E8E8E8] shadow-xl">
         <div class="space-y-1 text-center sm:text-left">
-          <span class="text-[9px] uppercase font-bold tracking-[0.3em] text-[#D4AF37]">Explore The Collection</span>
-          <h3 class="text-lg sm:text-xl font-editorial font-light text-white">Experience Handcrafted Elegance</h3>
+          <span class="text-[9px] uppercase font-bold tracking-[0.3em] text-stone-300">Explore The Collection</span>
+          <h3 class="text-lg sm:text-xl font-sans font-light text-white">Experience Handcrafted Elegance</h3>
           <p class="text-xs text-stone-400 max-w-sm">Shop our latest unstitched luxury lawn, chiffons, and bespoke bridal wear.</p>
         </div>
         <router-link 
           to="/shop" 
-          class="shrink-0 px-6 py-3 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black text-[10px] font-bold uppercase tracking-[0.25em] rounded-full hover:brightness-110 transition-all shadow-md hover:scale-105"
+          class="shrink-0 px-6 py-3 bg-white text-[#1A1A1A] text-[10px] font-bold uppercase tracking-[0.25em] rounded-full hover:brightness-110 transition-all shadow-md hover:scale-105"
         >
-          Explore Boutique →
+          Shop Winter 2026 →
         </router-link>
+      </div>
+
+      <!-- Storefront Brand Hub Interlinks -->
+      <div class="my-8 flex flex-wrap gap-2">
+        <router-link to="/shop/Saya" class="px-3.5 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A]">Saya Khaddar</router-link>
+        <router-link to="/shop/Maria.B" class="px-3.5 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A]">Maria.B Winter</router-link>
+        <router-link to="/shop/Sana%20Safinaz" class="px-3.5 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A]">Sana Safinaz</router-link>
+        <router-link to="/shop/Khaddar" class="px-3.5 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A]">3P Khaddar</router-link>
+        <router-link to="/shop/Velvet" class="px-3.5 py-2 border border-[#E8E8E8] bg-white hover:border-[#1A1A1A] text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A]">Winter Velvet</router-link>
+        <router-link to="/shop/Sale" class="px-3.5 py-2 border border-[#B01C2E] bg-white hover:bg-[#B01C2E] hover:text-white text-[11px] font-semibold uppercase tracking-wider text-[#B01C2E]">Winter Sale</router-link>
+      </div>
+      <div class="hidden">
       </div>
 
       <!-- Share & Bottom Actions -->
       <div class="mt-12 pt-8 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-6">
         <router-link 
           to="/blog" 
-          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-700 dark:text-stone-300 hover:text-[#C9973A] dark:hover:text-[#C9973A] transition-colors"
+          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-stone-700 dark:text-stone-300 hover:text-[#1A1A1A] dark:hover:text-[#1A1A1A] transition-colors"
         >
           <span>←</span>
           <span>Back to All Articles</span>
@@ -128,7 +140,7 @@
               :href="getShareLink('facebook')" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#C9973A] hover:bg-[#C9973A] hover:text-black flex items-center justify-center text-xs transition-all"
+              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-black flex items-center justify-center text-xs transition-all"
               aria-label="Share on Facebook"
             >
               <font-awesome-icon :icon="['fab', 'facebook-f']" />
@@ -137,7 +149,7 @@
               :href="getShareLink('whatsapp')" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#C9973A] hover:bg-[#C9973A] hover:text-black flex items-center justify-center text-xs transition-all"
+              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-black flex items-center justify-center text-xs transition-all"
               aria-label="Share on WhatsApp"
             >
               <font-awesome-icon :icon="['fab', 'whatsapp']" />
@@ -146,7 +158,7 @@
               :href="getShareLink('instagram')" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#C9973A] hover:bg-[#C9973A] hover:text-black flex items-center justify-center text-xs transition-all"
+              class="w-9 h-9 rounded-full border border-stone-200 dark:border-stone-800 hover:border-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-black flex items-center justify-center text-xs transition-all"
               aria-label="Visit Instagram"
             >
               <font-awesome-icon :icon="['fab', 'instagram']" />
@@ -159,11 +171,11 @@
     <!-- Curated 3-Column Stories Grid -->
     <section v-if="relatedPosts.length" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 sm:mt-28 pt-12 border-t border-stone-200 dark:border-stone-800">
       <div class="text-center mb-12">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-stone-100 dark:bg-white/5 border border-[#C9973A]/30 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#C9973A]"></span>
-          <span class="text-[9px] uppercase font-bold tracking-[0.35em] text-[#8B6508] dark:text-[#C9973A]">Curated Reads</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-stone-100 dark:bg-white/5 border border-[#E8E8E8] mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]"></span>
+          <span class="text-[9px] uppercase font-bold tracking-[0.35em] text-[#8B6508] dark:text-[#1A1A1A]">Curated Reads</span>
         </div>
-        <h2 class="text-2xl sm:text-4xl font-editorial font-normal text-stone-900 dark:text-white">
+        <h2 class="text-2xl sm:text-4xl font-sans font-normal text-stone-900 dark:text-white">
           More From The Journal
         </h2>
       </div>
@@ -173,9 +185,9 @@
           v-for="rel in relatedPosts" 
           :key="rel.id"
           @click="navigateTo(rel.slug)"
-          class="group cursor-pointer rounded-2xl overflow-hidden border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#11100D] hover:border-[#C9973A]/50 transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1"
+          class="group cursor-pointer rounded-none overflow-hidden border border-stone-200/80 dark:border-white/10 bg-white dark:bg-[#11100D] hover:border-[#1A1A1A]/50 transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1"
         >
-          <div class="aspect-[16/11] overflow-hidden rounded-xl mb-4 bg-stone-100 dark:bg-stone-900 relative">
+          <div class="aspect-[16/11] overflow-hidden rounded-none mb-4 bg-stone-100 dark:bg-stone-900 relative">
             <img 
               :src="rel.image || DEFAULT_FALLBACK_IMAGE" 
               :alt="rel.title" 
@@ -184,7 +196,7 @@
               @error="(e) => e.target.src = DEFAULT_FALLBACK_IMAGE"
             />
             <div class="absolute top-2.5 left-2.5 bg-black/80 backdrop-blur-sm px-2.5 py-0.5 rounded border border-white/10">
-              <span class="text-[8px] font-bold uppercase text-[#D4AF37] tracking-wider">{{ rel.category }}</span>
+              <span class="text-[8px] font-bold uppercase text-stone-300 tracking-wider">{{ rel.category }}</span>
             </div>
           </div>
           <div class="flex-1 flex flex-col justify-between space-y-2">
@@ -193,10 +205,10 @@
               <span>•</span>
               <span>{{ rel.author || 'Ahmad Couture' }}</span>
             </div>
-            <h3 class="text-base font-editorial font-normal text-stone-900 dark:text-white group-hover:text-[#C9973A] transition-colors leading-snug line-clamp-2">
+            <h3 class="text-base font-sans font-normal text-stone-900 dark:text-white group-hover:text-[#1A1A1A] transition-colors leading-snug line-clamp-2">
               {{ rel.title }}
             </h3>
-            <div class="pt-3 border-t border-stone-100 dark:border-white/5 flex items-center justify-between text-[9.5px] font-bold text-[#C9973A] uppercase tracking-wider">
+            <div class="pt-3 border-t border-stone-100 dark:border-white/5 flex items-center justify-between text-[9.5px] font-bold text-[#1A1A1A] uppercase tracking-wider">
               <span>Read Story</span>
               <span class="group-hover:translate-x-1 transition-transform">→</span>
             </div>
@@ -208,9 +220,9 @@
 
   <!-- Article Not Found State -->
   <div v-else class="min-h-screen flex flex-col items-center justify-center bg-[#FAFAFA] dark:bg-[#080808] px-6 text-center">
-    <div class="w-12 h-px bg-[#C9973A] mb-6"></div>
-    <span class="text-[10px] font-bold uppercase tracking-[0.5em] text-[#C9973A] mb-3">404 • Journal Manuscript</span>
-    <h1 class="text-2xl sm:text-3xl font-editorial font-light text-stone-900 dark:text-white uppercase tracking-wider mb-4">
+    <div class="w-12 h-px bg-[#1A1A1A] mb-6"></div>
+    <span class="text-[10px] font-bold uppercase tracking-[0.5em] text-[#1A1A1A] mb-3">404 • Journal Manuscript</span>
+    <h1 class="text-2xl sm:text-3xl font-sans font-light text-stone-900 dark:text-white uppercase tracking-wider mb-4">
       Article Not Found
     </h1>
     <p class="text-xs text-stone-500 dark:text-stone-400 max-w-md leading-relaxed mb-8">
@@ -218,7 +230,7 @@
     </p>
     <router-link 
       to="/blog" 
-      class="px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-[#C9973A] hover:text-black transition-all rounded-sm"
+      class="px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-[#1A1A1A] hover:text-black transition-all rounded-sm"
     >
       Browse All Articles
     </router-link>
@@ -253,6 +265,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  const bs = document.querySelector('script[id="blog-schema"]'); if (bs) bs.remove()
   window.removeEventListener('scroll', updateReadingProgress)
 })
 
@@ -277,8 +290,10 @@ const injectBlogMeta = (p) => {
 
   const BASE_URL = 'https://ahmad-cloths.vercel.app'
   const pageUrl = `${BASE_URL}/blog/${p.slug}`
-  const pageTitle = `${p.title} | AhmadClothesHouse Fashion Blog`
-  const pageDesc = p.summary || `Read about ${p.title} on the Ahmad Clothes House fashion blog. Expert insights into Pakistani couture, luxury fabric trends, and bridal wear.`
+  const rawTitle = `${p.title} | Ahmad Cloth House`
+  const pageTitle = rawTitle.length > 64 ? `${p.title.slice(0, 44).trim()} | Ahmad Cloth House` : rawTitle
+  const rawDesc = p.summary || `Read ${p.title} on the Ahmad Cloth House Journal — Pakistani winter unstitched fabrics, Khaddar, Velvet & styling guides.`
+  const pageDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152)}...` : rawDesc
   const pageImage = typeof p.image === 'string' && p.image.startsWith('http') 
     ? p.image 
     : `${BASE_URL}/og-image.png`
@@ -301,7 +316,7 @@ const injectBlogMeta = (p) => {
   // Standard meta
   setMeta('meta[name="description"]', 'content', pageDesc)
   setMeta('meta[name="robots"]', 'content', 'index, follow')
-  setMeta('meta[name="keywords"]', 'content', `${p.category}, Pakistani fashion, ${p.title}, AhmadClothesHouse, luxury couture, unstitched suits`)
+  setMeta('meta[name="keywords"]', 'content', `${p.category}, Pakistani fashion, ${p.title}, Ahmad Cloth House, luxury couture, unstitched suits`)
 
   // Open Graph
   setMeta('meta[property="og:title"]', 'content', pageTitle)
@@ -346,7 +361,7 @@ const injectBlogMeta = (p) => {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AhmadClothesHouse",
+      "name": "Ahmad Cloth House",
       "logo": {
         "@type": "ImageObject",
         "url": "https://ahmad-cloths.vercel.app/logo.png"
@@ -357,7 +372,7 @@ const injectBlogMeta = (p) => {
       "@id": pageUrl
     },
     "articleSection": p.category,
-    "keywords": `Pakistani fashion, ${p.category}, luxury couture, AhmadClothesHouse`
+    "keywords": `Pakistani fashion, ${p.category}, luxury couture, Ahmad Cloth House`
   })
   document.head.appendChild(schema)
 }
@@ -367,7 +382,7 @@ watch(post, (p) => {
     injectBlogMeta(p)
   } else {
     if (typeof document !== 'undefined') {
-      document.title = 'Article Not Found | Ahmad Clothes House'
+      document.title = 'Article Not Found | Ahmad Cloth House'
       let robots = document.querySelector('meta[name="robots"]')
       if (!robots) {
         robots = document.createElement('meta')
@@ -457,26 +472,26 @@ const parsedContent = computed(() => {
     if (line.startsWith('### ')) {
       closeList()
       closeTable()
-      html.push(`<h3 class="text-lg sm:text-xl font-editorial font-normal text-stone-900 dark:text-white mt-8 mb-3 tracking-tight">${parseInline(line.substring(4))}</h3>`)
+      html.push(`<h3 class="text-lg sm:text-xl font-sans font-normal text-stone-900 dark:text-white mt-8 mb-3 tracking-tight">${parseInline(line.substring(4))}</h3>`)
       continue
     }
     if (line.startsWith('## ')) {
       closeList()
       closeTable()
-      html.push(`<h2 class="text-xl sm:text-2xl font-editorial font-light text-stone-900 dark:text-white mt-10 mb-4 pb-2 border-b border-stone-200/60 dark:border-white/5 tracking-tight">${parseInline(line.substring(3))}</h2>`)
+      html.push(`<h2 class="text-xl sm:text-2xl font-sans font-light text-stone-900 dark:text-white mt-10 mb-4 pb-2 border-b border-stone-200/60 dark:border-white/5 tracking-tight">${parseInline(line.substring(3))}</h2>`)
       continue
     }
     if (line.startsWith('# ')) {
       closeList()
       closeTable()
-      html.push(`<h1 class="text-2xl sm:text-3xl font-editorial font-light text-stone-900 dark:text-white mt-12 mb-6 tracking-tight">${parseInline(line.substring(2))}</h1>`)
+      html.push(`<h1 class="text-2xl sm:text-3xl font-sans font-light text-stone-900 dark:text-white mt-12 mb-6 tracking-tight">${parseInline(line.substring(2))}</h1>`)
       continue
     }
 
     if (line.startsWith('> ')) {
       closeList()
       closeTable()
-      html.push(`<blockquote class="border-l-2 border-[#C9973A] pl-4 sm:pl-6 my-6 italic text-stone-700 dark:text-stone-300 font-editorial text-lg">${parseInline(line.substring(2))}</blockquote>`)
+      html.push(`<blockquote class="border-l-2 border-[#C9973A] pl-4 sm:pl-6 my-6 italic text-stone-700 dark:text-stone-300 font-sans text-lg">${parseInline(line.substring(2))}</blockquote>`)
       continue
     }
 
