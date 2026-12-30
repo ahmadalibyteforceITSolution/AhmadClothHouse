@@ -8,16 +8,10 @@ const routes = [
     name: 'home',
     component: () => import('../views/Home.vue'),
     meta: {
-      title: 'Ahmad Premium Fabrics | Winter Collection 2026 Unstitched Suits Pakistan',
-      description: 'Shop 107+ original Winter Collection 2026 unstitched suits at Ahmad Premium Fabrics (Ahmad Cloth House) — Saya Khaddar, Maria.B & Sana Safinaz with Cash on Delivery. WhatsApp +92 324 4902607.',
-      robots: 'index, follow',
-      schema: {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Ahmad Premium Fabrics",
-        "alternateName": ["Ahmad Cloth House", "Ahmad Clothes House"],
-        "url": "https://ahmad-cloths.vercel.app"
-      }
+      title: 'Ahmad Cloth House | Winter Collection 2026 Suits Pakistan',
+      description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan — Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
+      keywords: 'Ahmad Cloth House, winter collection 2026 Pakistan, Saya khaddar unstitched 3 piece, Maria B winter collection 2026, Sana Safinaz Mahay Muzlin 2026, unstitched winter suits PKR, cash on delivery Pakistan',
+      robots: 'index, follow'
     }
   },
   {
@@ -37,16 +31,10 @@ const routes = [
     component: () => import('../views/Shop.vue'),
     props: true,
     meta: {
-      title: 'Shop Winter Collection 2026 | Saya Khaddar, Maria.B & Sana Safinaz — Ahmad Premium Fabrics',
-      description: 'Browse 107+ original Pakistani winter unstitched suits — Saya Printed Khaddar, Maria.B Embroidered Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin 2026 with nationwide COD.',
-      robots: 'index, follow',
-      schema: {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "Winter Collection 2026 — Ahmad Premium Fabrics",
-        "description": "Original Pakistani winter unstitched suits by Saya, Maria.B, and Sana Safinaz with transparent PKR pricing and nationwide Cash on Delivery.",
-        "url": "https://ahmad-cloths.vercel.app/shop"
-      }
+      title: 'Shop Winter Suits 2026 | Saya, Maria.B & Sana Safinaz',
+      description: 'Browse 107+ authentic Pakistani winter unstitched suits — Saya Khaddar, Maria.B Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin with nationwide COD.',
+      keywords: 'shop winter suits Pakistan 2026, Saya khaddar online, Maria B unstitched winter, Sana Safinaz winter 2026, khaddar 3 piece suits PKR, velvet unstitched suits Pakistan',
+      robots: 'index, follow'
     }
   },
   {
@@ -84,8 +72,9 @@ const routes = [
     name: 'about',
     component: () => import('../views/About.vue'),
     meta: {
-      title: 'Our Heritage & Design Philosophy | AhmadClothesHouse | Global Pakistani Fashion',
-      description: 'Discover the story of Ahmad Clothes House. Traditional Lahore craftsmanship meets modern luxury. Delivering authentic Pakistani fashion to women worldwide.',
+      title: 'About Ahmad Cloth House | Lahore Unstitched Fabrics Boutique',
+      description: 'Learn about Ahmad Cloth House at Bagrian Chowk, Lahore — 100% authentic Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with COD.',
+      keywords: 'About Ahmad Cloth House, Lahore cloth house Bagrian Chowk, authentic Pakistani unstitched suits, Saya Maria B Sana Safinaz stockist Lahore',
       robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
@@ -101,8 +90,9 @@ const routes = [
     name: 'contact',
     component: () => import('../views/Contact.vue'),
     meta: {
-      title: 'Contact Our Boutique | AhmadClothesHouse Lahore | Global Support',
-      description: 'Get in touch with Ahmad Clothes House for inquiries, bridal consultations, and international order support. Visit our luxury boutique in Lahore or contact our global team.',
+      title: 'Contact Ahmad Cloth House Lahore | WhatsApp & COD Orders',
+      description: 'Contact Ahmad Cloth House at Bagrian Chowk, Lahore or WhatsApp +92 324 4902607 for Cash on Delivery orders, fabric videos, and wholesale inquiries.',
+      keywords: 'Contact Ahmad Cloth House, Ahmad Cloth House WhatsApp 0324 4902607, Bagrian Chowk Lahore cloth shop, wholesale winter khaddar Pakistan',
       robots: 'index, follow'
     }
   },
@@ -224,8 +214,9 @@ const routes = [
     name: 'blog-list',
     component: () => import('../views/BlogList.vue'),
     meta: {
-      title: 'Fashion Journal | Pakistani Luxury Lawn Trends 2026 | Style Guides | AhmadClothesHouse',
-      description: 'Expert insights on Pakistani fashion, 2026 bridal collection trends, lawn shopping guides, and luxury couture styling at the Ahmad Clothes House Journal.',
+      title: 'Pakistani Fashion Journal 2026 | Style & Fabric Guides',
+      description: 'Read 2026 Pakistani fashion guides, khaddar & velvet care tips, Saya, Maria.B & Sana Safinaz pricing breakdowns, and seasonal styling advice.',
+      keywords: 'Pakistani fashion blog 2026, winter khaddar styling guide, Maria B winter guide, Sana Safinaz fabric guide, Pakistani unstitched suits blog',
       robots: 'index, follow'
     }
   },
@@ -396,21 +387,64 @@ router.beforeEach((to, from, next) => {
 router.afterEach((to) => {
   const BASE_URL = 'https://ahmad-cloths.vercel.app'
   // Remove trailing slash for consistency (except for root path)
-  const cleanPath = to.path.length > 1 && to.path.endsWith('/') ? to.path.slice(0, -1) : to.path
+  const cleanPath = to.path === '/' ? '/' : to.path.replace(/\/+$/, '')
   const canonicalUrl = `${BASE_URL}${cleanPath}`
   const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`
 
   // Private routes that must never be indexed
   const PRIVATE_PATHS = [
-    '/admin', '/checkout', '/cart', '/dashboard',
+    '/admin', '/checkout', '/cart', '/dashboard', '/favorites', '/invoice',
     '/track-order', '/reset-password', '/forgot-password', '/login', '/signup'
   ]
   const isPrivate = PRIVATE_PATHS.some(p => cleanPath.startsWith(p))
   const robotsSetting = to.meta.robots || (isPrivate ? 'noindex, nofollow' : 'index, follow')
 
-  // === Title & Description Fallbacks ===
-  const title = to.meta.title || 'Ahmad Premium Fabrics | Winter Collection 2026 Unstitched Suits Pakistan'
-  const description = to.meta.description || to.meta.desc || 'Shop 107+ original Winter Collection 2026 unstitched suits at Ahmad Premium Fabrics (Ahmad Cloth House) — Saya Khaddar, Maria.B & Sana Safinaz with Cash on Delivery. WhatsApp +92 324 4902607.'
+  // Category-specific SEO overrides for /shop/:category
+  const SHOP_SEO = {
+    saya: {
+      title: 'Saya Khaddar Unstitched Winter 2026 | Ahmad Cloth House',
+      description: 'Shop 46 authentic Saya Khaddar 2P & 3P unstitched winter suits in Pakistan (PKR 1,799–3,499) with verified brand prices & nationwide COD.',
+      keywords: 'Saya khaddar winter 2026, Saya unstitched 3 piece suit, Saya khaddar price Pakistan, Ahmad Cloth House Saya'
+    },
+    'maria.b': {
+      title: 'Maria.B Winter Collection 2026 | Twill Linen & Velvet',
+      description: 'Explore 39 original Maria.B Winter 2026 unstitched suits — M.Prints embroidered twill linen, khaddar & velvet luxury with nationwide COD.',
+      keywords: 'Maria B winter collection 2026, Maria B M Prints twill linen, Maria B velvet unstitched Pakistan, Ahmad Cloth House'
+    },
+    'sana safinaz': {
+      title: 'Sana Safinaz Winter 2026 | Mahay & Muzlin Unstitched',
+      description: 'Buy 22 original Sana Safinaz Winter 2026 Mahay printed linen & Muzlin embroidered shawl suits with transparent PKR pricing & fast COD.',
+      keywords: 'Sana Safinaz Mahay winter 2026, Sana Safinaz Muzlin winter 2026, Sana Safinaz unstitched suits Pakistan, Ahmad Cloth House'
+    },
+    khaddar: {
+      title: '3 Piece Khaddar Winter Suits 2026 Pakistan | PKR 1,799+',
+      description: 'Shop original 2P & 3P unstitched khaddar winter suits by Saya & Maria.B with real brand photos, verified PKR prices & nationwide COD.',
+      keywords: 'khaddar suits Pakistan 2026, 3 piece unstitched khaddar, winter khaddar sale Pakistan, Ahmad Cloth House'
+    },
+    velvet: {
+      title: 'Winter Velvet Unstitched Suits 2026 | Maria.B & Sana Safinaz',
+      description: 'Discover luxury embroidered Pakistani winter velvet unstitched suits by Maria.B & Sana Safinaz for winter weddings & formals with COD.',
+      keywords: 'Pakistani winter velvet suits 2026, Maria B velvet unstitched, Sana Safinaz velvet suit Pakistan, luxury velvet formal'
+    },
+    sale: {
+      title: 'Winter Collection 2026 Sale — Up to 30% Off | Ahmad Cloth House',
+      description: 'Save up to 30% on original Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with transparent compare-at PKR pricing & COD.',
+      keywords: 'Pakistani winter collection sale 2026, Saya khaddar sale, Sana Safinaz Muzlin sale, unstitched winter sale Pakistan'
+    },
+    unstitched: {
+      title: 'Unstitched Winter Suits 2026 Pakistan | 107+ Original Designs',
+      description: 'Browse 107+ original 2-piece & 3-piece unstitched winter suits — khaddar, twill linen, muzlin & velvet with nationwide Cash on Delivery.',
+      keywords: 'unstitched winter suits Pakistan 2026, 3 piece unstitched fabric, Saya Maria B Sana Safinaz unstitched, Ahmad Cloth House'
+    }
+  }
+
+  const rawCat = to.name === 'shop' && to.params?.category ? decodeURIComponent(String(to.params.category)).trim() : ''
+  const catSeo = rawCat ? SHOP_SEO[rawCat.toLowerCase()] : null
+
+  // === Title, Description & Keywords ===
+  const title = catSeo?.title || (rawCat ? `${rawCat} Winter Suits 2026 | Ahmad Cloth House` : (to.meta.title || 'Ahmad Cloth House | Winter Collection 2026 Suits Pakistan'))
+  const description = catSeo?.description || to.meta.description || to.meta.desc || 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan — Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.'
+  const keywords = catSeo?.keywords || to.meta.keywords || 'Ahmad Cloth House, winter collection 2026 Pakistan, Saya khaddar, Maria B winter 2026, Sana Safinaz winter 2026, unstitched suits Pakistan'
 
   document.title = title
 
@@ -427,6 +461,7 @@ router.afterEach((to) => {
 
   // === Standard Meta ===
   setMeta('name', 'description', description)
+  setMeta('name', 'keywords', keywords)
   setMeta('name', 'robots', robotsSetting)
 
   // === Open Graph ===
@@ -455,11 +490,19 @@ router.afterEach((to) => {
   // === Page JSON-LD Schema (from route meta) ===
   let schemaElement = document.querySelector('script[id="dynamic-schema"]')
   if (schemaElement) schemaElement.remove()
-  if (to.meta.schema) {
+  const routeSchema = to.meta.schema || (to.name === 'shop' ? {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: canonicalUrl,
+    isPartOf: { '@id': `${BASE_URL}/#website` }
+  } : null)
+  if (routeSchema) {
     const script = document.createElement('script')
     script.id = 'dynamic-schema'
     script.type = 'application/ld+json'
-    script.text = JSON.stringify(to.meta.schema)
+    script.text = JSON.stringify(routeSchema)
     document.head.appendChild(script)
   }
 

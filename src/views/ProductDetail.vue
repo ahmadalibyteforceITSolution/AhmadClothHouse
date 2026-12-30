@@ -406,6 +406,50 @@
       </div>
     </div>
 
+        <!-- Product-Specific Fabric Craftsmanship, Styling & Buyer Guide (SEO Word Count & Value) -->
+    <section class="max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-12 mt-20">
+      <div class="border-t border-neutral-200 dark:border-neutral-800 pt-14">
+        <div class="max-w-5xl">
+          <p class="text-[10px] font-bold uppercase tracking-[0.35em] text-[#C9973A] mb-3">
+            {{ product.brand || 'Ahmad Cloth House' }} · {{ product.collection || 'Winter Collection 2026' }} · SKU {{ product.sku || product.id }}
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-playfair font-medium text-neutral-900 dark:text-white mb-6">
+            About {{ product.name }} — Fabric, Styling &amp; Buying Guide
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <div class="space-y-4">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
+                Authentic {{ product.fabric || 'Winter' }} Craftsmanship &amp; Inclusions
+              </h3>
+              <p>
+                The <strong>{{ product.name }}</strong> (Design Code: <strong>{{ product.sku || product.id }}</strong>) is a 100% original release from the <strong>{{ product.brand || 'Ahmad Cloth House' }} {{ product.collection || 'Winter 2026' }}</strong> collection, curated at Ahmad Cloth House, Bagrian Chowk, Lahore. Crafted in premium <strong>{{ product.fabric || 'winter textile' }}</strong> ({{ product.pieces || '3 Piece Unstitched' }}), this suit delivers breathable winter warmth, rich dye clarity, and dependable stitching durability for everyday wear, office styling, and seasonal family gatherings across Pakistan.
+              </p>
+              <p>
+                Every unstitched suit is verified against official brand specifications before dispatch — offering generous fabric yardage (3-meter shirt piece, 2.5-meter coordinated trouser, and 2.5-meter matching dupatta or winter shawl on 3-piece sets) so your tailor can cut a classic straight kameez, modern A-line silhouette, or tailored winter kurta with effortless drape.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
+                Transparent PKR Pricing, Care &amp; Nationwide Cash on Delivery
+              </h3>
+              <p>
+                Listed at <strong>PKR {{ Number(product.price || 0).toLocaleString('en-PK') }}</strong>
+                <span v-if="product.originalPrice && product.originalPrice > product.price">
+                  (reduced from the original brand retail price of PKR {{ Number(product.originalPrice).toLocaleString('en-PK') }}, saving {{ product.discountPct || Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) }}%)
+                </span>,
+                this {{ product.brand || 'designer' }} suit qualifies for fast <strong>Cash on Delivery (2–4 working days)</strong> across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and Peshawar, as well as insured international shipping to the UK, USA, Canada, and UAE.
+              </p>
+              <p>
+                For best garment longevity, wash printed {{ (product.fabric || 'winter').toLowerCase() }} gently in cold water with mild detergent and iron on low heat from the reverse side; embroidered panels and winter velvet accents should be professionally dry cleaned. Need a live fabric video or bulk order quote? Message our Lahore boutique desk on WhatsApp at <strong>+92 324 4902607</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Guest Reviews Section -->
     <div class="max-w-[1750px] mx-auto px-4 sm:px-8 lg:px-12 mt-24">
       <div class="py-12 border-t border-neutral-200 dark:border-neutral-800">
@@ -716,9 +760,12 @@ watch(product, (p) => {
     if (typeof document !== 'undefined') {
       const BASE = 'https://ahmad-cloths.vercel.app'
       const pageUrl = `${BASE}${route.path}`
-      const categoryLabel = p.category || 'Luxury Lawn 2026'
-      const pageTitle = `Buy ${p.name} - ${categoryLabel} | Ahmad Clothes House`
-      const pageDesc = p.description ? p.description.slice(0, 160) : `Shop ${p.name} from Ahmad Clothes House 2026 Collection.`
+      const categoryLabel = p.category || 'Winter 2026'
+      const rawTitle = `${p.name} (${p.sku || p.id}) | Ahmad Cloth House`
+      const pageTitle = rawTitle.length > 62 ? `${p.name} | Ahmad Cloth House` : rawTitle
+      const baseDesc = p.description || `Shop original ${p.name} (${p.fabric || 'Winter 2026'}) at Ahmad Cloth House for PKR ${p.price} with nationwide Cash on Delivery.`
+      const pageDesc = baseDesc.length > 155 ? `${baseDesc.slice(0, 152)}...` : baseDesc
+      const pageKeywords = `${p.name}, ${p.brand || 'Ahmad Cloth House'} ${p.sku || ''}, ${p.fabric || 'Khaddar'} winter suit 2026, ${categoryLabel}, unstitched winter suits Pakistan PKR, Ahmad Cloth House`
       const pageImage = p.image || `${BASE}/og-image.png`
 
       document.title = pageTitle
@@ -735,6 +782,15 @@ watch(product, (p) => {
       }
 
       setMeta('description', false, pageDesc)
+      setMeta('keywords', false, pageKeywords)
+      const cleanCanonical = pageUrl.replace(/\/+$/, '') || BASE
+      let canonicalEl = document.querySelector('link[rel="canonical"]')
+      if (!canonicalEl) {
+        canonicalEl = document.createElement('link')
+        canonicalEl.rel = 'canonical'
+        document.head.appendChild(canonicalEl)
+      }
+      canonicalEl.setAttribute('href', cleanCanonical)
       setMeta('robots', false, 'index, follow')
       setMeta('og:title', true, pageTitle)
       setMeta('og:description', true, pageDesc)

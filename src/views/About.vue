@@ -1,12 +1,6 @@
 <template>
   <div class="about-page min-h-screen bg-[#FCFCFA] dark:bg-[#080808] transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
 
-    <!-- SEO Content (Visually Hidden) -->
-    <section class="sr-only">
-      <h1>About Ahmad Clothes House | Premium Pakistani Unstitched Fabrics & Bridal Couture</h1>
-      <p>Established in Lahore, Pakistan, Ahmad Clothes House is a premier boutique specializing in unstitched lawn, designer ready-to-wear pret, and handcrafted bridal couture. Worldwide shipping to USA, UK, UAE and beyond.</p>
-    </section>
-
     <!-- ══════════ MASTHEAD ══════════ -->
     <header class="pt-10 sm:pt-14 pb-12 px-6 sm:px-10 lg:px-14 border-b border-stone-200/70 dark:border-white/10 text-center max-w-4xl mx-auto">
       <!-- Breadcrumb -->
@@ -146,6 +140,37 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+        <!-- ══════════ AUTHENTIC BRAND PORTFOLIO & LAHORE SHOWROOM ══════════ -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+        <article class="space-y-4">
+          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#C9973A] block">Verified Designer Stockist</span>
+          <h2 class="text-2xl sm:text-3xl font-editorial font-normal text-stone-900 dark:text-white">
+            100% Original Winter Collection 2026 — Saya, Maria.B &amp; Sana Safinaz
+          </h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
+            At Ahmad Cloth House, every unstitched suit in our active Winter Collection 2026 is sourced directly from verified Pakistani designer houses. Our catalog currently features <strong>107+ authentic winter designs</strong>, including 46 Saya Khaddar 2-piece and 3-piece unstitched suits, 39 Maria.B M.Prints twill linen, winter khaddar, and embroidered velvet ensembles, and 22 Sana Safinaz Mahay and Muzlin winter shawl suits.
+          </p>
+          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
+            Unlike generic marketplaces that blur original pricing or substitute replica fabrics, every product at Ahmad Cloth House displays its exact official brand SKU code, verified fabric composition, real two-angle brand photography, and transparent PKR retail pricing — with compare-at sale prices clearly shown.
+          </p>
+        </article>
+
+        <article class="space-y-4">
+          <span class="text-[9.5px] uppercase font-bold tracking-[0.35em] text-[#C9973A] block">Bagrian Chowk, Lahore &amp; Nationwide COD</span>
+          <h2 class="text-2xl sm:text-3xl font-editorial font-normal text-stone-900 dark:text-white">
+            Fast Cash on Delivery Across Pakistan &amp; Worldwide Dispatch
+          </h2>
+          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
+            Visit our physical boutique at <strong>Bagrian Chowk, Near Afzal Electronics (Front), Lahore</strong>, or order from anywhere in Pakistan with fast 2–4 working day Cash on Delivery across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Gujranwala, and Peshawar. We also accept Bank Transfer, JazzCash, and EasyPaisa for seamless checkout.
+          </p>
+          <p class="text-sm text-stone-600 dark:text-stone-300 font-light leading-7">
+            For overseas Pakistani clients in the UK, USA, Canada, Australia, and UAE, our concierge desk on WhatsApp (<strong>+92 324 4902607</strong>) provides live fabric videos, seasonal styling advice, bulk family wedding set bookings, and insured international DHL and FedEx delivery.
+          </p>
+        </article>
       </div>
     </section>
 

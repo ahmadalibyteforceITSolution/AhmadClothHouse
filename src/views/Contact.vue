@@ -1,12 +1,6 @@
 ﻿<template>
   <div class="contact-page min-h-screen bg-[#FCFCFA] dark:bg-[#080808] transition-colors duration-300 font-sans text-stone-800 dark:text-stone-200 pb-28">
 
-    <!-- SEO Meta Content -->
-    <section class="sr-only">
-      <h2>Contact Ahmad Clothes House | Global Customer Support & Bridal Consultations</h2>
-      <p>Get in touch with Ahmad Clothes House for custom bridal orders, bespoke tailoring consultations, or international order support. Reach us at 0324 4902607 or 0324 4902607.</p>
-    </section>
-
     <!-- ══════════ MASTHEAD ══════════ -->
     <header class="pt-10 sm:pt-14 pb-12 px-6 sm:px-10 lg:px-14 border-b border-stone-200/70 dark:border-white/10 text-center max-w-4xl mx-auto">
       <!-- Breadcrumb -->
@@ -273,6 +267,32 @@
       </section>
 
     </div>
+      <!-- ══════════ ORDERING, COD, WHOLESALE & EXCHANGE GUIDE ══════════ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+      <div class="border-t border-stone-200/80 dark:border-white/10 pt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">How to Order via Cash on Delivery</h2>
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
+            Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong> — orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2–4 working days.
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">Wholesale Sets &amp; Live Fabric Videos</h2>
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
+            Boutique resellers, family wedding shoppers, and international buyers can request real-time daylight fabric videos, selvage stamp verification, and wholesale volume pricing on 10+ suit sets directly from our Bagrian Chowk, Lahore showroom. Mention the brand name and SKU codes in your inquiry for priority stock confirmation.
+          </p>
+        </article>
+
+        <article class="bg-white dark:bg-[#11100D] p-6 rounded-2xl border border-stone-200/80 dark:border-white/10 space-y-3">
+          <h2 class="text-lg font-editorial font-semibold text-stone-900 dark:text-white">7-Day Hassle-Free Exchange Policy</h2>
+          <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
+            Every unstitched suit undergoes a thorough weave, print, and embroidery inspection prior to packing. In the rare case of a transit defect or wrong SKU, contact our Lahore support desk within 7 days of delivery with your parcel photo and order reference for a prompt replacement or exchange on unused, unwashed suits in original packaging.
+          </p>
+        </article>
+      </div>
+    </section>
+
   </div>
 </template>
 

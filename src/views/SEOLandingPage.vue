@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-[#F6F5EE] dark:bg-[#0A0A0A] text-[#1E2D1E] dark:text-stone-100">
 
     <!-- ── Breadcrumb ── -->
-    <nav class="px-5 sm:px-10 lg:px-16 pt-8 pb-3">
+    <nav class="px-5 sm:px-10 lg:px-16 pt-8 pb-3" aria-label="Breadcrumb">
       <ol class="flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-stone-400">
         <li><router-link to="/" class="hover:text-[#C9973A] transition-colors">Home</router-link></li>
         <li class="text-stone-300">/</li>
@@ -39,19 +39,62 @@
         </div>
       </div>
 
-      <!-- ── Long-form SEO Content ── -->
-      <div class="max-w-3xl space-y-8 mb-14">
-        <div v-for="section in contentSections" :key="section.heading">
-          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-4 pb-3 border-b border-stone-100 dark:border-white/10">
+      <!-- ── Featured Matching Products from Live Catalog ── -->
+      <div v-if="matchingProducts.length" class="mb-14">
+        <div class="flex items-center justify-between mb-6 pb-3 border-b border-stone-200/60 dark:border-white/10">
+          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100">
+            Featured Original Suits — {{ formattedSlug || 'Winter 2026' }}
+          </h2>
+          <router-link to="/shop" class="text-[10px] font-bold uppercase tracking-[0.3em] text-[#C9973A] hover:underline">
+            View All 107+ Suits →
+          </router-link>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <router-link
+            v-for="item in matchingProducts"
+            :key="item.id"
+            :to="`/product/${item.id}`"
+            class="group bg-white dark:bg-[#111] border border-stone-200/60 dark:border-white/10 overflow-hidden hover:border-[#C9973A] transition-all"
+          >
+            <div class="aspect-[3/4] overflow-hidden bg-stone-100 dark:bg-stone-900">
+              <img :src="item.image" :alt="`${item.name} — Ahmad Cloth House`" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-4">
+              <p class="text-[9px] uppercase tracking-[0.25em] text-[#C9973A] font-bold mb-1">{{ item.brand }} · {{ item.fabric }}</p>
+              <h3 class="text-xs font-medium text-[#1f2e1f] dark:text-stone-100 line-clamp-2 mb-2">{{ item.title }}</h3>
+              <p class="text-xs font-bold text-[#1f2e1f] dark:text-white">{{ formatPKR(item.price) }}</p>
+            </div>
+          </router-link>
+        </div>
+      </div>
+
+      <!-- ── Long-form SEO Content (650+ words unique per type & slug) ── -->
+      <div class="max-w-4xl space-y-8 mb-14">
+        <article v-for="section in contentSections" :key="section.heading">
+          <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-4 pb-3 border-b border-stone-200/80 dark:border-white/10">
             {{ section.heading }}
           </h2>
           <p class="text-sm text-stone-600 dark:text-stone-400 leading-7">{{ section.body }}</p>
+        </article>
+      </div>
+
+      <!-- ── Frequently Asked Questions ── -->
+      <div class="max-w-4xl mb-14 border-t border-stone-200/60 dark:border-white/10 pt-10">
+        <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-3">Quick Answers</p>
+        <h2 class="text-xl font-light uppercase tracking-[0.1em] text-[#1f2e1f] dark:text-stone-100 mb-6">
+          Frequently Asked Questions — {{ formattedSlug || 'Ahmad Cloth House' }}
+        </h2>
+        <div class="space-y-4">
+          <div v-for="faq in pageFaqs" :key="faq.q" class="bg-white dark:bg-[#111] border border-stone-200/60 dark:border-white/10 p-5">
+            <h3 class="text-sm font-semibold text-[#1f2e1f] dark:text-stone-100 mb-2">{{ faq.q }}</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">{{ faq.a }}</p>
+          </div>
         </div>
       </div>
 
       <!-- ── Related Links ── -->
       <div class="border-t border-stone-200/60 dark:border-white/10 pt-10">
-        <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-6">Explore More</p>
+        <p class="text-[9px] uppercase tracking-[0.5em] text-[#C9973A] mb-6">Explore More Collections</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           <router-link v-for="link in relatedLinks" :key="link.to" :to="link.to"
             class="px-4 py-3 border border-stone-200 dark:border-white/10 text-[10px] uppercase tracking-[0.3em] text-stone-600 dark:text-stone-400 hover:border-[#C9973A] hover:text-[#C9973A] transition-all text-center">
@@ -69,7 +112,7 @@
         </button>
         <button @click="router.push('/contact')"
           class="px-8 py-4 border border-[#1f2e1f]/30 dark:border-stone-600 text-[#1f2e1f] dark:text-stone-300 hover:border-[#C9973A] hover:text-[#C9973A] text-[10px] font-bold uppercase tracking-[0.4em] transition-all duration-300">
-          GET STYLING ADVICE
+          WHATSAPP STYLING ADVICE
         </button>
       </div>
     </section>
@@ -78,13 +121,13 @@
 </template>
 
 <script setup>
-import { computed, watch } from 'vue'
+import { computed, watch, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { WINTER_PRODUCTS, formatPKR } from '../constants/winterCatalog'
 
 const route = useRoute()
 const router = useRouter()
 
-// Determine page type from path
 const pathType = computed(() => {
   const p = route.path
   if (p.startsWith('/collection/')) return 'collection'
@@ -99,10 +142,11 @@ const pathType = computed(() => {
 
 const slug = computed(() => route.params.slug || route.params.city || '')
 
-// Format slug to readable title
 function formatSlug(s) {
-  return (s || '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  return (s || '').split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
 }
+
+const formattedSlug = computed(() => formatSlug(slug.value))
 
 const sectionLabel = computed(() => {
   const map = {
@@ -132,105 +176,145 @@ const sectionPath = computed(() => {
 
 const pageTitle = computed(() => {
   const t = pathType.value
-  const s = formatSlug(slug.value)
-  if (t === 'collection') return `${s} — Luxury Collection`
-  if (t === 'fabric') return `${s} — Premium Fabric Guide`
-  if (t === 'occasion') return `${s} — Style & Outfit Guide`
-  if (t === 'lookbook') return `${s} — Editorial Lookbook`
-  if (t === 'size-guide') return s ? `${s} Size Guide` : 'Complete Size Guide'
-  if (t === 'care') return `${s} — Care Instructions`
-  if (t === 'shop-in') return `Shop Pakistani Fashion in ${s}`
-  return s || 'Luxury Couture & Fashion'
+  const s = formattedSlug.value
+  if (t === 'collection') return `${s} — Original Collection 2026`
+  if (t === 'fabric') return `${s} Fabric Guide & Suits Pakistan`
+  if (t === 'occasion') return `${s} — Pakistani Outfit & Style Guide`
+  if (t === 'lookbook') return `${s} — Editorial Style Lookbook`
+  if (t === 'size-guide') return s ? `${s} Size Guide & Chart` : 'Complete Pakistani Suit Size Guide'
+  if (t === 'care') return `${s} — Fabric Care Instructions`
+  if (t === 'shop-in') return `Shop Pakistani Fashion Online in ${s}`
+  return s || 'Luxury Pakistani Couture & Unstitched Suits'
 })
 
 const pageDescription = computed(() => {
   const t = pathType.value
-  const s = formatSlug(slug.value)
-  if (t === 'collection') return `Discover the ${s} at Ahmad Clothes House — meticulously crafted Pakistani couture featuring hand-embroidered textiles, premium fabrics, and bespoke designs. Each piece is a testament to generations of artisanal skill. Available with express worldwide shipping.`
-  if (t === 'fabric') return `Explore everything about ${s} fabric — its origin, weave, styling potential, and care instructions. Ahmad Clothes House offers an exclusive range of the finest Pakistani textiles, available in hundreds of designs and colourways, delivered worldwide.`
-  if (t === 'occasion') return `Find the perfect ${s} outfit at Ahmad Clothes House. From intricately embroidered bridal ensembles to effortlessly elegant casuals, our curated selection spans every dress code and occasion with authentic Pakistani craftsmanship.`
-  if (t === 'lookbook') return `Explore the ${s} from Ahmad Clothes House — seasonal styling inspiration drawn from the rich heritage of Pakistani fashion. Discover colour combinations, silhouette guides, and complete outfit ideas.`
-  if (t === 'size-guide') return `Ahmad Clothes House complete sizing reference — detailed measurement guides for women's suits, kurtas, shalwar kameez, bridal wear, and men's ethnic wear. Find your perfect fit with our international size conversion charts.`
-  if (t === 'care') return `Protect your investment with expert fabric care advice from Ahmad Clothes House. Detailed instructions for washing, ironing, storing, and preserving the quality and colour of your luxury Pakistani garments.`
-  if (t === 'shop-in') return `Ahmad Clothes House delivers authentic Pakistani luxury fashion to ${s} and worldwide. Browse our full catalog of unstitched suits, bridal couture, luxury pret, and more — with fast, tracked international shipping.`
-  return `Explore Ahmad Clothes House — Pakistan's premier destination for luxury fashion, artisanal couture, and premium textiles.`
+  const s = formattedSlug.value
+  if (t === 'collection') return `Explore ${s} at Ahmad Cloth House — authentic Pakistani unstitched winter suits by Saya, Maria.B & Sana Safinaz with verified PKR pricing and nationwide COD.`
+  if (t === 'fabric') return `Complete guide to ${s} fabric in Pakistan — weave quality, seasonal comfort, stitching tips, and original unstitched suits at Ahmad Cloth House.`
+  if (t === 'occasion') return `Shop authentic Pakistani ${s} outfits at Ahmad Cloth House — curated embroidered suits, velvet formals, and festive ensembles with fast delivery.`
+  if (t === 'lookbook') return `Discover the ${s} lookbook by Ahmad Cloth House — 2026 Pakistani color palettes, shawl draping ideas, and tailoring inspiration.`
+  if (t === 'size-guide') return `Complete Pakistani suit size guide & measurement chart at Ahmad Cloth House — chest, waist, hip, shirt length, and unstitched fabric yardage.`
+  if (t === 'care') return `Expert ${s} care guide by Ahmad Cloth House — safe washing, ironing temperature, stain prevention, and seasonal storage for Pakistani suits.`
+  if (t === 'shop-in') return `Order authentic Pakistani unstitched suits, Saya Khaddar, Maria.B & Sana Safinaz in ${s} with fast tracked shipping from Ahmad Cloth House.`
+  return `Shop original Pakistani unstitched suits and designer fabrics at Ahmad Cloth House with verified PKR prices and nationwide Cash on Delivery.`
+})
+
+const matchingProducts = computed(() => {
+  const q = slug.value.toLowerCase()
+  const tokens = q.split('-').filter(t => t.length > 2)
+  const matched = WINTER_PRODUCTS.filter(p => {
+    const hay = `${p.brand} ${p.collection} ${p.fabric} ${p.title} ${p.description}`.toLowerCase()
+    return tokens.some(tok => hay.includes(tok))
+  })
+  return (matched.length >= 4 ? matched : WINTER_PRODUCTS).slice(0, 4)
 })
 
 const infoCards = computed(() => {
   const t = pathType.value
+  const s = formattedSlug.value || 'Winter 2026'
   if (t === 'fabric') return [
-    { tag: 'Origin', title: 'Heritage Textile', body: 'Pakistani fabrics carry centuries of artisanal tradition, from the silk looms of Lahore to the block printers of Multan, each fabric tells a story.' },
-    { tag: 'Usage', title: 'Styling Versatility', body: 'Discover how to style, drape and pair this fabric for any occasion from casual daywear to grand bridal ensembles.' },
-    { tag: 'Care', title: 'Fabric Maintenance', body: 'Proper care ensures your garment retains its colour, sheen and structure for years. Follow our expert care guide for best results.' }
+    { tag: 'Weave & Weight', title: `${s} Textile Craft`, body: `Authentic ${s.toLowerCase()} weaves are prized across Pakistan for balanced GSM density, breathable comfort, and crisp embroidery support.` },
+    { tag: 'Tailoring', title: '3-Piece Unstitched Cut', body: 'Standard 3-piece unstitched suits provide 3m shirt fabric, 2.5m dyed trouser, and 2.5m coordinated shawl or dupatta for custom tailoring.' },
+    { tag: 'Care', title: 'Longevity & Finish', body: 'Gentle cold wash or dry cleaning preserves natural dye saturation, woven borders, and delicate embroidery threadwork season after season.' }
   ]
   if (t === 'occasion') return [
-    { tag: 'Styling', title: 'Complete Outfit Guide', body: 'Curated head-to-toe looks with fabric recommendations, colour palettes, silhouette guides, and accessory pairings for this occasion.' },
-    { tag: 'Shopping', title: 'Curated Selection', body: 'Browse our hand-picked collection specifically suited for this occasion with filter options for budget, colour, and fabric type.' },
-    { tag: 'Delivery', title: 'Worldwide Shipping', body: 'Express delivery available to UK, USA, Canada, UAE, Australia, and 50+ countries. Order 2–3 weeks before your event.' }
+    { tag: 'Styling', title: `${s} Dress Code`, body: `Select embroidered khaddar, twill linen, or plush micro-velvet tailored to the formality, venue lighting, and winter climate of ${s.toLowerCase()}.` },
+    { tag: 'Authenticity', title: '100% Brand Originals', body: 'Every suit at Ahmad Cloth House is sourced with verified brand selvage stamping, original SKU codes, and transparent PKR retail tags.' },
+    { tag: 'Delivery', title: 'Fast COD & Worldwide', body: 'Nationwide Cash on Delivery across Pakistan in 2–4 working days plus tracked international shipping to UK, USA, Canada, and UAE.' }
   ]
-  if (t === 'collection') return [
-    { tag: 'Craftsmanship', title: 'Artisanal Excellence', body: 'Each piece in this collection is crafted by master artisans using traditional techniques passed down through generations.' },
-    { tag: 'Materials', title: 'Premium Fabrics', body: 'We source only the finest fabrics — from Multan cotton to Kashmiri silk — ensuring every garment feels as luxurious as it looks.' },
-    { tag: 'Availability', title: 'Limited Edition', body: 'Our collections are produced in limited quantities to ensure exclusivity. Reserve your piece early to avoid disappointment.' }
+  if (t === 'size-guide') return [
+    { tag: 'Unstitched', title: 'Custom Fit Freedom', body: 'Unstitched 2-piece and 3-piece suits let your tailor cut exact shoulder, chest, sleeve, and shirt-length measurements for any body type.' },
+    { tag: 'Yardage', title: 'Generous Fabric Lengths', body: 'Standard cuts include 3 meters for the shirt, 2.5 meters for trousers/shalwar, and 2.5 meters for the dupatta or winter shawl.' },
+    { tag: 'Support', title: 'WhatsApp Sizing Help', body: 'Message our Lahore boutique desk on +92 324 4902607 for fabric yardage confirmation and custom stitching guidance before ordering.' }
   ]
   return [
-    { tag: 'Quality', title: 'Premium Standards', body: 'Every item at Ahmad Cloth House meets rigorous quality standards, from fabric selection to the final stitch.' },
-    { tag: 'Delivery', title: 'Global Shipping', body: 'Fast, insured international shipping to 50+ countries with real-time tracking and easy returns.' },
-    { tag: 'Support', title: 'Expert Assistance', body: 'Our style advisors are available to help you find the perfect outfit for any occasion, size, or budget.' }
+    { tag: 'Authenticity', title: 'Verified Designer Originals', body: `Every piece in our ${s} selection is 100% authentic — featuring Saya Khaddar, Maria.B M.Prints & Velvet, and Sana Safinaz Winter 2026.` },
+    { tag: 'Pricing', title: 'Transparent PKR Pricing', body: 'Compare-at original brand retail prices and seasonal winter discounts are clearly displayed with zero hidden charges.' },
+    { tag: 'Dispatch', title: '2–4 Day COD Delivery', body: 'Order directly via Cash on Delivery or WhatsApp +92 324 4902607 from our Bagrian Chowk, Lahore flagship store.' }
   ]
 })
 
 const contentSections = computed(() => {
   const t = pathType.value
-  const s = formatSlug(slug.value)
+  const s = formattedSlug.value || 'Winter Collection 2026'
+  const lower = s.toLowerCase()
+
   if (t === 'fabric') return [
-    { heading: `What is ${s} Fabric?`, body: `${s} is one of Pakistan's most cherished textile traditions, known for its exceptional quality, unique texture, and versatile styling potential. Used by generations of craftspeople, this fabric has become a cornerstone of Pakistani fashion — from everyday casual wear to grand bridal ensembles. At Ahmad Cloth House, we carefully select only the finest quality ${s.toLowerCase()} fabrics to ensure every garment lives up to the highest standards.` },
-    { heading: `Styling ${s} Fabric`, body: `The beauty of ${s.toLowerCase()} lies in its adaptability. It can be transformed into flowing anarkalis, structured kurtas, elegant maxi dresses, and intricate bridal suits with equal grace. Pair it with contrast dupatta fabrics for a traditional look, or keep it monochromatic for a modern minimalist approach. The fabric responds beautifully to embroidery, prints, and embellishments.` },
-    { heading: `Caring for ${s} Garments`, body: `To preserve the quality of your ${s.toLowerCase()} garment, follow these essential care tips: Hand wash in cold water with mild detergent, or dry clean for embroidered pieces. Avoid soaking for more than 15 minutes. Iron on low heat with a pressing cloth to protect the surface. Store in a cool, dry place away from direct sunlight in a breathable fabric bag.` },
-    { heading: `Shop ${s} at Ahmad Cloth House`, body: `Browse our extensive range of ${s.toLowerCase()} suits, unstitched fabric, and ready-to-wear pieces at Ahmad Cloth House. With worldwide shipping, secure payment options, and expert customer support, shopping for premium Pakistani fashion has never been easier. Explore seasonal collections, signature designs, and exclusive limited-edition pieces.` }
+    { heading: `What Makes ${s} Fabric Special in Pakistani Fashion?`, body: `${s} holds an iconic place in Pakistani textiles thanks to its tactile finish, seasonal comfort, and ability to carry both fine digital prints and intricate resham or tilla embroidery. At Ahmad Cloth House in Lahore, we curate authentic ${lower} unstitched suits from Pakistan's leading textile houses including Saya, Maria.B, and Sana Safinaz. Whether you are shopping for everyday winter warmth or a polished festive silhouette, high-grade ${lower} fabric delivers clean drape, long-lasting colorfastness, and breathability throughout the day.` },
+    { heading: `How to Style & Tailor ${s} Unstitched Suits`, body: `Unstitched ${lower} suits offer complete tailoring versatility. Classic straight long shirts paired with cigarette trousers or culottes highlight bold border prints, while A-line kurtas and panelled frocks elevate embroidered necklines and sleeves. During cooler months, layer your ${lower} suit with a woven pashmina shawl, jacquard wrap, or contrast velvet stole. Adding subtle piping, organza trim, or handmade button loops on the placket gives your stitched outfit a bespoke designer boutique finish.` },
+    { heading: `Fabric Yardage, Quality Checks & Authenticity`, body: `Before stitching any ${lower} suit, inspect the fabric selvage for brand stamping, even weave tension, and clean print registration. Original 3-piece unstitched winter suits from Ahmad Cloth House include 3 meters of shirt fabric, 2.5 meters of dyed trouser fabric, and 2.5 meters of matching dupatta or winter shawl. Pre-soaking plain cotton or khaddar in cold water before cutting helps prevent post-stitching shrinkage, while heavily embroidered or velvet pieces should go straight to professional dry cleaning.` },
+    { heading: `Order Original ${s} Suits Online in Pakistan`, body: `Shop verified ${lower} suits at Ahmad Cloth House with real brand photography, official SKU codes, and transparent PKR pricing. We dispatch Cash on Delivery orders within 24 hours across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and Peshawar, with dedicated WhatsApp assistance at +92 324 4902607 for fabric videos and bulk inquiries.` }
   ]
+
   if (t === 'occasion') return [
-    { heading: `${s} Outfit Guide 2026`, body: `Dressing for a ${s.toLowerCase()} requires careful consideration of formality, colour, and cultural expectations. At Ahmad Cloth House, we offer a curated selection of outfits specifically designed for this occasion, taking the guesswork out of your wardrobe choices. Our collection spans everything from subtle, understated elegance to opulent embroidered masterpieces.` },
-    { heading: `Fabric Recommendations`, body: `For ${s.toLowerCase()}, we recommend fabrics that balance comfort with visual impact. Embroidered chiffon and georgette are perennial favourites for their flowing silhouette and evening light catchment. Pure silk and raw silk offer a timeless luxury appeal. For daytime occasions, consider premium cotton or lawn with subtle embellishments.` },
-    { heading: `Colour Palette for ${s}`, body: `The right colour can make an outfit unforgettable. For ${s.toLowerCase()}, trending colours include rich jewel tones like emerald, sapphire and ruby, as well as soft neutrals like champagne, ivory and blush. Bold reds and deep burgundies remain classic choices. Always consider the venue, time of day, and overall event colour theme when making your selection.` },
-    { heading: `Accessorising Your ${s} Look`, body: `Complete your ${s.toLowerCase()} ensemble with thoughtfully chosen accessories. Opt for statement jewellery that complements rather than competes with embroidery. A silk or zari dupatta adds instant elegance. Choose clutch bags in metallic or jewel tones. For footwear, embroidered khussas or heeled sandals are ideal choices for traditional Pakistani occasions.` }
+    { heading: `Complete ${s} Outfit Guide for 2026`, body: `Choosing the right ${lower} outfit in Pakistan means balancing seasonal weather, venue formality, and timeless craftsmanship. Ahmad Cloth House curates authentic unstitched and festive ensembles from Saya, Maria.B, and Sana Safinaz so you can tailor a standout silhouette without compromising on fabric comfort. From daytime family gatherings to formal winter dinners and wedding festivities, our 2026 catalog spans understated printed linens to heavily embroidered velvet and shawl suits.` },
+    { heading: `Best Fabrics & Color Palettes for ${s}`, body: `For daytime ${lower} events, breathable printed khaddar, twill linen, and embroidered muzlin in ivory, sage, dusty rose, mustard, and teal create an effortless editorial look. For evening receptions and winter celebrations, deep jewel tones — emerald green, maroon, plum, sapphire blue, and midnight black — paired with micro-velvet, organza patches, and woven pashmina shawls photograph beautifully under warm indoor lighting.` },
+    { heading: `Tailoring, Draping & Accessory Pairings`, body: `Complete your ${lower} ensemble with balanced proportions and heritage accessories. Pair heavily embroidered shirts with sleek straight trousers and draped shawls, or choose flared ghararas and kalidars for festive movement. Classic kundan or pearl studs, metallic clutches, and handcrafted khussas tie the look together seamlessly. Need personalized fabric recommendations? Our Lahore boutique team at Bagrian Chowk is available on WhatsApp +92 324 4902607.` },
+    { heading: `Nationwide COD & International Delivery`, body: `Every suit ordered for ${lower} is quality-checked against its original SKU before dispatch. Customers across Pakistan enjoy 2–4 working day Cash on Delivery, while international shoppers in the UK, USA, Canada, UAE, and Australia receive tracked express courier delivery with full packaging protection.` }
   ]
+
   if (t === 'shop-in') return [
-    { heading: `Pakistani Fashion Delivery to ${s}`, body: `Ahmad Cloth House delivers authentic Pakistani luxury fashion directly to ${s} with fast, tracked international shipping. Our courier partners ensure your order arrives safely within 5–10 business days. All packages are carefully wrapped and fully insured. We accept all major payment methods including credit cards, PayPal, and bank transfers.` },
-    { heading: `Why Shop with Ahmad Cloth House?`, body: `Founded with a passion for authentic Pakistani craftsmanship, Ahmad Cloth House has been serving the diaspora community with the finest selection of unstitched suits, bridal couture, luxury pret, and accessories. Every item is quality-checked before dispatch, and our customer service team is always available to assist with sizing, styling, and delivery queries.` },
-    { heading: `Popular Products for Pakistani Diaspora in ${s}`, body: `Our customers in ${s} most frequently order unstitched lawn suits for summer, heavy embroidered chiffon and georgette for wedding functions, bridal and semi-formal wear for Eid and celebration events, and children's festival collections. Browse our full catalog or contact our style advisors for personalised recommendations.` }
+    { heading: `Authentic Pakistani Unstitched Suits Delivered to ${s}`, body: `Ahmad Cloth House brings Pakistan's most sought-after Winter Collection 2026 unstitched suits — including Saya Khaddar, Maria.B M.Prints & Velvet, and Sana Safinaz Mahay & Muzlin — directly to shoppers in ${s}. Every suit is 100% original, photographed accurately with real brand imagery, and inspected by our Lahore quality desk prior to dispatch.` },
+    { heading: `Why Shoppers in ${s} Trust Ahmad Cloth House`, body: `Finding verified designer originals at transparent PKR retail prices can be challenging when shopping online. At Ahmad Cloth House (Bagrian Chowk, Lahore), every product listing displays the exact brand SKU, fabric composition, 2-piece or 3-piece inclusions, and authentic compare-at pricing. Our WhatsApp concierge (+92 324 4902607) also shares real fabric close-ups and stock confirmations before you place your order.` },
+    { heading: `Fast Shipping, Payment Options & Customer Care for ${s}`, body: `Orders within Pakistan qualify for fast 2–4 working day Cash on Delivery, Bank Transfer, JazzCash, and EasyPaisa. For overseas Pakistani communities in ${s}, we arrange reliable tracked international delivery via DHL and FedEx with careful protective packaging so your embroidered suits and shawls arrive in pristine condition.` },
+    { heading: `Most Popular Collections Ordered in ${s}`, body: `Customers in ${s} consistently choose 3-piece Saya printed khaddar suits for comfortable everyday winter wear, Maria.B embroidered twill linen and velvet ensembles for winter weddings and formal dinners, and Sana Safinaz Muzlin suits with woven winter shawls for seasonal gifting.` }
   ]
+
   return [
-    { heading: `About This Collection`, body: `Explore our curated selection at Ahmad Cloth House. Each product is handpicked to meet our rigorous standards of quality, craftsmanship, and style. We partner with the finest artisans across Pakistan to bring you fashion that is both authentic and extraordinary.` },
-    { heading: `Worldwide Shipping`, body: `Ahmad Cloth House ships to over 50 countries worldwide with fast, tracked delivery. All orders are carefully packed and fully insured. Our customer support team is available to assist with any queries about delivery, returns, or exchanges.` }
+    { heading: `About ${s} at Ahmad Cloth House`, body: `Welcome to our curated ${s} guide at Ahmad Cloth House, Lahore's trusted destination for original Pakistani unstitched suits and designer textiles. Our active Winter Collection 2026 brings together 107+ authentic designs from Saya Khaddar (46 suits), Maria.B M.Prints, Khaddar & Velvet (39 suits), and Sana Safinaz Mahay & Muzlin (22 suits). Every garment listing features verified PKR pricing, exact brand SKU codes, and real two-angle product photography.` },
+    { heading: `Fabric Quality, Craftsmanship & Styling Insights`, body: `Great Pakistani attire starts with authentic fabric. From soft, high-density winter khaddar and breathable twill linen to rich embroidered velvet and warm pashmina shawls, each textile in our ${lower} showcase is chosen for durability, colorfastness, and graceful drape. Standard 3-piece unstitched cuts include 3 meters of shirt fabric, 2.5 meters of dyed trouser, and 2.5 meters of matching dupatta or shawl — giving your tailor generous allowance for modern or traditional cuts.` },
+    { heading: `Care, Sizing & Tailoring Best Practices`, body: `To keep your ${lower} garments looking fresh across multiple seasons, wash printed khaddar and linen gently in cold water with mild liquid detergent, avoid harsh wringing or direct harsh sunlight, and iron on low-to-medium heat from the reverse side. Embroidered twill linen, zari borders, and winter velvet suits should always be dry cleaned and stored in breathable cotton garment bags.` },
+    { heading: `Order with Nationwide Cash on Delivery or WhatsApp`, body: `Shopping for ${lower} at Ahmad Cloth House is simple and transparent. Add your favorite suits to your bag for instant Cash on Delivery across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide (2–4 working days), or message our Bagrian Chowk showroom directly on WhatsApp +92 324 4902607 for live fabric videos and wholesale set pricing.` }
   ]
 })
 
-const relatedLinks = computed(() => {
+const pageFaqs = computed(() => {
+  const s = formattedSlug.value || 'Winter Collection 2026'
   return [
-    { to: '/shop/Unstitched', label: 'Unstitched' },
-    { to: '/shop/Bridal', label: 'Bridal' },
-    { to: '/shop/Pret', label: 'Luxury Pret' },
-    { to: '/shop/Formal', label: 'Formal Wear' },
-    { to: '/collection/summer-2026', label: 'Summer 2026' },
-    { to: '/collection/bridal-2026', label: 'Bridal 2026' },
-    { to: '/fabric/lawn', label: 'Lawn Fabric' },
-    { to: '/fabric/silk', label: 'Silk Fabric' },
-    { to: '/occasion/bridal-wear', label: 'Bridal Wear' },
-    { to: '/occasion/party-wear', label: 'Party Wear' },
-    { to: '/size-guide', label: 'Size Guide' },
-    { to: '/contact', label: 'Contact Us' }
+    {
+      q: `Are all ${s} suits at Ahmad Cloth House 100% original?`,
+      a: 'Yes. Every suit we stock carries its official brand SKU, original selvage stamping, and verified PKR retail pricing from Saya, Maria.B, and Sana Safinaz.'
+    },
+    {
+      q: 'What is included in a standard 3-piece unstitched winter suit?',
+      a: 'A standard 3-piece unstitched suit includes a 3-meter shirt piece, 2.5-meter matching dyed trouser, and a 2.5-meter coordinated printed khaddar, woven shawl, or pashmina dupatta.'
+    },
+    {
+      q: 'How long does Cash on Delivery take across Pakistan?',
+      a: 'Orders confirmed online or via WhatsApp +92 324 4902607 are dispatched within 24 hours and delivered across Pakistan in 2–4 working days.'
+    }
   ]
 })
 
-// === Dynamic SEO per landing page ===
+const relatedLinks = computed(() => [
+  { to: '/shop/Saya', label: 'Saya Khaddar' },
+  { to: '/shop/Maria.B', label: 'Maria.B Winter' },
+  { to: '/shop/Sana%20Safinaz', label: 'Sana Safinaz' },
+  { to: '/shop/Khaddar', label: 'Khaddar Suits' },
+  { to: '/shop/Velvet', label: 'Winter Velvet' },
+  { to: '/shop/Sale', label: 'Winter Sale' },
+  { to: '/shop/Unstitched', label: 'Unstitched 2026' },
+  { to: '/blog', label: 'Fashion Journal' },
+  { to: '/about', label: 'About Us' },
+  { to: '/contact', label: 'Contact & COD' }
+])
+
+const removeLandingSchema = () => {
+  if (typeof document === 'undefined') return
+  const existing = document.querySelector('script[id="seo-landing-schema"]')
+  if (existing) existing.remove()
+}
+
 const updateSEOTags = () => {
   if (typeof document === 'undefined') return
   const BASE_URL = 'https://ahmad-cloths.vercel.app'
   const cleanPath = route.path.length > 1 && route.path.endsWith('/') ? route.path.slice(0, -1) : route.path
   const canonicalUrl = `${BASE_URL}${cleanPath}`
-  const fullTitle = `${pageTitle.value} | Ahmad Clothes House`
-  const desc = pageDescription.value
+  const rawTitle = `${pageTitle.value} | Ahmad Cloth House`
+  const fullTitle = rawTitle.length > 65 ? `${pageTitle.value} | Ahmad Cloth` : rawTitle
+  const desc = pageDescription.value.slice(0, 158)
+  const keywords = `${formattedSlug.value}, Ahmad Cloth House, Pakistani unstitched suits 2026, Saya Khaddar, Maria.B Winter 2026, Sana Safinaz Winter 2026, Cash on Delivery Pakistan`
 
   document.title = fullTitle
 
@@ -246,6 +330,7 @@ const updateSEOTags = () => {
   }
 
   setMeta('meta[name="description"]', 'content', desc)
+  setMeta('meta[name="keywords"]', 'content', keywords)
   setMeta('meta[name="robots"]', 'content', 'index, follow')
   setMeta('meta[property="og:title"]', 'content', fullTitle)
   setMeta('meta[property="og:description"]', 'content', desc)
@@ -254,7 +339,6 @@ const updateSEOTags = () => {
   setMeta('meta[name="twitter:description"]', 'content', desc)
   setMeta('meta[name="twitter:url"]', 'content', canonicalUrl)
 
-  // Canonical link tag
   let canonical = document.querySelector('link[rel="canonical"]')
   if (!canonical) {
     canonical = document.createElement('link')
@@ -263,21 +347,21 @@ const updateSEOTags = () => {
   }
   canonical.setAttribute('href', canonicalUrl)
 
-  // WebPage Schema
-  let schemaElement = document.querySelector('script[id="seo-landing-schema"]')
-  if (schemaElement) schemaElement.remove()
-  schemaElement = document.createElement('script')
+  removeLandingSchema()
+  const schemaElement = document.createElement('script')
   schemaElement.id = 'seo-landing-schema'
   schemaElement.type = 'application/ld+json'
   schemaElement.text = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': pathType.value === 'collection' ? 'CollectionPage' : 'WebPage',
     name: fullTitle,
     description: desc,
-    url: canonicalUrl
+    url: canonicalUrl,
+    isPartOf: { '@id': `${BASE_URL}/#website` }
   })
   document.head.appendChild(schemaElement)
 }
 
 watch([pageTitle, pageDescription, () => route.path], updateSEOTags, { immediate: true })
+onUnmounted(() => removeLandingSchema())
 </script>
