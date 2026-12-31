@@ -22,7 +22,7 @@
           <span class="bg-[#1A1A1A] text-white text-[10px] font-semibold uppercase tracking-[0.15em] px-3 py-1">
             {{ post.category }}
           </span>
-          <span class="text-xs text-[#6E6E6E] font-medium">{{ post.date }}</span>
+          <time :datetime="isoPublishedDate" class="text-xs text-[#6E6E6E] font-medium">{{ post.date }}</time>
           <span class="text-[#E8E8E8]">|</span>
           <span class="text-xs text-[#6E6E6E] font-medium">{{ readTimeMinutes }} min read</span>
         </div>
@@ -312,6 +312,22 @@ const post = computed(() => {
   }
 })
 
+const toIsoDate = (dateStr) => {
+  if (!dateStr) return '2026-07-11'
+  const str = String(dateStr).trim()
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10)
+  const parsed = new Date(str)
+  if (!Number.isNaN(parsed.getTime())) {
+    const y = parsed.getFullYear()
+    const m = String(parsed.getMonth() + 1).padStart(2, '0')
+    const d = String(parsed.getDate()).padStart(2, '0')
+    return `${y}-${m}-${d}`
+  }
+  return '2026-07-11'
+}
+
+const isoPublishedDate = computed(() => toIsoDate(post.value?.date))
+
 const readTimeMinutes = computed(() => {
   if (!post.value?.content) return 4
   const words = String(post.value.content).trim().split(/\s+/).length
@@ -356,6 +372,8 @@ const injectBlogMeta = (p) => {
     el.setAttribute(attr, value)
   }
 
+  const isoDate = toIsoDate(p.date)
+
   setMeta('meta[name="description"]', 'content', pageDesc)
   setMeta('meta[name="robots"]', 'content', 'index, follow')
   setMeta('meta[name="keywords"]', 'content', `${p.category}, Pakistani fashion 2026, ${p.title}, Ahmad Cloth House, unstitched winter suits`)
@@ -364,6 +382,8 @@ const injectBlogMeta = (p) => {
   setMeta('meta[property="og:url"]', 'content', pageUrl)
   setMeta('meta[property="og:image"]', 'content', pageImage)
   setMeta('meta[property="og:type"]', 'content', 'article')
+  setMeta('meta[property="article:published_time"]', 'content', isoDate)
+  setMeta('meta[property="article:modified_time"]', 'content', isoDate)
   setMeta('meta[name="twitter:title"]', 'content', pageTitle)
   setMeta('meta[name="twitter:description"]', 'content', pageDesc)
   setMeta('meta[name="twitter:url"]', 'content', pageUrl)
@@ -384,13 +404,13 @@ const injectBlogMeta = (p) => {
   schema.type = 'application/ld+json'
   schema.text = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline: p.title,
     description: pageDesc,
     image: pageImage,
     url: pageUrl,
-    datePublished: p.date,
-    dateModified: p.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
     author: {
       '@type': 'Person',
       name: p.author || 'Ahmad Cloth House Editorial'
