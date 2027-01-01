@@ -129,7 +129,7 @@ function buildNavHtml() {
   return `
 <header>
   <nav aria-label="Primary Navigation">
-    <a href="/">Ahmad Cloth House - Home</a>
+    <a href="/">Ahmad Cloth House Home</a>
     <a href="/shop">All Winter Collection 2026</a>
     <a href="/shop/Saya">Saya Khaddar</a>
     <a href="/shop/Maria.B">Maria.B Winter 2026</a>
@@ -165,7 +165,7 @@ function buildFooterHtml() {
     <a href="/terms">Terms of Service</a>
     <a href="/cookies">Cookie Policy</a>
   </nav>
-  <p>Ahmad Cloth House (Ahmad Premium Fabrics) - Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan. WhatsApp &amp; COD Orders: +92 324 4902607.</p>
+  <p>Ahmad Cloth House (Ahmad Premium Fabrics), Bagrian Chowk, Near Afzal Electronics, Lahore, Pakistan. WhatsApp &amp; COD Orders: +92 324 4902607.</p>
 </footer>`
 }
 
@@ -239,9 +239,21 @@ function renderPage(baseTemplate, {
     html = html.replace('</head>', `${schemaScripts}\n  </head>`)
   }
 
+  // Prevent Flash of Unstyled Prerendered HTML (FOUC) on JS-enabled browsers while preserving full semantic HTML for crawlers
+  const foucGuard = `    <script>document.documentElement.classList.add('ach-js');</script>
+    <style>
+      .ach-js .seo-prerender-shell{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      .ach-boot-loader{display:none}
+      .ach-js .ach-boot-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;background:#fff;gap:14px;font-family:'Montserrat',sans-serif}
+      .ach-boot-spinner{width:26px;height:26px;border:2px solid #e8e8e8;border-top-color:#1a1a1a;border-radius:50%;animation:achSpin .7s linear infinite}
+      @keyframes achSpin{to{transform:rotate(360deg)}}
+    </style>`
+  html = html.replace('</head>', `${foucGuard}\n  </head>`)
+
   // Inject semantic prerendered HTML inside <div id="app">...</div>
   // Vue replaces #app contents smoothly upon client mount.
-  const wrappedBody = `${buildNavHtml()}\n<main>\n${bodyHtml}\n</main>\n${buildFooterHtml()}`
+  const bootLoader = `<div class="ach-boot-loader" aria-hidden="true"><img src="/logo.png" alt="" width="54" height="54" style="object-fit:contain" /><div class="ach-boot-spinner"></div></div>`
+  const wrappedBody = `${bootLoader}\n<div class="seo-prerender-shell">\n${buildNavHtml()}\n<main>\n${bodyHtml}\n</main>\n${buildFooterHtml()}\n</div>`
   html = html.replace('<div id="app"></div>', `<div id="app">${wrappedBody}</div>`)
 
   return html
@@ -273,7 +285,7 @@ function run() {
 
   // 1. Homepage (/)
   const homeBody = `
-<h1>Ahmad Cloth House - Winter Collection 2026 Unstitched Suits Pakistan</h1>
+<h1>Ahmad Cloth House Winter Collection 2026 Unstitched Suits Pakistan</h1>
 <p>Shop ${products.length}+ original Winter Collection 2026 unstitched suits in Pakistan from Saya Khaddar, Maria.B M.Prints &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin with verified PKR prices and nationwide Cash on Delivery from our Lahore showroom at Bagrian Chowk.</p>
 <section>
   <h2>Shop By Brand &amp; Winter Fabric</h2>
@@ -290,7 +302,7 @@ function run() {
 <section>
   <h2>Featured Winter 2026 Unstitched Suits</h2>
   <ul>
-    ${products.slice(0, 24).map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}) - PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
+    ${products.slice(0, 24).map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}), PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
   </ul>
   <p><a href="/shop">Browse all ${products.length} original Winter Collection 2026 suits</a></p>
 </section>
@@ -304,8 +316,8 @@ function run() {
 
   writeRouteFile('/', renderPage(baseTemplate, {
     urlPath: '/',
-    title: 'Ahmad Cloth House | Winter Collection 2026 Suits Pakistan',
-    description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan - Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
+    title: 'Ahmad Cloth House, Winter Collection 2026 Suits Pakistan',
+    description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan, featuring Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
     ogImage: products[0]?.image || DEFAULT_IMAGE,
     bodyHtml: homeBody,
     keepBaseJsonLd: true
@@ -317,18 +329,18 @@ function run() {
 <h1>Shop Winter Collection 2026 Unstitched Suits Pakistan</h1>
 <p>Browse all ${products.length} original Winter Collection 2026 unstitched suits at Ahmad Cloth House including Saya Khaddar, Maria.B M.Prints, Twill Linen &amp; Velvet, and Sana Safinaz Mahay &amp; Muzlin with verified PKR retail pricing and fast Cash on Delivery across Pakistan.</p>
 <ul>
-  ${products.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}) - ${escapeHtml(p.fabric)} - PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n  ')}
+  ${products.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}), ${escapeHtml(p.fabric)}, PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n  ')}
 </ul>`
 
   writeRouteFile('/shop', renderPage(baseTemplate, {
     urlPath: '/shop',
-    title: 'Shop Winter Suits 2026 | Saya, Maria.B & Sana Safinaz',
-    description: 'Browse 107+ authentic Pakistani winter unstitched suits - Saya Khaddar, Maria.B Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin with nationwide COD.',
+    title: 'Shop Winter Suits 2026: Saya, Maria.B & Sana Safinaz',
+    description: 'Browse 107+ authentic Pakistani winter unstitched suits from Saya Khaddar, Maria.B Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin with nationwide COD.',
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Shop Winter Suits 2026 | Ahmad Cloth House',
+        name: 'Shop Winter Suits 2026, Ahmad Cloth House',
         url: `${BASE_URL}/shop`
       },
       {
@@ -361,50 +373,50 @@ function run() {
     {
       path: '/shop/Saya',
       name: 'Saya',
-      title: 'Saya Khaddar Unstitched Winter 2026 | Ahmad Cloth House',
-      description: 'Shop 46 authentic Saya Khaddar 2P & 3P unstitched winter suits in Pakistan (PKR 1,799-3,499) with verified brand prices & nationwide COD.',
+      title: 'Saya Khaddar Unstitched Winter 2026, Ahmad Cloth House',
+      description: 'Shop 46 authentic Saya Khaddar 2P & 3P unstitched winter suits in Pakistan (PKR 1,799 to 3,499) with verified brand prices & nationwide COD.',
       filter: p => p.brand === 'Saya'
     },
     {
       path: '/shop/Maria.B',
       name: 'Maria.B',
-      title: 'Maria.B Winter Collection 2026 | Twill Linen & Velvet',
-      description: 'Explore 39 original Maria.B Winter 2026 unstitched suits - M.Prints embroidered twill linen, khaddar & velvet luxury with nationwide COD.',
+      title: 'Maria.B Winter Collection 2026, Twill Linen & Velvet',
+      description: 'Explore 39 original Maria.B Winter 2026 unstitched suits, featuring M.Prints embroidered twill linen, khaddar & velvet luxury with nationwide COD.',
       filter: p => p.brand === 'Maria.B'
     },
     {
       path: '/shop/Sana%20Safinaz',
       name: 'Sana Safinaz',
-      title: 'Sana Safinaz Winter 2026 | Mahay & Muzlin Unstitched',
+      title: 'Sana Safinaz Winter 2026, Mahay & Muzlin Unstitched',
       description: 'Buy 22 original Sana Safinaz Winter 2026 Mahay printed linen & Muzlin embroidered shawl suits with transparent PKR pricing & fast COD.',
       filter: p => p.brand === 'Sana Safinaz'
     },
     {
       path: '/shop/Khaddar',
       name: 'Khaddar',
-      title: '3 Piece Khaddar Winter Suits 2026 Pakistan | PKR 1,799+',
+      title: '3 Piece Khaddar Winter Suits 2026 Pakistan, PKR 1,799+',
       description: 'Shop original 2P & 3P unstitched khaddar winter suits by Saya & Maria.B with real brand photos, verified PKR prices & nationwide COD.',
       filter: p => p.fabric.toLowerCase().includes('khaddar')
     },
     {
       path: '/shop/Velvet',
       name: 'Velvet',
-      title: 'Winter Velvet Unstitched Suits 2026 | Maria.B & Sana Safinaz',
+      title: 'Winter Velvet Unstitched Suits 2026, Maria.B & Sana Safinaz',
       description: 'Discover luxury embroidered Pakistani winter velvet unstitched suits by Maria.B & Sana Safinaz for winter weddings & formals with COD.',
       filter: p => p.fabric.toLowerCase().includes('velvet')
     },
     {
       path: '/shop/Sale',
       name: 'Sale',
-      title: 'Winter Collection 2026 Sale - Up to 30% Off | Ahmad Cloth House',
+      title: 'Winter Collection 2026 Sale Up to 30% Off, Ahmad Cloth House',
       description: 'Save up to 30% on original Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with transparent compare-at PKR pricing & COD.',
       filter: p => p.originalPrice > p.price
     },
     {
       path: '/shop/Unstitched',
       name: 'Unstitched',
-      title: 'Unstitched Winter Suits 2026 Pakistan | 107+ Original Designs',
-      description: 'Browse 107+ original 2-piece & 3-piece unstitched winter suits - khaddar, twill linen, muzlin & velvet with nationwide Cash on Delivery.',
+      title: 'Unstitched Winter Suits 2026 Pakistan, 107+ Original Designs',
+      description: 'Browse 107+ original 2-piece & 3-piece unstitched winter suits in khaddar, twill linen, muzlin & velvet with nationwide Cash on Delivery.',
       filter: () => true
     }
   ]
@@ -412,10 +424,10 @@ function run() {
   for (const cat of categories) {
     const matched = products.filter(cat.filter)
     const catBody = `
-<h1>${escapeHtml(cat.title.split('|')[0].trim())}</h1>
+<h1>${escapeHtml(cat.title)}</h1>
 <p>${escapeHtml(cat.description)} Showing ${matched.length} original unstitched winter suits from Ahmad Cloth House Lahore.</p>
 <ul>
-  ${matched.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}) - PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n  ')}
+  ${matched.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}), PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n  ')}
 </ul>`
 
     writeRouteFile(cat.path, renderPage(baseTemplate, {
@@ -463,7 +475,7 @@ function run() {
     const p = products[i]
     const urlPath = `/product/${p.id}`
     const fullUrl = `${BASE_URL}${urlPath}`
-    const pageTitle = truncate(`${p.brand} ${p.sku} ${p.fabric} Suit | Ahmad Cloth House`, 64)
+    const pageTitle = truncate(`${p.brand} ${p.sku} ${p.fabric} Suit, Ahmad Cloth House`, 64)
     const pageDesc = truncate(
       `Buy original ${p.brand} ${p.title} (${p.sku}) in ${p.fabric} for PKR ${Number(p.price).toLocaleString('en-PK')} at Ahmad Cloth House. Verified Winter 2026 unstitched suit with nationwide COD.`,
       158
@@ -478,8 +490,8 @@ function run() {
 <article>
   <h1>${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)})</h1>
   <img src="${escapeAttr(p.image || DEFAULT_IMAGE)}" alt="${escapeAttr(`${p.brand} ${p.title} ${p.sku}`)}" />
-  <p><strong>Brand:</strong> ${escapeHtml(p.brand)} | <strong>Collection:</strong> ${escapeHtml(p.collection)} | <strong>Fabric:</strong> ${escapeHtml(p.fabric)} | <strong>Type:</strong> ${escapeHtml(p.pieces)}</p>
-  <p><strong>Price:</strong> PKR ${Number(p.price).toLocaleString('en-PK')}${p.originalPrice > p.price ? ` (Original Price: PKR ${Number(p.originalPrice).toLocaleString('en-PK')} - ${p.discountPct}% OFF)` : ''}</p>
+  <p><strong>Brand:</strong> ${escapeHtml(p.brand)} &middot; <strong>Collection:</strong> ${escapeHtml(p.collection)} &middot; <strong>Fabric:</strong> ${escapeHtml(p.fabric)} &middot; <strong>Type:</strong> ${escapeHtml(p.pieces)}</p>
+  <p><strong>Price:</strong> PKR ${Number(p.price).toLocaleString('en-PK')}${p.originalPrice > p.price ? ` (Original Price: PKR ${Number(p.originalPrice).toLocaleString('en-PK')}, ${p.discountPct}% OFF)` : ''}</p>
   <p>${escapeHtml(p.description)}</p>
   <h2>Product Highlights &amp; Delivery</h2>
   <ul>
@@ -491,7 +503,7 @@ function run() {
 <section>
   <h2>More ${escapeHtml(p.brand)} Winter 2026 Suits</h2>
   <ul>
-    ${related.map(r => `<li><a href="/product/${escapeAttr(r.id)}">${escapeHtml(r.brand)} ${escapeHtml(r.title)} (${escapeHtml(r.sku)}) - PKR ${Number(r.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
+    ${related.map(r => `<li><a href="/product/${escapeAttr(r.id)}">${escapeHtml(r.brand)} ${escapeHtml(r.title)} (${escapeHtml(r.sku)}), PKR ${Number(r.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
   </ul>
 </section>`
 
@@ -542,15 +554,15 @@ function run() {
 
   // 5. Blog List Page (/blog)
   const blogListBody = `
-<h1>Pakistani Fashion Journal 2026 - Style &amp; Fabric Guides</h1>
+<h1>Pakistani Fashion Journal 2026: Style &amp; Fabric Guides</h1>
 <p>Explore ${blogs.length} in-depth guides from Ahmad Cloth House covering Pakistani winter khaddar, velvet, twill linen, Saya, Maria.B, Sana Safinaz collections, custom tailoring tips, and seasonal care instructions.</p>
 <ul>
-  ${blogs.map(b => `<li><a href="/blog/${escapeAttr(b.slug)}">${escapeHtml(b.title)}</a> - <time datetime="${toIsoDate(b.date)}">${escapeHtml(b.date)}</time> (${escapeHtml(b.category)})</li>`).join('\n  ')}
+  ${blogs.map(b => `<li><a href="/blog/${escapeAttr(b.slug)}">${escapeHtml(b.title)}</a>, <time datetime="${toIsoDate(b.date)}">${escapeHtml(b.date)}</time> (${escapeHtml(b.category)})</li>`).join('\n  ')}
 </ul>`
 
   writeRouteFile('/blog', renderPage(baseTemplate, {
     urlPath: '/blog',
-    title: 'Pakistani Fashion Journal 2026 | Style & Fabric Guides',
+    title: 'Pakistani Fashion Journal 2026, Style & Fabric Guides',
     description: 'Read 2026 Pakistani fashion guides, khaddar & velvet care tips, Saya, Maria.B & Sana Safinaz pricing breakdowns, and seasonal styling advice.',
     jsonLd: [
       {
@@ -594,19 +606,23 @@ function run() {
     const fullUrl = `${BASE_URL}${urlPath}`
     const isoDate = toIsoDate(b.date)
 
-    let pageTitle = truncate(`${b.title} | Ahmad Cloth House`, 64)
+    let pageTitle = truncate(`${b.title}, Ahmad Cloth House`, 64)
     if (seenBlogTitles.has(pageTitle)) {
-      pageTitle = truncate(`${b.title} (${b.id || i + 1}) | Ahmad Cloth House`, 64)
+      pageTitle = truncate(`${b.title} (${b.id || i + 1}), Ahmad Cloth House`, 64)
     }
     seenBlogTitles.add(pageTitle)
 
     const baseSummary = (b.summary || '').trim()
-    const expandedSummary = baseSummary.length >= 65
+    const catLabel = (b.category || 'Pakistani fashion').trim()
+    const descSuffix = `Explore this ${/guide$/i.test(catLabel) ? catLabel : `${catLabel} guide`} on Ahmad Cloth House with 2026 unstitched fabric tips and verified PKR prices.`
+    const expandedSummary = baseSummary.length >= 120
       ? baseSummary
-      : `${baseSummary ? baseSummary + ' — ' : ''}Read ${b.title} on the Ahmad Cloth House Journal for 2026 Pakistani fabric, fashion, and shopping guides.`
+      : (baseSummary
+          ? `${baseSummary.replace(/[.!?]+$/, '')}. ${descSuffix}`
+          : `Read ${b.title} on the Ahmad Cloth House Journal. ${descSuffix}`)
     let pageDesc = truncate(expandedSummary, 155)
     if (seenBlogDescs.has(pageDesc)) {
-      pageDesc = truncate(`${b.title} - ${pageDesc}`, 155)
+      pageDesc = truncate(`${b.title}: ${pageDesc}`, 155)
     }
     seenBlogDescs.add(pageDesc)
 
@@ -639,7 +655,7 @@ function run() {
 <section>
   <h2>Shop Featured Winter 2026 Suits</h2>
   <ul>
-    ${featuredProds.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}) - PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
+    ${featuredProds.map(p => `<li><a href="/product/${escapeAttr(p.id)}">${escapeHtml(p.brand)} ${escapeHtml(p.title)} (${escapeHtml(p.sku)}), PKR ${Number(p.price).toLocaleString('en-PK')}</a></li>`).join('\n    ')}
   </ul>
 </section>
 <section>
@@ -701,10 +717,10 @@ function run() {
       path: '/about',
       name: 'About Us',
       schemaType: 'AboutPage',
-      title: 'About Ahmad Cloth House | Lahore Unstitched Fabrics Boutique',
-      description: 'Learn about Ahmad Cloth House at Bagrian Chowk, Lahore - 100% authentic Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with COD.',
+      title: 'About Ahmad Cloth House, Lahore Unstitched Fabrics Boutique',
+      description: 'Learn about Ahmad Cloth House at Bagrian Chowk, Lahore for 100% authentic Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with COD.',
       body: `
-<h1>About Ahmad Cloth House - Lahore Unstitched Fabrics Boutique</h1>
+<h1>About Ahmad Cloth House, Lahore Unstitched Fabrics Boutique</h1>
 <p>Ahmad Cloth House (Ahmad Premium Fabrics), located at Bagrian Chowk near Afzal Electronics in Lahore, Pakistan, is a dedicated stockist of 100% original Pakistani winter unstitched fabrics.</p>
 <p>Our Winter Collection 2026 features 107 verified suits across three leading Pakistani fashion houses: 46 Saya Khaddar 2-piece and 3-piece suits, 39 Maria.B M.Prints, Khaddar and Luxury Velvet suits, and 22 Sana Safinaz Mahay, Muzlin and Velvet winter ensembles.</p>
 <p>Every order ships nationwide across Pakistan via Cash on Delivery within 2 to 4 working days, backed by direct WhatsApp concierge support on +92 324 4902607.</p>
@@ -714,7 +730,7 @@ function run() {
       path: '/contact',
       name: 'Contact Us',
       schemaType: 'ContactPage',
-      title: 'Contact Ahmad Cloth House Lahore | WhatsApp & COD Orders',
+      title: 'Contact Ahmad Cloth House Lahore, WhatsApp & COD Orders',
       description: 'Contact Ahmad Cloth House at Bagrian Chowk, Lahore or WhatsApp +92 324 4902607 for Cash on Delivery orders, fabric videos, and wholesale inquiries.',
       body: `
 <h1>Contact Ahmad Cloth House Lahore</h1>
@@ -731,10 +747,10 @@ function run() {
       path: '/privacy',
       name: 'Privacy Policy',
       schemaType: 'WebPage',
-      title: 'Privacy Policy | Ahmad Cloth House Data Protection',
+      title: 'Privacy Policy, Ahmad Cloth House Data Protection',
       description: 'Learn how Ahmad Cloth House protects your personal information, Cash on Delivery order details, and online shopping privacy in Pakistan.',
       body: `
-<h1>Privacy Policy - Ahmad Cloth House</h1>
+<h1>Privacy Policy, Ahmad Cloth House</h1>
 <p>Ahmad Cloth House respects your privacy and collects only the information necessary to process and deliver your unstitched clothing orders, including your name, delivery address, phone number, and order preferences.</p>
 <p>We never sell or rent customer contact data to third parties. Information shared over WhatsApp (+92 324 4902607) or checkout forms is used strictly for order confirmation, courier dispatch, and customer support.</p>
 <p>For privacy inquiries or data removal requests, email ahmadalihafeez26@gmail.com or visit our <a href="/contact">Contact page</a>.</p>`
@@ -743,10 +759,10 @@ function run() {
       path: '/terms',
       name: 'Terms of Service',
       schemaType: 'WebPage',
-      title: 'Terms of Service | Ahmad Cloth House Client Agreement',
+      title: 'Terms of Service, Ahmad Cloth House Client Agreement',
       description: 'Read the terms, Cash on Delivery shipping timelines, and exchange policy for shopping original winter unstitched suits at Ahmad Cloth House.',
       body: `
-<h1>Terms of Service &amp; Exchange Policy - Ahmad Cloth House</h1>
+<h1>Terms of Service &amp; Exchange Policy, Ahmad Cloth House</h1>
 <p>All unstitched suits listed at Ahmad Cloth House are 100% original brand articles priced transparently in Pakistani Rupees (PKR). Standard Cash on Delivery dispatch takes 2 to 4 working days across Pakistan.</p>
 <p>Unopened, unstitched suits in original packaging with intact brand tags may be exchanged within 7 days of delivery by contacting +92 324 4902607.</p>
 <p>Review our <a href="/privacy">Privacy Policy</a> and <a href="/cookies">Cookie Policy</a>, or <a href="/shop">continue shopping</a>.</p>`
@@ -755,10 +771,10 @@ function run() {
       path: '/cookies',
       name: 'Cookie Policy',
       schemaType: 'WebPage',
-      title: 'Cookie Policy | Ahmad Cloth House Digital Experience',
+      title: 'Cookie Policy, Ahmad Cloth House Digital Experience',
       description: 'Information about how Ahmad Cloth House uses cookies and local storage to preserve your shopping bag, preferences, and site performance.',
       body: `
-<h1>Cookie Policy - Ahmad Cloth House</h1>
+<h1>Cookie Policy, Ahmad Cloth House</h1>
 <p>Ahmad Cloth House uses essential browser storage and analytics cookies to remember your shopping bag items, maintain fast page navigation, and understand which Winter Collection 2026 fabrics and guides are most helpful to visitors.</p>
 <p>You can manage or clear cookies anytime in your browser settings. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a> for more details.</p>`
     }

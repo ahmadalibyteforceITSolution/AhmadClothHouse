@@ -23,7 +23,7 @@
             {{ post.category }}
           </span>
           <time :datetime="isoPublishedDate" class="text-xs text-[#6E6E6E] font-medium">{{ post.date }}</time>
-          <span class="text-[#E8E8E8]">|</span>
+          <span class="text-[#E8E8E8]">&middot;</span>
           <span class="text-xs text-[#6E6E6E] font-medium">{{ readTimeMinutes }} min read</span>
         </div>
 
@@ -106,7 +106,7 @@
           <div class="my-10 p-6 sm:p-8 bg-[#F7F7F7] border border-[#E8E8E8] border-l-4 border-l-[#1A1A1A]">
             <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#6E6E6E] mb-2">Ahmad Cloth House Authenticity Promise</p>
             <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed font-medium">
-              Every unstitched winter suit at Ahmad Cloth House (Bagrian Chowk, Lahore) is 100% original - verified by official brand SKU, real two-angle product photography, and transparent PKR pricing with 2–4 working day Cash on Delivery across Pakistan.
+              Every unstitched winter suit at Ahmad Cloth House (Bagrian Chowk, Lahore) is 100% original, verified by official brand SKU, real two-angle product photography, and transparent PKR pricing with 2 to 4 working day Cash on Delivery across Pakistan.
             </p>
           </div>
 
@@ -351,10 +351,17 @@ const injectBlogMeta = (p) => {
 
   const BASE_URL = 'https://ahmad-cloths.vercel.app'
   const pageUrl = `${BASE_URL}/blog/${p.slug}`.replace(/\/+$/, '')
-  const rawTitle = `${p.title} | Ahmad Cloth House`
-  const pageTitle = rawTitle.length > 64 ? `${p.title.slice(0, 44).trim()} | Ahmad Cloth House` : rawTitle
-  const rawDesc = p.summary || `Read ${p.title} on the Ahmad Cloth House Journal - Pakistani winter unstitched fabrics, Khaddar, Velvet & styling guides.`
-  const pageDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152)}...` : rawDesc
+  const rawTitle = `${p.title}, Ahmad Cloth House`
+  const pageTitle = rawTitle.length > 64 ? `${p.title.slice(0, 44).trim()}, Ahmad Cloth House` : rawTitle
+  const baseSummary = (p.summary || '').trim()
+  const catLabel = (p.category || 'Pakistani fashion').trim()
+  const descSuffix = `Explore this ${/guide$/i.test(catLabel) ? catLabel : `${catLabel} guide`} on Ahmad Cloth House with 2026 unstitched fabric tips and verified PKR prices.`
+  const rawDesc = baseSummary.length >= 120
+    ? baseSummary
+    : (baseSummary
+        ? `${baseSummary.replace(/[.!?]+$/, '')}. ${descSuffix}`
+        : `Read ${p.title} on the Ahmad Cloth House Journal. ${descSuffix}`)
+  const pageDesc = rawDesc.length > 155 ? `${rawDesc.slice(0, 152).replace(/[\s,.;:-]+$/, '')}...` : rawDesc
   const pageImage = typeof p.image === 'string' && p.image.startsWith('http')
     ? p.image
     : `${BASE_URL}/og-image.png`
@@ -437,7 +444,7 @@ watch(post, (p) => {
   if (p) {
     injectBlogMeta(p)
   } else if (typeof document !== 'undefined') {
-    document.title = 'Article Not Found | Ahmad Cloth House'
+    document.title = 'Article Not Found, Ahmad Cloth House'
     let robots = document.querySelector('meta[name="robots"]')
     if (!robots) {
       robots = document.createElement('meta')
