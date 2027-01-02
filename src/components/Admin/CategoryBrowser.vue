@@ -17,12 +17,12 @@
               <label class="text-[9px] font-bold uppercase tracking-[0.3em] text-stone-400">FILTER BY COLLECTION</label>
               <div class="luxury-dropdown-container" @click="isOpen = !isOpen">
                 <div class="luxury-dropdown-selected">
-                   {{ selectedCategory || ' - ALL COLLECTIONS - ' }}
+                   {{ selectedCategory || 'ALL COLLECTIONS' }}
                    <font-awesome-icon icon="fa-solid fa-chevron-down" class="text-[8px] transition-transform" :class="{'rotate-180': isOpen}" />
                 </div>
                 <transition name="dropdown-reveal">
                    <div v-if="isOpen" class="luxury-dropdown-list shadow-3xl">
-                      <div class="luxury-dropdown-item" @click="selectedCategory = ''; $emit('update:selectedCategory', '')"> - ALL COLLECTIONS - </div>
+                      <div class="luxury-dropdown-item" @click="selectedCategory = ''; $emit('update:selectedCategory', '')">ALL COLLECTIONS</div>
                       <div v-for="cat in navCategories" :key="cat" class="luxury-dropdown-item" @click="selectedCategory = cat; $emit('update:selectedCategory', cat)">{{ cat.toUpperCase() }}</div>
                    </div>
                 </transition>

@@ -4,7 +4,7 @@
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-white/5 pb-1 mb-1">
       <div class="flex items-center gap-2">
         <span class="text-[7px] sm:text-[8px] font-black text-amber-500 uppercase tracking-[0.4em] animate-pulse whitespace-nowrap">
-          ✦ Premium Luxury Couture - Worldwide Shipping Available ✦
+          ✦ Premium Luxury Couture, Worldwide Shipping Available ✦
         </span>
       </div>
 

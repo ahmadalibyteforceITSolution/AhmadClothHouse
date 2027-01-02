@@ -21,7 +21,7 @@ const sendEmail = async (options) => {
       </div>
       <div style="color: #333; line-height: 1.8; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; white-space: pre-wrap;">${(options.message || '').replace(/\n/g, '<br>')}</div>
       <div style="margin-top: 35px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; font-size: 11px; color: #888; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-        <p style="margin: 0;">WhatsApp Concierge: <a href="https://wa.me/923416887454" style="color: #b8860b; text-decoration: none; font-weight: bold;">+92 341 6887454</a> | Helpline: <a href="tel:03244902607" style="color: #b8860b; text-decoration: none; font-weight: bold;">0324 4902607</a></p>
+        <p style="margin: 0;">WhatsApp Concierge: <a href="https://wa.me/923416887454" style="color: #b8860b; text-decoration: none; font-weight: bold;">+92 341 6887454</a> &bull; Helpline: <a href="tel:03244902607" style="color: #b8860b; text-decoration: none; font-weight: bold;">0324 4902607</a></p>
         <p style="margin: 8px 0 0 0; letter-spacing: 1px; font-size: 9px; text-transform: uppercase;">© 2026 Ahmad Clothes House. All Rights Reserved.</p>
       </div>
     </div>

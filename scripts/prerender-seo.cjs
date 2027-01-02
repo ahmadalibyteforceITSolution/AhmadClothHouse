@@ -317,7 +317,7 @@ function run() {
   writeRouteFile('/', renderPage(baseTemplate, {
     urlPath: '/',
     title: 'Ahmad Cloth House, Winter Collection 2026 Suits Pakistan',
-    description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan, featuring Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
+    description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan: Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
     ogImage: products[0]?.image || DEFAULT_IMAGE,
     bodyHtml: homeBody,
     keepBaseJsonLd: true

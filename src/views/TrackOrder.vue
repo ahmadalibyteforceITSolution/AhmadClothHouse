@@ -10,7 +10,7 @@
     </header>
 
     <!-- SEO Heading (Visually Hidden) -->
-    <h1 class="sr-only">Track Your Order | Ahmad Clothes House</h1>
+    <h1 class="sr-only">Track Your Order, Ahmad Clothes House</h1>
 
     <div class="max-w-4xl mx-auto px-6">
       <!-- Search Section -->

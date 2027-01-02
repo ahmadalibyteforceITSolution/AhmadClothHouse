@@ -121,7 +121,7 @@
        </div>
        <div v-else class="h-[200px] flex flex-col items-center justify-center opacity-30">
           <font-awesome-icon icon="fa-solid fa-chart-line" class="text-4xl mb-6" />
-          <p class="text-[10px] font-bold uppercase tracking-[0.4em] italic">No order data yet - revenue breakdown will appear here</p>
+          <p class="text-[10px] font-bold uppercase tracking-[0.4em] italic">No order data yet. Revenue breakdown will appear here</p>
        </div>
     </div>
   </div>

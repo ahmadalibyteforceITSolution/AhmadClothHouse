@@ -111,7 +111,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS.Saya }} Authentic Suits · PKR 1,799 - 3,499</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS.Saya }} Authentic Suits · PKR 1,799 to 3,499</span>
               <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Saya Khaddar Unstitched</h3>
               <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
                 Breathable, soft-finish 2-piece and 3-piece digitally printed winter khaddar suits with matching khaddar dupattas and dyed winter trousers. Ideal for everyday winter comfort across Pakistan with authentic brand selvage stamping.
@@ -124,7 +124,7 @@
 
           <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Maria.B'] }} Authentic Suits · PKR 8,490 - 52,999</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Maria.B'] }} Authentic Suits · PKR 8,490 to 52,999</span>
               <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Maria.B M.Prints &amp; Velvet</h3>
               <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
                 Signature embroidered twill linen, winter khaddar with organza patches, and opulent micro-velvet formals with woven pashmina shawls. Complete original retail inclusions ready for bespoke winter wedding and formal tailoring.
@@ -137,7 +137,7 @@
 
           <article class="bg-white border border-[#E8E8E8] p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Sana Safinaz'] }} Authentic Suits · PKR 3,299 - 18,499</span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6E6E6E]">{{ BRAND_COUNTS['Sana Safinaz'] }} Authentic Suits · PKR 3,299 to 18,499</span>
               <h3 class="text-lg font-semibold text-[#1A1A1A] mt-2 mb-3">Sana Safinaz Mahay &amp; Muzlin</h3>
               <p class="text-xs sm:text-sm text-[#4B4A4A] leading-6 mb-5">
                 Vibrant Mahay Winter printed linen sets and embroidered Muzlin Winter 3-piece ensembles paired with warm wool-blend and pashmina shawls. Celebrated for crisp print detail, lasting colorfastness, and effortless drape.
@@ -205,7 +205,7 @@
             Prefer shopping in person or booking wholesale winter sets? Visit Ahmad Cloth House at <strong>Bagrian Chowk, Near Afzal Electronics (Front), Lahore, Punjab 54000, Pakistan</strong>.
           </p>
           <div class="text-xs text-[#6E6E6E] space-y-1.5 pt-1">
-            <p><strong class="text-[#1A1A1A]">Hours:</strong> Monday - Saturday, 11:00 AM - 9:30 PM PKT (Sunday by appointment)</p>
+            <p><strong class="text-[#1A1A1A]">Hours:</strong> Monday to Saturday, 11:00 AM to 9:30 PM PKT (Sunday by appointment)</p>
             <p><strong class="text-[#1A1A1A]">Phone &amp; WhatsApp:</strong> +92 324 4902607 (0324-4902607)</p>
             <p><strong class="text-[#1A1A1A]">Payments:</strong> Cash on Delivery, Bank Transfer, JazzCash, EasyPaisa</p>
           </div>

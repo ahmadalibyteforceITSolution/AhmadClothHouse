@@ -102,7 +102,7 @@
           <div class="w-full relative bg-neutral-100 dark:bg-neutral-900 rounded-sm overflow-hidden shadow-sm group">
             <img 
               :src="currentDisplayImage" 
-              :alt="'Ahmad Clothes House ' + product.name + ' - Luxury Pakistani Designer Suits & Lawn'" 
+              :alt="'Ahmad Clothes House ' + product.name + ', Luxury Pakistani Designer Suits & Lawn'" 
               class="w-full h-auto max-h-[780px] object-cover object-top mx-auto transition-transform duration-700 group-hover:scale-105"
             />
             
@@ -121,7 +121,7 @@
               class="w-16 h-20 sm:w-20 sm:h-24 rounded-sm overflow-hidden shrink-0 border-2 transition-all duration-200"
               :class="currentDisplayImage === img ? 'border-black dark:border-white shadow-md scale-95' : 'border-transparent opacity-60 hover:opacity-100 hover:border-neutral-300'"
             >
-              <img :src="img" :alt="'Ahmad Clothes House ' + product.name + ' - Luxury Pakistani Lawn detail ' + (idx + 1)" class="w-full h-full object-cover object-top" />
+              <img :src="img" :alt="'Ahmad Clothes House ' + product.name + ' Luxury Pakistani Lawn detail ' + (idx + 1)" class="w-full h-full object-cover object-top" />
             </button>
           </div>
         </div>
@@ -412,7 +412,7 @@
             {{ product.brand || 'Ahmad Cloth House' }} · {{ product.collection || 'Winter Collection 2026' }} · SKU {{ product.sku || product.id }}
           </p>
           <h2 class="text-2xl sm:text-3xl font-sans font-medium text-neutral-900 dark:text-white mb-6">
-            About {{ product.name }} - Fabric, Styling &amp; Buying Guide
+            About {{ product.name }}: Fabric, Styling &amp; Buying Guide
           </h2>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -424,7 +424,7 @@
                 The <strong>{{ product.name }}</strong> (Design Code: <strong>{{ product.sku || product.id }}</strong>) is a 100% original release from the <strong>{{ product.brand || 'Ahmad Cloth House' }} {{ product.collection || 'Winter 2026' }}</strong> collection, curated at Ahmad Cloth House, Bagrian Chowk, Lahore. Crafted in premium <strong>{{ product.fabric || 'winter textile' }}</strong> ({{ product.pieces || '3 Piece Unstitched' }}), this suit delivers breathable winter warmth, rich dye clarity, and dependable stitching durability for everyday wear, office styling, and seasonal family gatherings across Pakistan.
               </p>
               <p>
-                Every unstitched suit is verified against official brand specifications before dispatch - offering generous fabric yardage (3-meter shirt piece, 2.5-meter coordinated trouser, and 2.5-meter matching dupatta or winter shawl on 3-piece sets) so your tailor can cut a classic straight kameez, modern A-line silhouette, or tailored winter kurta with effortless drape.
+                Every unstitched suit is verified against official brand specifications before dispatch, offering generous fabric yardage (3-meter shirt piece, 2.5-meter coordinated trouser, and 2.5-meter matching dupatta or winter shawl on 3-piece sets) so your tailor can cut a classic straight kameez, modern A-line silhouette, or tailored winter kurta with effortless drape.
               </p>
             </div>
 
@@ -437,7 +437,7 @@
                 <span v-if="product.originalPrice && product.originalPrice > product.price">
                   (reduced from the original brand retail price of PKR {{ Number(product.originalPrice).toLocaleString('en-PK') }}, saving {{ product.discountPct || Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) }}%)
                 </span>,
-                this {{ product.brand || 'designer' }} suit qualifies for fast <strong>Cash on Delivery (2–4 working days)</strong> across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and Peshawar, as well as insured international shipping to the UK, USA, Canada, and UAE.
+                this {{ product.brand || 'designer' }} suit qualifies for fast <strong>Cash on Delivery (2 to 4 working days)</strong> across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and Peshawar, as well as insured international shipping to the UK, USA, Canada, and UAE.
               </p>
               <p>
                 For best garment longevity, wash printed {{ (product.fabric || 'winter').toLowerCase() }} gently in cold water with mild detergent and iron on low heat from the reverse side; embroidered panels and winter velvet accents should be professionally dry cleaned. Need a live fabric video or bulk order quote? Message our Lahore boutique desk on WhatsApp at <strong>+92 324 4902607</strong>.
@@ -761,8 +761,8 @@ watch(product, (p) => {
       const BASE = 'https://ahmad-cloths.vercel.app'
       const pageUrl = `${BASE}${route.path}`
       const categoryLabel = p.category || 'Winter 2026'
-      const rawTitle = `${p.name} (${p.sku || p.id}) | Ahmad Cloth House`
-      const pageTitle = rawTitle.length > 62 ? `${p.name} | Ahmad Cloth House` : rawTitle
+      const rawTitle = `${p.name} (${p.sku || p.id}), Ahmad Cloth House`
+      const pageTitle = rawTitle.length > 62 ? `${p.name}, Ahmad Cloth House` : rawTitle
       const baseDesc = p.description || `Shop original ${p.name} (${p.fabric || 'Winter 2026'}) at Ahmad Cloth House for PKR ${p.price} with nationwide Cash on Delivery.`
       const pageDesc = baseDesc.length > 155 ? `${baseDesc.slice(0, 152)}...` : baseDesc
       const pageKeywords = `${p.name}, ${p.brand || 'Ahmad Cloth House'} ${p.sku || ''}, ${p.fabric || 'Khaddar'} winter suit 2026, ${categoryLabel}, unstitched winter suits Pakistan PKR, Ahmad Cloth House`
@@ -804,7 +804,7 @@ watch(product, (p) => {
   } else {
     removeProductSchema()
     if (typeof document !== 'undefined') {
-      document.title = 'Product Not Found | Ahmad Clothes House'
+      document.title = 'Product Not Found, Ahmad Clothes House'
       let robots = document.querySelector('meta[name="robots"]')
       if (!robots) {
         robots = document.createElement('meta')

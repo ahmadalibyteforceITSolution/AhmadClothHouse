@@ -36,7 +36,7 @@ export const useAuthStore = defineStore('auth', {
 
         Swal.fire({
           icon: 'success',
-          title: 'AhmadClothes House - Identity Created',
+          title: 'AhmadClothes House: Identity Created',
           text: `Welcome, ${this.user.name}.`,
           background: this.isDark ? '#000' : '#fff',
           color: this.isDark ? '#fff' : '#000',
@@ -78,7 +78,7 @@ export const useAuthStore = defineStore('auth', {
         });
         Toast.fire({
           icon: "success",
-          title: "AhmadClothes House - Authenticated"
+          title: "AhmadClothes House: Authenticated"
         });
 
         return true
@@ -86,7 +86,7 @@ export const useAuthStore = defineStore('auth', {
         this.error = err.response?.data?.error || 'Login Failed'
         Swal.fire({
           icon: 'error',
-          title: 'AhmadClothes House - Access Denied',
+          title: 'AhmadClothes House: Access Denied',
           text: this.error,
           background: this.isDark ? '#000' : '#fff',
           color: this.isDark ? '#fff' : '#000',
@@ -107,7 +107,7 @@ export const useAuthStore = defineStore('auth', {
         toast: true,
         position: 'top-end',
         icon: 'info',
-        title: 'AhmadClothes House - Session Ended',
+        title: 'AhmadClothes House: Session Ended',
         showConfirmButton: false,
         timer: 2000,
         background: this.isDark ? '#000' : '#fff',

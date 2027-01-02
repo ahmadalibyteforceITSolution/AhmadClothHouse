@@ -48,7 +48,7 @@
               WhatsApp VIP Concierge
             </h3>
             <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">
-              Direct line for custom sizing, order updates, and fabric videos (Mon - Sat: 10 AM - 9 PM PKT).
+              Direct line for custom sizing, order updates, and fabric videos (Mon to Sat: 10 AM to 9 PM PKT).
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -107,7 +107,7 @@
                 Bagrian Chowk, Near Afzal Electronics (Front), Lahore, Pakistan.
               </p>
               <div class="text-[11px] text-stone-400 space-y-1 pb-3">
-                <p>Monday – Saturday: 11:00 AM – 9:30 PM PKT</p>
+                <p>Monday to Saturday: 11:00 AM to 9:30 PM PKT</p>
                 <p>Sunday: By Prior Appointment Only</p>
               </div>
             </div>
@@ -245,7 +245,7 @@
         <div class="p-5 border-b border-stone-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3 text-xs font-bold text-stone-900 dark:text-white">
             <font-awesome-icon :icon="['fas', 'location-dot']" class="text-[#1A1A1A]" />
-            <span>Ahmad Clothes House Atelier Location - Bagrian Chowk, Lahore, Pakistan</span>
+            <span>Ahmad Clothes House Atelier Location, Bagrian Chowk, Lahore, Pakistan</span>
           </div>
           <a 
             href="https://www.google.com/maps/place/Bagrian+Lahore,+Pakistan/@31.4239636,74.2874076,16z/data=!3m1!4b1!4m9!1m2!2m1!1sAhmad+Clothes+Bagrian+Chowk+Near+Afzal+Electronics+Lahore!3m5!1s0x3919012778655ebf:0x124fbfb4935dddf4!8m2!3d31.4263668!4d74.2971543!16s%2Fg%2F11c6_6shnr" 
@@ -273,7 +273,7 @@
         <article class="bg-white p-6 rounded-none border border-stone-200/80 dark:border-white/10 space-y-3">
           <h2 class="text-lg font-sans font-semibold text-stone-900 dark:text-white">How to Order via Cash on Delivery</h2>
           <p class="text-xs text-stone-600 dark:text-stone-400 leading-6">
-            Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong> - orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2–4 working days.
+            Select your favorite Saya Khaddar, Maria.B Winter 2026, or Sana Safinaz unstitched suits from our catalog, add them to your shopping bag, or tap WhatsApp Order on any product page. Confirm your shipping address and phone number on WhatsApp <strong>+92 324 4902607</strong>. Orders are dispatched within 24 hours and arrive across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, and nationwide in 2 to 4 working days.
           </p>
         </article>
 

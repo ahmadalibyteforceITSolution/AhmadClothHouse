@@ -76,8 +76,8 @@
               Haute Couture & Atelier • Wholesale & Retail
             </p>
             <p class="text-xs text-stone-500 dark:text-stone-400 mt-2 print:text-stone-600 leading-relaxed">
-              Helpline: <strong>0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong>+92 324 4902607</strong><br />
-              Email: ahmadalihafeez26@gmail.com &nbsp;|&nbsp; Lahore, Pakistan
+              Helpline: <strong>0324 4902607</strong> &nbsp;&bull;&nbsp; WhatsApp: <strong>+92 324 4902607</strong><br />
+              Email: ahmadalihafeez26@gmail.com &nbsp;&bull;&nbsp; Lahore, Pakistan
             </p>
           </div>
 
@@ -250,7 +250,7 @@
           </div>
 
           <div class="text-xs text-stone-400">
-            Helpline: <strong class="text-stone-800 dark:text-stone-200">0324 4902607</strong> &nbsp;|&nbsp; WhatsApp: <strong class="text-stone-800 dark:text-stone-200">+92 324 4902607</strong>
+            Helpline: <strong class="text-stone-800 dark:text-stone-200">0324 4902607</strong> &nbsp;&bull;&nbsp; WhatsApp: <strong class="text-stone-800 dark:text-stone-200">+92 324 4902607</strong>
           </div>
         </div>
       </div>
@@ -318,7 +318,7 @@ onMounted(async () => {
       totalAmount: 16500,
       items: [
         {
-          name: 'Asim Jofa Regal Pishwas Replica - Peach',
+          name: 'Asim Jofa Regal Pishwas Replica, Peach',
           product: 'aj-rep-005',
           price: 16500,
           quantity: 1,

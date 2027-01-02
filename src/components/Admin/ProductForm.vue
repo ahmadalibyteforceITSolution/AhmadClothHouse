@@ -54,7 +54,7 @@
             <label class="text-[9px] font-bold uppercase tracking-[0.4em] text-[var(--primary-gold)]">Main Category</label>
             <div class="relative group">
               <select v-model="form.parentCategory" @change="form.category = ''" class="luxury-input appearance-none pr-12 cursor-pointer">
-                <option value=""> - Select Category - </option>
+                <option value="">Select Category</option>
                 <option v-for="cat in navCategories" :key="cat" :value="cat">{{ cat.toUpperCase() }}</option>
                 <option value="__new__">+ ADD NEW CATEGORY...</option>
               </select>
@@ -68,7 +68,7 @@
             <label class="text-[9px] font-bold uppercase tracking-[0.4em] text-[var(--primary-gold)]">Sub-Category</label>
             <div class="relative group">
               <select v-model="form.category" class="luxury-input appearance-none pr-12 cursor-pointer" :disabled="!subCategories.length">
-                <option value=""> - All in {{ form.parentCategory || 'Category' }} - </option>
+                <option value="">All in {{ form.parentCategory || 'Category' }}</option>
                 <option v-for="sub in subCategories" :key="sub" :value="sub">{{ sub.toUpperCase() }}</option>
               </select>
               <font-awesome-icon icon="fa-solid fa-chevron-down" class="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--primary-gold)]/30 group-hover:text-[var(--primary-gold)] transition-colors text-[8px] pointer-events-none" />

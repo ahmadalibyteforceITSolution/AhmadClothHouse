@@ -43,7 +43,7 @@ function generatePdfInvoice(order, shipping = {}) {
       
       doc.fillColor('#BBBBBB')
          .fontSize(8)
-         .text('Helpline: 0324 4902607  |  WhatsApp: +92 341 6887454  |  Email: ahmadalihafeez26@gmail.com', 36, 88, { align: 'center' });
+         .text('Helpline: 0324 4902607  •  WhatsApp: +92 341 6887454  •  Email: ahmadalihafeez26@gmail.com', 36, 88, { align: 'center' });
 
       doc.moveDown(2);
 

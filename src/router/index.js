@@ -8,8 +8,8 @@ const routes = [
     name: 'home',
     component: () => import('../views/Home.vue'),
     meta: {
-      title: 'Ahmad Cloth House | Winter Collection 2026 Suits Pakistan',
-      description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan - Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
+      title: 'Ahmad Cloth House, Winter Collection 2026 Suits Pakistan',
+      description: 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan: Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.',
       keywords: 'Ahmad Cloth House, winter collection 2026 Pakistan, Saya khaddar unstitched 3 piece, Maria B winter collection 2026, Sana Safinaz Mahay Muzlin 2026, unstitched winter suits PKR, cash on delivery Pakistan',
       robots: 'index, follow'
     }
@@ -20,7 +20,7 @@ const routes = [
     component: () => import('../views/ProductDetail.vue'),
     props: true,
     meta: {
-      title: 'Original Winter Unstitched Suit | Ahmad Premium Fabrics Pakistan',
+      title: 'Original Winter Unstitched Suit, Ahmad Premium Fabrics Pakistan',
       description: 'View fabric details, original PKR pricing, and real product photos at Ahmad Premium Fabrics (Ahmad Cloth House). Order via Cash on Delivery or WhatsApp +92 324 4902607.',
       robots: 'index, follow'
     }
@@ -31,8 +31,8 @@ const routes = [
     component: () => import('../views/Shop.vue'),
     props: true,
     meta: {
-      title: 'Shop Winter Suits 2026 | Saya, Maria.B & Sana Safinaz',
-      description: 'Browse 107+ authentic Pakistani winter unstitched suits - Saya Khaddar, Maria.B Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin with nationwide COD.',
+      title: 'Shop Winter Suits 2026: Saya, Maria.B & Sana Safinaz',
+      description: 'Browse 107+ authentic Pakistani winter unstitched suits from Saya Khaddar, Maria.B Twill Linen & Velvet, and Sana Safinaz Mahay & Muzlin with nationwide COD.',
       keywords: 'shop winter suits Pakistan 2026, Saya khaddar online, Maria B unstitched winter, Sana Safinaz winter 2026, khaddar 3 piece suits PKR, velvet unstitched suits Pakistan',
       robots: 'index, follow'
     }
@@ -42,7 +42,7 @@ const routes = [
     name: 'cart',
     component: () => import('../views/Cart.vue'),
     meta: {
-      title: 'My Bag | AhmadClothesHouse | Secure Global Checkout',
+      title: 'My Bag, AhmadClothesHouse Secure Global Checkout',
       description: 'Review your selected fashion pieces at Ahmad Clothes House. We offer secure payments and worldwide shipping for all Pakistani luxury couture.',
       robots: 'noindex, nofollow'
     }
@@ -52,7 +52,7 @@ const routes = [
     name: 'favorites',
     component: () => import('../views/Favorites.vue'),
     meta: {
-      title: 'My Saved Couture | AhmadClothesHouse Favorites',
+      title: 'My Saved Couture, AhmadClothesHouse Favorites',
       description: 'Your curated selection of favorite unstitched suites and luxury fashion pieces from Ahmad Clothes House.',
       robots: 'noindex, nofollow'
     }
@@ -62,7 +62,7 @@ const routes = [
     name: 'checkout',
     component: () => import('../views/Checkout.vue'),
     meta: {
-      title: 'Secure Global Checkout | AhmadClothesHouse Premium Fashion',
+      title: 'Secure Global Checkout, AhmadClothesHouse Premium Fashion',
       description: 'Complete your purchase securely at Ahmad Clothes House. We ship our handcrafted Pakistani suits and bridal wear to USA, UK, Canada, UAE and more.',
       robots: 'noindex, nofollow'
     }
@@ -72,14 +72,14 @@ const routes = [
     name: 'about',
     component: () => import('../views/About.vue'),
     meta: {
-      title: 'About Ahmad Cloth House | Lahore Unstitched Fabrics Boutique',
-      description: 'Learn about Ahmad Cloth House at Bagrian Chowk, Lahore - 100% authentic Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with COD.',
+      title: 'About Ahmad Cloth House, Lahore Unstitched Fabrics Boutique',
+      description: 'Learn about Ahmad Cloth House at Bagrian Chowk, Lahore for 100% authentic Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with COD.',
       keywords: 'About Ahmad Cloth House, Lahore cloth house Bagrian Chowk, authentic Pakistani unstitched suits, Saya Maria B Sana Safinaz stockist Lahore',
       robots: 'index, follow',
       schema: {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "Our Story - Ahmad Clothes House",
+        "name": "Our Story, Ahmad Clothes House",
         "description": "Learn about Ahmad Clothes House mission to bridge artisanal craftsmanship and luxury fashion globally.",
         "url": "https://ahmad-cloths.vercel.app/about"
       }
@@ -90,7 +90,7 @@ const routes = [
     name: 'contact',
     component: () => import('../views/Contact.vue'),
     meta: {
-      title: 'Contact Ahmad Cloth House Lahore | WhatsApp & COD Orders',
+      title: 'Contact Ahmad Cloth House Lahore, WhatsApp & COD Orders',
       description: 'Contact Ahmad Cloth House at Bagrian Chowk, Lahore or WhatsApp +92 324 4902607 for Cash on Delivery orders, fabric videos, and wholesale inquiries.',
       keywords: 'Contact Ahmad Cloth House, Ahmad Cloth House WhatsApp 0324 4902607, Bagrian Chowk Lahore cloth shop, wholesale winter khaddar Pakistan',
       robots: 'index, follow'
@@ -101,7 +101,7 @@ const routes = [
     name: 'privacy',
     component: () => import('../views/Privacy.vue'),
     meta: {
-      title: 'Privacy Policy | AhmadClothesHouse Data Protection',
+      title: 'Privacy Policy, AhmadClothesHouse Data Protection',
       description: 'Learn how Ahmad Clothes House protects your personal information and ensures a secure luxury shopping experience.',
       robots: 'index, follow'
     }
@@ -111,7 +111,7 @@ const routes = [
     name: 'terms',
     component: () => import('../views/Terms.vue'),
     meta: {
-      title: 'Terms of Service | AhmadClothesHouse Client Agreement',
+      title: 'Terms of Service, AhmadClothesHouse Client Agreement',
       description: 'Read the terms and conditions for shopping at Ahmad Clothes House, Pakistans leading luxury fashion boutique.',
       robots: 'index, follow'
     }
@@ -121,7 +121,7 @@ const routes = [
     name: 'cookies',
     component: () => import('../views/Cookies.vue'),
     meta: {
-      title: 'Cookie Policy | AhmadClothesHouse Digital Experience',
+      title: 'Cookie Policy, AhmadClothesHouse Digital Experience',
       description: 'Information about how Ahmad Clothes House uses cookies to enhance your luxury online shopping experience.',
       robots: 'index, follow'
     }
@@ -131,7 +131,7 @@ const routes = [
     name: 'login',
     component: () => import('../views/Login.vue'),
     meta: {
-      title: 'Enter the House | AhmadClothesHouse Login',
+      title: 'Enter the House, AhmadClothesHouse Login',
       description: 'Access your Ahmad Clothes House member account to view orders and saved couture.',
       robots: 'noindex, nofollow'
     }
@@ -141,7 +141,7 @@ const routes = [
     name: 'signup',
     component: () => import('../views/Signup.vue'),
     meta: {
-      title: 'Join the Inner Circle | AhmadClothesHouse Signup',
+      title: 'Join the Inner Circle, AhmadClothesHouse Signup',
       description: 'Create your Ahmad Clothes House account for early access to lawn launches and exclusive bridal previews.',
       robots: 'noindex, nofollow'
     }
@@ -151,7 +151,7 @@ const routes = [
     name: 'forgot-password',
     component: () => import('../views/ForgotPassword.vue'),
     meta: {
-      title: 'Reset Access | AhmadClothesHouse',
+      title: 'Reset Access, AhmadClothesHouse',
       description: 'Recover your Ahmad Clothes House account access safely.',
       robots: 'noindex, nofollow'
     }
@@ -161,7 +161,7 @@ const routes = [
     name: 'reset-password',
     component: () => import('../views/ResetPassword.vue'),
     meta: {
-      title: 'Update Password | AhmadClothesHouse',
+      title: 'Update Password, AhmadClothesHouse',
       description: 'Set a new secure password for your Ahmad Clothes House boutique account.',
       robots: 'noindex, nofollow'
     }
@@ -172,7 +172,7 @@ const routes = [
     component: () => import('../components/Admin/AdminDashboard.vue'),
     meta: { 
       requiresAdmin: true,
-      title: 'Couture Management | AhmadClothesHouse Admin',
+      title: 'Couture Management, AhmadClothesHouse Admin',
       description: 'Ahmad Clothes House administrative portal for collection management.',
       robots: 'noindex, nofollow'
     }
@@ -182,7 +182,7 @@ const routes = [
     name: 'invoice',
     component: () => import('../views/Invoice.vue'),
     meta: {
-      title: 'Order Invoice - Ahmad Clothes House',
+      title: 'Order Invoice, Ahmad Clothes House',
       description: 'Official Tax Invoice and Order Receipt from Ahmad Clothes House Atelier.',
       robots: 'noindex, nofollow',
       requiresAdmin: true
@@ -193,7 +193,7 @@ const routes = [
     name: 'track-order',
     component: () => import('../views/TrackOrder.vue'),
     meta: {
-      title: 'Track Your Couture | AhmadClothesHouse Real-time Tracking',
+      title: 'Track Your Couture, AhmadClothesHouse Real-time Tracking',
       description: 'Track the delivery status of your luxury apparel from Ahmad Clothes House in real-time.',
       robots: 'noindex, nofollow'
     }
@@ -203,7 +203,7 @@ const routes = [
     name: 'dashboard',
     component: () => import('../views/UserDashboard.vue'),
     meta: {
-      title: 'Client Dashboard - AhmadClothesHouse',
+      title: 'Client Dashboard, AhmadClothesHouse',
       description: 'Manage your luxury orders and preferences at Ahmad Clothes House.',
       robots: 'noindex, nofollow',
       requiresAuth: true
@@ -214,7 +214,7 @@ const routes = [
     name: 'blog-list',
     component: () => import('../views/BlogList.vue'),
     meta: {
-      title: 'Pakistani Fashion Journal 2026 | Style & Fabric Guides',
+      title: 'Pakistani Fashion Journal 2026, Style & Fabric Guides',
       description: 'Read 2026 Pakistani fashion guides, khaddar & velvet care tips, Saya, Maria.B & Sana Safinaz pricing breakdowns, and seasonal styling advice.',
       keywords: 'Pakistani fashion blog 2026, winter khaddar styling guide, Maria B winter guide, Sana Safinaz fabric guide, Pakistani unstitched suits blog',
       robots: 'index, follow'
@@ -226,7 +226,7 @@ const routes = [
     component: () => import('../views/BlogDetail.vue'),
     props: true,
     meta: {
-      title: 'Luxury Fashion Insights | AhmadClothesHouse Blog',
+      title: 'Luxury Fashion Insights, AhmadClothesHouse Blog',
       description: 'Deep dive into the world of Pakistani craftsmanship, high-end design, and luxury fashion storytelling at Ahmad Clothes House.',
       robots: 'index, follow'
     }
@@ -240,7 +240,7 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Luxury Collection | Ahmad Clothes House - Pakistani Couture',
+      title: 'Luxury Collection, Ahmad Clothes House Pakistani Couture',
       description: 'Explore our exclusive curated collections featuring artisanal Pakistani fashion, luxury fabrics, and bespoke couture at Ahmad Clothes House. Available with worldwide shipping.',
       robots: 'index, follow'
     }
@@ -251,8 +251,8 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Premium Fabric Guide | Ahmad Clothes House - Pakistani Textiles',
-      description: 'Discover the finest Pakistani fabrics - lawn, silk, chiffon, khaddar and more. Expert styling and buying guides at Ahmad Clothes House.',
+      title: 'Premium Fabric Guide, Ahmad Clothes House Pakistani Textiles',
+      description: 'Discover the finest Pakistani fabrics including lawn, silk, chiffon, khaddar and more. Expert styling and buying guides at Ahmad Clothes House.',
       robots: 'index, follow'
     }
   },
@@ -262,8 +262,8 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Occasion Wear | Ahmad Clothes House - Bridal, Formal & Party',
-      description: 'Find the perfect outfit for every occasion - bridal, mehndi, barat, walima, eid, party and formal events at Ahmad Clothes House. Pakistani luxury fashion at its finest.',
+      title: 'Occasion Wear, Ahmad Clothes House Bridal, Formal & Party',
+      description: 'Find the perfect outfit for every occasion including bridal, mehndi, barat, walima, eid, party and formal events at Ahmad Clothes House. Pakistani luxury fashion at its finest.',
       robots: 'index, follow'
     }
   },
@@ -273,7 +273,7 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Style Lookbook | Ahmad Clothes House - Fashion Inspiration',
+      title: 'Style Lookbook, Ahmad Clothes House Fashion Inspiration',
       description: 'Explore curated style lookbooks for every season, occasion and colour palette. Pakistani luxury fashion inspiration at Ahmad Clothes House.',
       robots: 'index, follow'
     }
@@ -284,7 +284,7 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Size Guide & Measurement Chart | Ahmad Clothes House',
+      title: 'Size Guide & Measurement Chart, Ahmad Clothes House',
       description: 'Complete size guide for Pakistani suits, kurtas, shalwar kameez, bridal wear and more at Ahmad Clothes House. Find your perfect fit with our detailed measurement charts.',
       robots: 'index, follow'
     }
@@ -295,7 +295,7 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Fabric Care Guide | Ahmad Clothes House - Clothing Care Tips',
+      title: 'Fabric Care Guide, Ahmad Clothes House Clothing Care Tips',
       description: 'Expert fabric care instructions for Pakistani suits, embroidered clothes, silk, lawn and more. Keep your luxury garments looking perfect with Ahmad Clothes House.',
       robots: 'index, follow'
     }
@@ -306,7 +306,7 @@ const routes = [
     component: () => import('../views/SEOLandingPage.vue'),
     props: true,
     meta: {
-      title: 'Shop Pakistani Fashion Online | Ahmad Clothes House - Worldwide Delivery',
+      title: 'Shop Pakistani Fashion Online, Ahmad Clothes House Worldwide Delivery',
       description: 'Order authentic Pakistani luxury suits, bridal wear and couture with fast delivery worldwide. Ahmad Clothes House ships globally.',
       robots: 'index, follow'
     }
@@ -316,7 +316,7 @@ const routes = [
     name: 'notfound',
     component: () => import('../views/NotFound.vue'),
     meta: {
-      title: 'Undiscovered Design | AhmadClothesHouse',
+      title: 'Undiscovered Design, AhmadClothesHouse',
       description: 'The requested fashion page could not be located at Ahmad Clothes House.',
       robots: 'noindex, nofollow'
     }
@@ -402,38 +402,38 @@ router.afterEach((to) => {
   // Category-specific SEO overrides for /shop/:category
   const SHOP_SEO = {
     saya: {
-      title: 'Saya Khaddar Unstitched Winter 2026 | Ahmad Cloth House',
-      description: 'Shop 46 authentic Saya Khaddar 2P & 3P unstitched winter suits in Pakistan (PKR 1,799–3,499) with verified brand prices & nationwide COD.',
+      title: 'Saya Khaddar Unstitched Winter 2026, Ahmad Cloth House',
+      description: 'Shop 46 authentic Saya Khaddar 2P & 3P unstitched winter suits in Pakistan (PKR 1,799 to 3,499) with verified brand prices & nationwide COD.',
       keywords: 'Saya khaddar winter 2026, Saya unstitched 3 piece suit, Saya khaddar price Pakistan, Ahmad Cloth House Saya'
     },
     'maria.b': {
-      title: 'Maria.B Winter Collection 2026 | Twill Linen & Velvet',
-      description: 'Explore 39 original Maria.B Winter 2026 unstitched suits - M.Prints embroidered twill linen, khaddar & velvet luxury with nationwide COD.',
+      title: 'Maria.B Winter Collection 2026, Twill Linen & Velvet',
+      description: 'Explore 39 original Maria.B Winter 2026 unstitched suits, featuring M.Prints embroidered twill linen, khaddar & velvet luxury with nationwide COD.',
       keywords: 'Maria B winter collection 2026, Maria B M Prints twill linen, Maria B velvet unstitched Pakistan, Ahmad Cloth House'
     },
     'sana safinaz': {
-      title: 'Sana Safinaz Winter 2026 | Mahay & Muzlin Unstitched',
+      title: 'Sana Safinaz Winter 2026, Mahay & Muzlin Unstitched',
       description: 'Buy 22 original Sana Safinaz Winter 2026 Mahay printed linen & Muzlin embroidered shawl suits with transparent PKR pricing & fast COD.',
       keywords: 'Sana Safinaz Mahay winter 2026, Sana Safinaz Muzlin winter 2026, Sana Safinaz unstitched suits Pakistan, Ahmad Cloth House'
     },
     khaddar: {
-      title: '3 Piece Khaddar Winter Suits 2026 Pakistan | PKR 1,799+',
+      title: '3 Piece Khaddar Winter Suits 2026 Pakistan, PKR 1,799+',
       description: 'Shop original 2P & 3P unstitched khaddar winter suits by Saya & Maria.B with real brand photos, verified PKR prices & nationwide COD.',
       keywords: 'khaddar suits Pakistan 2026, 3 piece unstitched khaddar, winter khaddar sale Pakistan, Ahmad Cloth House'
     },
     velvet: {
-      title: 'Winter Velvet Unstitched Suits 2026 | Maria.B & Sana Safinaz',
+      title: 'Winter Velvet Unstitched Suits 2026, Maria.B & Sana Safinaz',
       description: 'Discover luxury embroidered Pakistani winter velvet unstitched suits by Maria.B & Sana Safinaz for winter weddings & formals with COD.',
       keywords: 'Pakistani winter velvet suits 2026, Maria B velvet unstitched, Sana Safinaz velvet suit Pakistan, luxury velvet formal'
     },
     sale: {
-      title: 'Winter Collection 2026 Sale - Up to 30% Off | Ahmad Cloth House',
+      title: 'Winter Collection 2026 Sale Up to 30% Off, Ahmad Cloth House',
       description: 'Save up to 30% on original Saya Khaddar, Maria.B & Sana Safinaz Winter 2026 unstitched suits with transparent compare-at PKR pricing & COD.',
       keywords: 'Pakistani winter collection sale 2026, Saya khaddar sale, Sana Safinaz Muzlin sale, unstitched winter sale Pakistan'
     },
     unstitched: {
-      title: 'Unstitched Winter Suits 2026 Pakistan | 107+ Original Designs',
-      description: 'Browse 107+ original 2-piece & 3-piece unstitched winter suits - khaddar, twill linen, muzlin & velvet with nationwide Cash on Delivery.',
+      title: 'Unstitched Winter Suits 2026 Pakistan, 107+ Original Designs',
+      description: 'Browse 107+ original 2-piece & 3-piece unstitched winter suits in khaddar, twill linen, muzlin & velvet with nationwide Cash on Delivery.',
       keywords: 'unstitched winter suits Pakistan 2026, 3 piece unstitched fabric, Saya Maria B Sana Safinaz unstitched, Ahmad Cloth House'
     }
   }
@@ -442,8 +442,8 @@ router.afterEach((to) => {
   const catSeo = rawCat ? SHOP_SEO[rawCat.toLowerCase()] : null
 
   // === Title, Description & Keywords ===
-  const title = catSeo?.title || (rawCat ? `${rawCat} Winter Suits 2026 | Ahmad Cloth House` : (to.meta.title || 'Ahmad Cloth House | Winter Collection 2026 Suits Pakistan'))
-  const description = catSeo?.description || to.meta.description || to.meta.desc || 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan - Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.'
+  const title = catSeo?.title || (rawCat ? `${rawCat} Winter Suits 2026, Ahmad Cloth House` : (to.meta.title || 'Ahmad Cloth House, Winter Collection 2026 Suits Pakistan'))
+  const description = catSeo?.description || to.meta.description || to.meta.desc || 'Shop 107+ original Winter Collection 2026 unstitched suits in Pakistan, featuring Saya Khaddar, Maria.B & Sana Safinaz with verified PKR prices & nationwide COD.'
   const keywords = catSeo?.keywords || to.meta.keywords || 'Ahmad Cloth House, winter collection 2026 Pakistan, Saya khaddar, Maria B winter 2026, Sana Safinaz winter 2026, unstitched suits Pakistan'
 
   document.title = title
@@ -521,7 +521,7 @@ router.afterEach((to) => {
       }
     } else if (to.path.startsWith('/blog/')) {
       crumbs.push({ '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` })
-      crumbs.push({ '@type': 'ListItem', position: 3, name: document.title.split('|')[0].trim(), item: canonicalUrl })
+      crumbs.push({ '@type': 'ListItem', position: 3, name: document.title.trim(), item: canonicalUrl })
     } else if (to.path !== '/') {
       const pageName = to.name ? to.name.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : to.path
       crumbs.push({ '@type': 'ListItem', position: 2, name: pageName, item: canonicalUrl })

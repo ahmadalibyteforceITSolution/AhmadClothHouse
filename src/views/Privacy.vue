@@ -70,7 +70,7 @@
             </div>
             <h3 class="text-4xl font-playfair italic">Elite Safeguarding</h3>
             <p class="max-w-2xl text-stone-400 text-sm font-light leading-loose tracking-wide">
-              Ahmad Clothes House is the sole architect of your data journey. Our encryption protocols mirror the complexity of our finest embroideries - beautifully secure, absolutely reliable.
+              Ahmad Clothes House is the sole architect of your data journey. Our encryption protocols mirror the complexity of our finest embroideries, beautifully secure and absolutely reliable.
             </p>
             <div class="flex gap-4 pt-4">
               <a href="https://wa.me/923244902607" target="_blank" rel="noopener" class="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#25D366] hover:border-[#25D366] transition-all group/icon">

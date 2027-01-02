@@ -110,13 +110,12 @@ function submitCodOrder() {
   const lines = cart.items.map((item, i) => {
     const sub = (item.price || 0) * item.quantity
     const skuTag = item.sku ? ` [${item.sku}]` : ''
-    return `${i + 1}. ${item.brand || 'Ahmad Cloth House'} - ${item.title || item.name}${skuTag} x${item.quantity} = ${formatPKR(sub)}`
+    return `${i + 1}. ${item.brand || 'Ahmad Cloth House'}: ${item.title || item.name}${skuTag} x${item.quantity} = ${formatPKR(sub)}`
   })
 
   const msg = [
-    '*NEW COD ORDER - AHMAD CLOTH HOUSE*',
+    '*NEW COD ORDER, AHMAD CLOTH HOUSE*',
     lines.join('\n'),
-    '-----------------------',
     `*Total:* ${formatPKR(cart.totalPrice)}`,
     `*Name:* ${cod.name.trim()}`,
     `*Phone:* ${cod.phone.trim()}`,
